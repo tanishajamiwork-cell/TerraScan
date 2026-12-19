@@ -1,0 +1,50 @@
+{
+  "train": {
+    "scenes": 227,
+    "aircraft": 6796,
+    "aircraft_len_px_p5_p50_p95": [
+      27.4,
+      74.0,
+      246.5
+    ],
+    "share_aircraft_shorter_than_32px": 0.063,
+    "aircraft_per_positive_scene_min_median_max": [
+      1,
+      20.0,
+      705
+    ],
+    "yolo_tiles": 2331
+  },
+  "val": {
+    "scenes": 30,
+    "aircraft": 1175,
+    "aircraft_len_px_p5_p50_p95": [
+      36.4,
+      77.0,
+      231.6
+    ],
+    "share_aircraft_shorter_than_32px": 0.02,
+    "aircraft_per_positive_scene_min_median_max": [
+      1,
+      17.5,
+      162
+    ],
+    "yolo_tiles": 351
+  },
+  "test": {
+    "scenes": 70,
+    "aircraft": 2531,
+    "aircraft_len_px_p5_p50_p95": [
+      19.4,
+      72.5,
+      304.7
+    ],
+    "share_aircraft_shorter_than_32px": 0.135,
+    "aircraft_per_positive_scene_min_median_max": [
+      1,
+      18.5,
+      469
+    ],
+    "yolo_tiles": 799
+  }
+}

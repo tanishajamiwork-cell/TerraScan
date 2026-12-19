@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aircraft detection and counting</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --muted:#5b6470; --line:#dde1e6; --accent:#0b6bcb; --warn:#a4380b; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }   /* author display rules (e.g. .badge) must not override the hidden attribute */
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:18px 28px; background:var(--card); border-bottom:1px solid var(--line); }
+  header h1 { margin:0; font-size:20px; }
+  header p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+  main { display:grid; grid-template-columns: 320px 1fr; gap:20px; padding:20px 28px; align-items:start; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; }
+  label { display:block; font-weight:600; font-size:13px; margin:14px 0 6px; }
+  label:first-child { margin-top:0; }
+  select, button, input[type=file] { width:100%; font:inherit; }
+  select { padding:7px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  #drop { border:2px dashed var(--line); border-radius:8px; padding:18px; text-align:center; color:var(--muted); cursor:pointer; }
+  #drop.over { border-color:var(--accent); background:#eef5fc; }
+  #drop strong { color:var(--ink); display:block; word-break:break-all; }
+  .row { display:flex; align-items:center; gap:10px; }
+  input[type=range] { flex:1; }
+  #confv { font-variant-numeric:tabular-nums; width:42px; text-align:right; font-weight:600; }
+  .hint { font-size:12px; color:var(--muted); margin-top:4px; }
+  button { margin-top:16px; padding:10px; border:0; border-radius:6px; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+  button:disabled { background:#9bb7d4; cursor:default; }
+  .stats { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+  .stat .v { font-size:28px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .stat .k { font-size:12px; color:var(--muted); }
+  .stat.big .v { color:var(--accent); font-size:40px; }
+  #viewer { position:relative; overflow:auto; max-height:70vh; border:1px solid var(--line); border-radius:6px; background:#222; }
+  #viewer img { display:block; max-width:100%; cursor:zoom-in; }
+  #viewer.zoom img { max-width:none; cursor:zoom-out; }
+  .downloads { display:flex; gap:10px; margin:12px 0; }
+  .downloads a { padding:7px 12px; border:1px solid var(--line); border-radius:6px; text-decoration:none; color:var(--accent); font-weight:600; font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+  th, td { text-align:right; padding:4px 8px; border-bottom:1px solid var(--line); }
+  th:first-child, td:first-child { text-align:left; }
+  #tablewrap { max-height:320px; overflow:auto; }
+  #status { margin-top:12px; font-size:13px; color:var(--muted); min-height:18px; }
+  #status.err { color:var(--warn); }
+  .empty { color:var(--muted); text-align:center; padding:60px 20px; }
+  details { margin-top:14px; font-size:13px; color:var(--muted); }
+  details summary { cursor:pointer; }
+  .warn { background:#fff6e5; border:1px solid #f0d9a8; color:#5a4310; padding:8px 10px; border-radius:6px; }
+  button.secondary { background:#fff; color:var(--accent); border:1px solid var(--line); margin-top:10px; padding:7px; }
+  .acc { margin:0 0 14px; padding:10px 12px; background:#eef5fc; border-radius:6px; font-size:13px; }
+  .badge { display:inline-block; font-size:11px; font-weight:700; padding:1px 6px; border-radius:4px; background:#fff6e5; color:#7a4b00; margin-left:6px; }
+  nav.tabs { display:flex; gap:4px; margin-top:12px; }
+  nav.tabs button { width:auto; margin:0; padding:7px 14px; background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:6px; font-weight:600; }
+  nav.tabs button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  #map { height:62vh; min-height:380px; border-radius:6px; border:1px solid var(--line); }
+  #map.drawing, #map.drawing .leaflet-interactive { cursor:crosshair !important; }
+  .plane { font-size:20px; line-height:20px; text-align:center; filter:drop-shadow(0 0 2px #fff); }
+  .plane.m { font-size:14px; line-height:14px; opacity:.85; }
+  input[type=search] { width:100%; font:inherit; padding:7px; border:1px solid var(--line); border-radius:6px; }
+  .btnrow { display:flex; gap:8px; } .btnrow button { margin-top:10px; }
+  ol.steps { margin:0; padding-left:18px; font-size:13px; } ol.steps li { margin:3px 0; }
+  @media (max-width: 860px) { main { grid-template-columns:1fr; } .stats { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Aircraft detection and counting</h1>
+  <p>Upload a satellite or aerial image, or an ordinary photo of aircraft, or pick an area on the map, and the aircraft are counted straight away.</p>
+  <nav class="tabs"><button id="tabup" class="on" type="button">Upload an image</button><button id="tabmap" type="button">Map: US airports ✈️</button></nav>
+</header>
+<main id="pageup">
+  <section class="card">
+    <label>Image</label>
+    <div id="drop" tabindex="0">Drop an image here or click to choose<br><span class="hint">JPG, PNG or TIFF, any size. Counting starts as soon as you choose a file.</span><strong id="fname"></strong></div>
+    <input id="file" type="file" accept="image/*,.tif,.tiff" hidden>
+
+    <label for="itype">Image type</label>
+    <select id="itype">
+      <option value="auto">Auto-detect (recommended)</option>
+      <option value="satellite">Satellite / top-down aerial image</option>
+      <option value="photo">Camera photo (ground-level or oblique, e.g. from a plane or tower)</option>
+    </select>
+    <div class="hint" id="itypehint">Satellite images and ordinary photos need different detectors. Auto-detect picks one; change it here if the result says it guessed wrong.</div>
+
+    <label for="model">Satellite model</label>
+    <select id="model"></select>
+    <div class="hint" id="modelhint"></div>
+
+    <button id="go" disabled>Count aircraft</button>
+    <div id="status"></div>
+    <details id="adv">
+      <summary>Advanced: detection threshold</summary>
+      <p class="warn">Leave this alone for the most accurate count. The default was calibrated on validation images for the selected model. Changing it <strong>changes the count</strong>: lower finds more aircraft but adds false ones, higher misses some.</p>
+      <div class="row"><input id="conf" type="range" min="0.05" max="0.95" step="0.01" value="0.5"><span id="confv">0.50</span></div>
+      <button id="reset" class="secondary" type="button">Reset to calibrated value</button>
+      <div id="thoroughbox" hidden>
+        <label style="font-weight:600;margin-top:14px"><input id="thorough" type="checkbox" style="width:auto"> Camera photos: look harder for small, distant aircraft</label>
+        <p class="hint" id="thoroughhint"></p>
+      </div>
+    </details>
+    <details><summary>How the count is made</summary>
+      <p><strong>Satellite / top-down images:</strong> the image is cut into overlapping 1024×1024 tiles at full resolution, so small aircraft are not shrunk away. Each tile goes through the detector we trained on DOTA satellite images. Duplicates from overlapping tiles and cut-off aircraft at tile edges are then merged, so each aircraft is counted once.</p>
+      <p><strong>Camera photos:</strong> aircraft seen from the side or at an angle look nothing like the top-down training images, so photos go to a separate YOLO26x detector, COCO-pretrained and then fine-tuned on Open Images <em>train</em> airplane photos (busy photos weighted), run on the whole photo. The model, input resolution and threshold were chosen on Open Images validation photos; it is scored on held-out Open Images test photos.</p>
+      <p>In both cases the count is the number of boxes above the calibrated threshold.</p>
+    </details>
+  </section>
+
+  <section class="card" id="out">
+    <div class="empty" id="empty">Results will appear here.</div>
+    <div id="res" hidden>
+      <div class="stats">
+        <div class="stat big"><div class="v" id="count">0</div><div class="k">aircraft counted <span class="badge" id="custom" hidden>custom threshold</span></div></div>
+        <div class="stat"><div class="v" id="time">0</div><div class="k">processing time (s)</div></div>
+        <div class="stat"><div class="v" id="tiles">0</div><div class="k">tiles processed</div></div>
+        <div class="stat"><div class="v" id="size">0</div><div class="k">image size (px)</div></div>
+      </div>
+      <div class="acc" id="route"></div>
+      <div class="acc" id="acc"></div>
+      <div class="hint" id="timing"></div>
+      <div class="downloads"><a id="dlimg" download>Download annotated image</a><a id="dlcsv">Download detections (CSV)</a></div>
+      <div id="viewer"><img id="img" alt="Annotated detections"></div>
+      <div class="hint">Click the image to view it at full resolution. Each box is labelled id:confidence.</div>
+      <h3 style="font-size:15px;margin:18px 0 8px">Detections</h3>
+      <div id="tablewrap"><table><thead><tr><th>ID</th><th>Confidence</th><th>Centre x</th><th>Centre y</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </div>
+  </section>
+</main>
+<main id="pagemap" hidden>
+  <section class="card">
+    <label for="apt">Find an airport</label>
+    <input id="apt" type="search" list="aptlist" placeholder="Name, city or code, e.g. LAX">
+    <datalist id="aptlist"></datalist>
+    <label>How to count</label>
+    <ol class="steps">
+      <li>Pick an airport (✈️ on the map, or search above).</li>
+      <li>Zoom in until the aerial photo is sharp.</li>
+      <li>Press <em>Draw a box</em> and drag over the aircraft parking areas (at most 2 km × 2 km), or count the whole visible area.</li>
+    </ol>
+    <div class="btnrow"><button id="drawbox" type="button" disabled>Draw a box</button><button id="countview" type="button" class="secondary" disabled>Count visible area</button></div>
+    <div id="mapstatus" style="margin-top:12px;font-size:13px;color:var(--muted);min-height:18px"></div>
+    <label for="mapmodel">Satellite model</label>
+    <select id="mapmodel"></select>
+    <details open><summary>Read this first: what the map can and cannot do</summary>
+      <p><strong>Not live.</strong> The aerial photos are USDA/USGS surveys flown months or years ago. The count is the aircraft parked when the photo was taken, not now. No free imagery sharp enough to count aircraft is updated daily.</p>
+      <p><strong>United States only.</strong> Sharp public-domain imagery (about 0.3–1 m per pixel) exists only for the US, so only US airports are marked. Outside the US the map is blurred and counting is refused.</p>
+      <p><strong>Accuracy is not measured on this imagery.</strong> The error figures shown are from our held-out DOTA test scenes. Nobody has hand-counted these USGS photos, so treat a map count as a demonstration, not a measured result.</p>
+      <p>Imagery: USGS, USDA, The National Map (public domain). Airports: OurAirports (public domain). Images are fetched only for the box you choose and are not stored.</p>
+    </details>
+  </section>
+  <section class="card">
+    <div id="map"></div>
+    <div id="mapres" hidden style="margin-top:16px">
+      <div class="stats">
+        <div class="stat big"><div class="v" id="mcount">0</div><div class="k">aircraft counted in the box</div></div>
+        <div class="stat"><div class="v" id="mtime">0</div><div class="k">time (s): imagery + detector</div></div>
+        <div class="stat"><div class="v" id="marea" style="font-size:22px">0</div><div class="k">area of the box (km)</div></div>
+        <div class="stat"><div class="v" id="mgsd" style="font-size:22px">0</div><div class="k">megapixels at 0.3 m per pixel</div></div>
+      </div>
+      <div class="acc" id="macc"></div>
+      <div class="hint" id="mtiming"></div>
+      <div class="downloads"><a id="mdlimg" download>Download annotated image</a><a id="mdlcsv">Download detections with latitude/longitude (CSV)</a></div>
+      <div id="mtablewrap" style="max-height:260px;overflow:auto"><table><thead><tr><th>ID</th><th>Confidence</th><th>Latitude</th><th>Longitude</th></tr></thead><tbody id="mrows"></tbody></table></div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let file = null, session = null, models = [], photo = null, pending = null;
+const cur = () => models.find(x => x.name === $('model').value);
+
+async function loadModels() {
+  const r = await fetch('/api/models'); const j = await r.json(); models = j.models; photo = j.photo;
+  const th = j.photo_thorough, e0 = photo && photo.expected_error, e1 = th && th.expected_error;
+  if (th && e0 && e1) {
+    $('thoroughbox').hidden = false;
+    $('thoroughhint').textContent = `Also runs the photo at ${th.imgsz.join(' and ')} px and adds small aircraft found in the larger pass` + (th.median_ms_m4 && photo.median_ms_m4 ? ` (median ${Math.round(th.median_ms_m4)} ms instead of ${Math.round(photo.median_ms_m4)} ms per photo on the M4)` : '') + `. ` +
+      `Measured on held-out photos: on busy photos (3+ aircraft) it found ${(e1.ge3.recall*100).toFixed(0)}% of aircraft instead of ${(e0.ge3.recall*100).toFixed(0)}% ` +
+      `(count error ${e1.ge3.mape_pct}% vs ${e0.ge3.mape_pct}%), but over all photos it was slightly worse (count error ${e1.mape_pct}% vs ${e0.mape_pct}%), so it is off by default.`;
+  }
+  if (!photo) { $('itype').querySelector('[value=photo]').disabled = true; $('itype').querySelector('[value=auto]').disabled = true; $('itype').value = 'satellite'; }
+  if (!models.length) { setStatus('No trained model found in runs/*/weights/best.pt', true); return; }
+  $('model').innerHTML = models.map(m => `<option value="${m.name}">${m.description}${m.recommended ? ' (recommended)' : ''}</option>`).join('');
+  const rec = models.find(m => m.recommended); if (rec) $('model').value = rec.name;
+  $('mapmodel').innerHTML = $('model').innerHTML; if (rec) $('mapmodel').value = rec.name;
+  $('conf').min = j.conf_floor; onModel();
+}
+function onModel() {
+  const m = cur(); if (!m) return;
+  setConf(m.default_conf);
+  let h = m.recommended ? 'Recommended: lowest counting error on the validation images. ' : '';
+  h += m.calibrated ? `Calibrated threshold ${m.default_conf.toFixed(2)}` : 'Not yet calibrated';
+  if (m.tta) h += ', with flip test-time augmentation (slower, more accurate on validation)';
+  $('modelhint').textContent = h + '.';
+  session = null;
+}
+function setConf(v) { $('conf').value = v; $('confv').textContent = Number(v).toFixed(2); }
+function setStatus(t, err=false) { $('status').textContent = t; $('status').className = err ? 'err' : ''; }
+function pick(f) { if (!f) return; file = f; $('fname').textContent = f.name; $('go').disabled = false; session = null; }
+
+$('drop').onclick = () => $('file').click();
+$('drop').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') $('file').click(); };
+$('file').onchange = e => { pick(e.target.files[0]); if (file) run(); };
+['dragover','dragenter'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave','drop'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
+$('drop').addEventListener('drop', e => { pick(e.dataTransfer.files[0]); if (file) run(); });
+$('model').onchange = () => { onModel(); if (file) run(); };
+$('itype').onchange = () => { session = null; if (file) run(); };
+$('thorough').onchange = () => { session = null; if (file) run(); };
+$('conf').oninput = () => {
+  $('confv').textContent = Number($('conf').value).toFixed(2);
+  if (!session) return;
+  clearTimeout(pending); pending = setTimeout(rethreshold, 200);
+};
+let lastDefault = null;
+$('reset').onclick = () => { setConf(lastDefault ?? cur().default_conf); if (session) rethreshold(); };
+$('viewer').onclick = () => $('viewer').classList.toggle('zoom');
+$('go').onclick = run;
+
+async function run() {
+  if (!file) return;
+  setConf(cur().default_conf);              // every new count starts from the calibrated setting
+  const fd = new FormData(); fd.append('file', file); fd.append('model', $('model').value); fd.append('image_type', $('itype').value); fd.append('photo_thorough', $('thorough').checked);
+  $('go').disabled = true; setStatus('Counting: running the detector over the whole image…');
+  const t0 = performance.now();
+  try {
+    const r = await fetch('/api/detect', {method:'POST', body:fd});
+    const j = await r.json(); if (!r.ok) throw new Error(j.detail || r.statusText);
+    session = j.session; setConf(j.default_conf); show(j, (performance.now() - t0) / 1000);
+    setStatus(`Done: ${j.count} aircraft.`);
+  } catch (e) { setStatus('Error: ' + e.message, true); }
+  $('go').disabled = false;
+}
+
+async function rethreshold() {
+  const fd = new FormData(); fd.append('session', session); fd.append('conf', $('conf').value);
+  try {
+    const r = await fetch('/api/threshold', {method:'POST', body:fd});
+    const j = await r.json(); if (!r.ok) throw new Error(j.detail || r.statusText);
+    show(j, null);
+    setStatus(j.is_default_threshold ? `${j.count} aircraft (calibrated threshold).` : `${j.count} aircraft at custom threshold ${j.conf.toFixed(2)}.`);
+  } catch (e) { setStatus('Error: ' + e.message, true); session = null; }
+}
+
+function show(j, wall) {
+  $('empty').hidden = true; $('res').hidden = false;
+  $('count').textContent = j.count;
+  $('custom').hidden = j.is_default_threshold;
+  const t = j.timing_ms;
+  $('time').textContent = (t.end_to_end_first_run / 1000).toFixed(2);
+  $('tiles').textContent = j.route.type === 'photo' ? '1 (whole photo)' : j.tiles;
+  lastDefault = j.default_conf;
+  const rt = j.route, kind = rt.type === 'photo' ? 'a camera photo' : 'a satellite / top-down image';
+  $('route').innerHTML = rt.auto
+    ? `<strong>Image type:</strong> auto-detected as ${kind}` + (rt.p_photo != null && !rt.counts ? ` (${(100*Math.max(rt.p_photo, 1-rt.p_photo)).toFixed(0)}% sure)` : '') +
+      (rt.counts ? `. The check was not sure, so both detectors ran (satellite detector: ${rt.counts.satellite}, photo detector: ${rt.counts.photo}) and the larger count was kept` : '') +
+      `. Counted by <em>${j.model_description}</em>. If the image type is wrong, choose it on the left.`
+    : `<strong>Image type:</strong> ${kind} (your choice), counted by <em>${j.model_description}</em>.`;
+  $('size').textContent = `${j.image.width}×${j.image.height}`;
+  const e = j.expected_error;
+  const extra = j.route.type === 'photo'
+    ? (e && e.ge3 ? ` On the ${e.ge3.scenes} of those photos with 3 or more aircraft (busy airport scenes) it was off by ${e.ge3.mae} on average (${e.ge3.mape_pct}%). Distant aircraft that are only a few pixels tall, and aircraft hidden behind others, are the most likely to be missed.` : '')
+    : ' Very small aircraft (under about 32 px) are the most likely to be missed.';
+  $('acc').innerHTML = e
+    ? `<strong>How accurate is this count?</strong> On ${e.scenes} ${e.on} this detector's count was off by <strong>${e.mae} aircraft per image on average</strong> (${e.mape_pct}% of the true count), exactly right on ${e.exact_pct}% of images and within ±10% on ${e.within10_pct}%. It found ${(e.recall*100).toFixed(1)}% of the aircraft; ${(e.precision*100).toFixed(1)}% of its detections were real.` + extra +
+      (j.is_default_threshold ? '' : ' <em>These figures apply to the calibrated threshold, not your custom one.</em>')
+    : 'This model has not been evaluated yet, so its error is unknown.';
+  $('timing').textContent = `Server time on ${j.device.toUpperCase()}: detector ${(t.model/1000).toFixed(2)} s, merge ${t.merge.toFixed(0)} ms, drawing ${t.draw.toFixed(0)} ms` +
+    (t.routing ? `, image-type check ${t.routing.toFixed(0)} ms` : '') +
+    (wall ? ` · round trip incl. upload ${wall.toFixed(2)} s` : '') + ` · ${j.oriented ? 'rotated' : 'horizontal'} boxes${j.tta ? ' · flip TTA' : ''} · model ${j.model}`;
+  $('img').src = j.annotated_url;
+  $('dlimg').href = j.annotated_url; $('dlimg').download = (j.filename || 'image').replace(/\.[^.]+$/, '') + `_aircraft_${j.count}.jpg`;
+  $('dlcsv').href = `/api/detections/${j.session}.csv`;
+  $('rows').innerHTML = j.detections.map(d => `<tr><td>${d.id}</td><td>${d.conf.toFixed(3)}</td><td>${d.center[0].toFixed(0)}</td><td>${d.center[1].toFixed(0)}</td></tr>`).join('');
+}
+
+// ---------------- Map section: US airports, USGS imagery, count aircraft in a drawn box ----------------
+const NAIP = 'https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage';
+const MAX_SIDE_M = 2000;
+let map = null, boxLayer = null, drawing = false, drawStart = null, drawRect = null, mapBusy = false;
+function mstatus(t, err=false) { $('mapstatus').textContent = t; $('mapstatus').style.color = err ? 'var(--warn)' : 'var(--muted)'; }
+function showTab(which) {
+  $('pageup').hidden = which !== 'up'; $('pagemap').hidden = which !== 'map';
+  $('tabup').classList.toggle('on', which === 'up'); $('tabmap').classList.toggle('on', which === 'map');
+  if (which === 'map') { initMap(); setTimeout(() => map && map.invalidateSize(), 50); }
+}
+$('tabup').onclick = () => showTab('up');
+$('tabmap').onclick = () => showTab('map');
+
+function sideMetres(b) {
+  const lat = (b.getNorth() + b.getSouth()) / 2 * Math.PI / 180;
+  return [(b.getEast() - b.getWest()) * 111320 * Math.cos(lat), (b.getNorth() - b.getSouth()) * 110540];
+}
+async function initMap() {
+  if (map) return;
+  if (!window.L) { mstatus('The map library could not load: the map needs an internet connection.', true); return; }
+  map = L.map('map', {zoomSnap: 0.5, maxZoom: 20}).setView([39.5, -98.35], 4);
+  // overview: USGS cached imagery (to zoom 16); detail: the same USGS orthoimagery at full resolution, per tile
+  L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',
+    {maxNativeZoom: 16, maxZoom: 20, attribution: 'Imagery: USGS, USDA, The National Map (public domain) · Airports: OurAirports'}).addTo(map);
+  const Naip = L.TileLayer.extend({ getTileUrl(c) {
+    const n = Math.pow(2, c.z), R = 6378137, w = 2 * Math.PI * R / n, x0 = -Math.PI * R + c.x * w, y1 = Math.PI * R - c.y * w;
+    return `${NAIP}?bbox=${x0},${y1 - w},${x0 + w},${y1}&bboxSR=3857&imageSR=3857&size=256,256&format=jpg&f=image`;
+  }});
+  new Naip('', {minZoom: 15, maxZoom: 20, maxNativeZoom: 19, tileSize: 256}).addTo(map);
+  boxLayer = L.layerGroup().addTo(map);
+  const r = await fetch('/airports_us.json'); const apts = (await r.json()).airports;
+  const big = L.layerGroup().addTo(map), med = L.layerGroup();
+  const icon = t => L.divIcon({className: 'plane' + (t === 'M' ? ' m' : ''), html: '✈️', iconSize: t === 'M' ? [14, 14] : [20, 20]});
+  for (const a of apts) {
+    const mk = L.marker([a.lat, a.lon], {icon: icon(a.t), title: `${a.c} · ${a.n}`});
+    const pop = document.createElement('div');
+    pop.innerHTML = `<strong>${a.n}</strong><br>${a.c} · ${a.m}, ${a.r}<br>`;
+    const go = document.createElement('a'); go.href = '#'; go.textContent = 'Zoom in to count';
+    go.onclick = e => { e.preventDefault(); map.setView([a.lat, a.lon], 15.5); };
+    pop.appendChild(go); mk.bindPopup(pop);
+    (a.t === 'L' ? big : med).addLayer(mk);
+  }
+  const syncMed = () => map.getZoom() >= 7 ? map.addLayer(med) : map.removeLayer(med);
+  map.on('zoomend', syncMed); syncMed();
+  $('aptlist').innerHTML = apts.map(a => `<option value="${a.c} · ${a.n} (${a.m}, ${a.r})">`).join('');
+  $('apt').onkeydown = e => { if (e.key === 'Enter') $('apt').onchange(); };
+  $('apt').onchange = () => {
+    const code = $('apt').value.split(' · ')[0].trim().toUpperCase();
+    const a = apts.find(x => x.c.toUpperCase() === code) || apts.find(x => (x.n + ' ' + x.m).toLowerCase().includes($('apt').value.toLowerCase()));
+    if (a) { map.setView([a.lat, a.lon], 15.5); mstatus(`${a.n}: zoom or pan to the aircraft parking areas, then draw a box.`); }
+    else mstatus('No US airport matches that name or code.', true);
+  };
+  map.on('mousedown', e => { if (!drawing) return; drawStart = e.latlng; drawRect = L.rectangle([e.latlng, e.latlng], {color: '#ffd400', weight: 2, fill: false}).addTo(map); });
+  map.on('mousemove', e => {
+    if (!drawing || !drawStart) return;
+    drawRect.setBounds([drawStart, e.latlng]);
+    const [w, h] = sideMetres(drawRect.getBounds());
+    drawRect.setStyle({color: Math.max(w, h) > MAX_SIDE_M ? '#d33' : '#ffd400'});
+    mstatus(`Box ${Math.round(w)} × ${Math.round(h)} m` + (Math.max(w, h) > MAX_SIDE_M ? ' — too large (2 km max per side)' : ''));
+  });
+  map.on('mouseup', e => {
+    if (!drawing || !drawStart) return;
+    const b = drawRect.getBounds(); map.removeLayer(drawRect); endDraw();
+    countBox(b);
+  });
+  $('drawbox').disabled = false; $('countview').disabled = false;
+  mstatus('Pick an airport to start.');
+}
+function endDraw() { drawing = false; drawStart = null; map.dragging.enable(); $('map').classList.remove('drawing'); $('drawbox').textContent = 'Draw a box'; }
+$('drawbox').onclick = () => {
+  if (drawing) { endDraw(); mstatus(''); return; }
+  drawing = true; map.dragging.disable(); $('map').classList.add('drawing'); $('drawbox').textContent = 'Cancel';
+  mstatus('Drag a box over the aircraft on the map.');
+};
+$('countview').onclick = () => countBox(map.getBounds());
+
+async function countBox(b) {
+  if (mapBusy) return;
+  const [w, h] = sideMetres(b);
+  if (w < 30 || h < 30) { mstatus('That box is too small: drag a larger one.', true); return; }
+  if (Math.max(w, h) > MAX_SIDE_M) { mstatus(`That area is ${(w/1000).toFixed(1)} × ${(h/1000).toFixed(1)} km. Zoom in or draw a box of at most 2 km per side.`, true); return; }
+  mapBusy = true; $('drawbox').disabled = $('countview').disabled = true;
+  boxLayer.clearLayers();
+  L.rectangle(b, {color: '#ffd400', weight: 2, fill: false, dashArray: '6 4'}).addTo(boxLayer);
+  mstatus('Fetching the aerial photo of the box from USGS and counting… (usually 5–30 s)');
+  const fd = new FormData();
+  fd.append('south', b.getSouth()); fd.append('west', b.getWest()); fd.append('north', b.getNorth()); fd.append('east', b.getEast());
+  fd.append('model', $('mapmodel').value);
+  const t0 = performance.now();
+  try {
+    const r = await fetch('/api/map_count', {method: 'POST', body: fd});
+    const j = await r.json(); if (!r.ok) throw new Error(j.detail || r.statusText);
+    showMap(j, b, (performance.now() - t0) / 1000);
+    mstatus(`Done: ${j.count} aircraft in the box.`);
+  } catch (e) { boxLayer.clearLayers(); mstatus('Error: ' + e.message, true); }
+  mapBusy = false; $('drawbox').disabled = $('countview').disabled = false;
+}
+function showMap(j, b, wall) {
+  const g = j.map;
+  boxLayer.clearLayers();
+  L.imageOverlay(g.image_url, [[g.box.south, g.box.west], [g.box.north, g.box.east]]).addTo(boxLayer);
+  L.rectangle(b, {color: '#ffd400', weight: 2, fill: false}).addTo(boxLayer);
+  for (const d of g.detections)
+    L.polygon(d.polygon, {color: '#00e5ff', weight: 2, fill: false}).bindTooltip(`#${d.id} · ${d.conf.toFixed(2)}`).addTo(boxLayer);
+  $('mapres').hidden = false;
+  $('mcount').textContent = j.count;
+  $('mtime').textContent = ((g.fetch_ms + j.timing_ms.end_to_end_first_run) / 1000).toFixed(1);
+  $('marea').textContent = `${(g.size_m[0]/1000).toFixed(2)} × ${(g.size_m[1]/1000).toFixed(2)}`;
+  $('mgsd').textContent = (j.image.width * j.image.height / 1e6).toFixed(1);
+  const e = j.expected_error;
+  $('macc').innerHTML = `<strong>How accurate is this count?</strong> Unknown for this photo. ` +
+    (e ? `On ${e.scenes} ${e.on} (DOTA satellite images, not USGS photos) this model's count was off by ${e.mae} aircraft per image on average (${e.mape_pct}%). ` : '') +
+    `The USGS photos differ (resolution, season, sensor) and nobody has hand-counted them, so this map count has not been measured. Small private planes (under about 10 m) and aircraft under shadows or tight against buildings are the most likely to be missed.` +
+    (g.parts_missing ? ` <em>Part of the imagery did not load (${g.parts_missing} piece(s)); the count may be too low.</em>` : '') +
+    (g.blank_pct > 5 ? ` <em>${g.blank_pct}% of the box has no imagery.</em>` : '');
+  $('mtiming').textContent = `Imagery fetch ${(g.fetch_ms/1000).toFixed(1)} s · detector ${(j.timing_ms.model/1000).toFixed(2)} s on ${j.device.toUpperCase()} over ${j.tiles} tiles · ${g.m_per_px} m per pixel · model ${j.model}` + (wall ? ` · round trip ${wall.toFixed(1)} s` : '') + ` · ${g.attribution}`;
+  $('mdlimg').href = j.annotated_url; $('mdlimg').download = `${j.filename}_aircraft_${j.count}.jpg`;
+  $('mdlcsv').href = `/api/detections/${j.session}.csv`;
+  $('mrows').innerHTML = g.detections.map(d => `<tr><td>${d.id}</td><td>${d.conf.toFixed(3)}</td><td>${d.center[0].toFixed(6)}</td><td>${d.center[1].toFixed(6)}</td></tr>`).join('');
+}
+loadModels();
+</script>
+</body>
+</html>

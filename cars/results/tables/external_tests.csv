@@ -1,0 +1,21 @@
+Model,Test set,conf (DOTA val),P,R,F1,mAP50,Count MAE,RMSE,MAPE %,Exact %,±10 % %,Total error %,Pred/GT cars
+B0 YOLO26s HBB,"COWC (21 Utah scenes, counts only)",0.35,n/a,n/a,n/a,n/a,27.43,48.66,17.0,4.8,28.6,-14.1,3508/4084
+B0 YOLO26s HBB,"CARPK test (drone, 459 frames) x1",0.35,0.643,0.025,0.047,0.102,99.54,106.35,96.5,0.0,0.0,-96.2,1813/47500
+B0 YOLO26s HBB,CARPK test at chosen scale (x0.4),0.35,0.992,0.921,0.955,0.948,7.41,9.47,8.6,4.8,70.8,-7.1,44106/47500
+B0 YOLO26s HBB,PUCPR+ test (25 images) x1,0.35,0.891,0.029,0.056,0.155,151.68,195.63,95.2,0.0,0.0,-96.7,128/3920
+B1 YOLO26s OBB,"COWC (21 Utah scenes, counts only)",0.45,n/a,n/a,n/a,n/a,31.14,55.27,20.2,4.8,19.0,-16.0,3432/4084
+B1 YOLO26s OBB,"CARPK test (drone, 459 frames) x1",0.45,0.360,0.001,0.002,0.057,103.16,110.29,99.7,0.0,0.0,-99.7,150/47500
+B1 YOLO26s OBB,CARPK test at chosen scale (x0.4),0.45,0.992,0.924,0.957,0.958,7.18,9.38,8.8,4.8,72.5,-6.9,44233/47500
+B1 YOLO26s OBB,PUCPR+ test (25 images) x1,0.45,0.867,0.057,0.106,0.283,146.56,188.34,94.7,0.0,0.0,-93.5,256/3920
+P2 YOLO26s OBB + P2 level,"COWC (21 Utah scenes, counts only)",0.4,n/a,n/a,n/a,n/a,29.05,43.95,20.1,4.8,19.0,-14.6,3486/4084
+P2 YOLO26s OBB + P2 level,"CARPK test (drone, 459 frames) x1",0.4,0.631,0.007,0.014,0.089,102.35,109.44,99.0,0.0,0.0,-98.9,523/47500
+P2 YOLO26s OBB + P2 level,CARPK test at chosen scale (x0.4),0.4,0.991,0.922,0.955,0.958,7.28,9.53,9.8,4.6,70.6,-7.0,44179/47500
+P2 YOLO26s OBB + P2 level,PUCPR+ test (25 images) x1,0.4,0.896,0.011,0.022,0.097,154.88,198.85,97.8,0.0,0.0,-98.8,48/3920
+E0 YOLO26n OBB,"COWC (21 Utah scenes, counts only)",0.5,n/a,n/a,n/a,n/a,49.33,91.79,27.3,0.0,9.5,-25.2,3056/4084
+E0 YOLO26n OBB,"CARPK test (drone, 459 frames) x1",0.5,0.752,0.015,0.030,0.129,101.36,108.42,98.1,0.0,0.0,-97.9,976/47500
+E0 YOLO26n OBB,CARPK test at chosen scale (x0.4),0.5,0.989,0.911,0.948,0.948,8.12,10.43,9.8,5.2,67.5,-7.8,43795/47500
+E0 YOLO26n OBB,PUCPR+ test (25 images) x1,0.5,0.902,0.014,0.028,0.146,154.36,197.64,98.7,0.0,0.0,-98.4,61/3920
+M1 YOLO26m OBB,"COWC (21 Utah scenes, counts only)",0.5,n/a,n/a,n/a,n/a,31.95,51.76,19.8,0.0,19.0,-16.4,3413/4084
+M1 YOLO26m OBB,"CARPK test (drone, 459 frames) x1",0.5,0.128,0.000,0.000,0.002,103.38,110.54,99.9,0.0,0.0,-99.9,47/47500
+M1 YOLO26m OBB,CARPK test at chosen scale (x0.4),0.5,0.991,0.918,0.953,0.957,7.64,9.85,9.8,3.1,69.5,-7.3,44009/47500
+M1 YOLO26m OBB,PUCPR+ test (25 images) x1,0.5,0.938,0.027,0.053,0.335,152.28,195.34,96.8,0.0,0.0,-97.1,113/3920

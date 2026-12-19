@@ -1,0 +1,102 @@
+{
+ "method": "Is GIAM (MRC) really faster than the C2PSA self-attention it replaces? Back-to-back speed check.",
+ "rounds": 2,
+ "results": {
+  "pytorch_fp32_mps": {
+   "b1_obb vs p1_obb_giam": {
+    "attention_ms": [
+     47.59,
+     53.3
+    ],
+    "giam_ms": [
+     50.24,
+     53.12
+    ],
+    "giam_over_attention": 1.024
+   },
+   "p2_obb_p2 vs p3_obb_p2_giam": {
+    "attention_ms": [
+     60.61,
+     81.42
+    ],
+    "giam_ms": [
+     63.57,
+     81.17
+    ],
+    "giam_over_attention": 1.019
+   }
+  },
+  "pytorch_fp16_mps": {
+   "b1_obb vs p1_obb_giam": {
+    "attention_ms": [
+     38.04,
+     50.41
+    ],
+    "giam_ms": [
+     41.1,
+     52.28
+    ],
+    "giam_over_attention": 1.056
+   },
+   "p2_obb_p2 vs p3_obb_p2_giam": {
+    "attention_ms": [
+     47.0,
+     69.31
+    ],
+    "giam_ms": [
+     50.02,
+     69.88
+    ],
+    "giam_over_attention": 1.031
+   }
+  },
+  "coreml_fp16": {
+   "b1_obb vs p1_obb_giam": {
+    "attention_ms": [
+     22.0,
+     21.88
+    ],
+    "giam_ms": [
+     23.34,
+     23.68
+    ],
+    "giam_over_attention": 1.072
+   },
+   "p2_obb_p2 vs p3_obb_p2_giam": {
+    "attention_ms": [
+     25.21,
+     25.54
+    ],
+    "giam_ms": [
+     27.4,
+     27.01
+    ],
+    "giam_over_attention": 1.072
+   }
+  },
+  "onnx_fp32_cpu": {
+   "b1_obb vs p1_obb_giam": {
+    "attention_ms": [
+     128.62,
+     201.88
+    ],
+    "giam_ms": [
+     135.62,
+     201.31
+    ],
+    "giam_over_attention": 1.019
+   },
+   "p2_obb_p2 vs p3_obb_p2_giam": {
+    "attention_ms": [
+     196.73,
+     283.3
+    ],
+    "giam_ms": [
+     206.62,
+     292.03
+    ],
+    "giam_over_attention": 1.039
+   }
+  }
+ }
+}

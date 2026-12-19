@@ -1,0 +1,31 @@
+Loading weights/export/m1_m_obb/coreml_fp16.mlpackage for CoreML inference...
+
+val threshold (max car F1): 0.5
+border handling on val: {
+ "drop": {
+  "F1": 0.8126614987080103,
+  "count_MAE": 12.75,
+  "MAPE_%": 36.76687191612024,
+  "pred": 4016
+ },
+ "keep": {
+  "F1": 0.8107202680067002,
+  "count_MAE": 12.852272727272727,
+  "MAPE_%": 37.93336410435031,
+  "pred": 4037
+ },
+ "fallback": {
+  "F1": 0.8118071667955657,
+  "count_MAE": 12.818181818181818,
+  "MAPE_%": 37.59926277320024,
+  "pred": 4034
+ }
+}
+m1_m_obb val [obb] conf=0.5: P=0.7806 R=0.8456 F1=0.8118 mAP50=0.8359 mAP50-95=0.4989 | car count MAE=12.82 RMSE=34.07 MAPE=37.60% exact=20.5% ±10%=36.5% | 45.1 ms/tile
+recall by size: {'<24 px': (0.6399416909620991, 686), '24-40 px': (0.9229311433986103, 1583), '>=40 px': (0.8584192439862542, 1455)}
+dense (>=50 cars): {'scenes': 19, 'MAE': 35.36842105263158, 'RMSE': 66.8738010222082, 'MAPE_%': 27.515623581953523, 'exact_count_acc_%': 5.263157894736842, 'within_10pct_acc_%': 42.10526315789473, 'mean_signed_error': 3.1578947368421053, 'total_pred': 2839, 'total_gt': 2779, 'total_error_%': 2.1590500179920835}
+Loading weights/export/m1_m_obb/coreml_fp16.mlpackage for CoreML inference...
+
+m1_m_obb test [obb] conf=0.5: P=0.6360 R=0.8455 F1=0.7260 mAP50=0.8026 mAP50-95=0.4309 | car count MAE=17.07 RMSE=67.21 MAPE=108.71% exact=15.2% ±10%=25.7% | 46.5 ms/tile
+recall by size: {'<24 px': (0.6787216148023549, 1189), '24-40 px': (0.9241285030758715, 2926), '>=40 px': (0.8216175359032502, 1323)}
+dense (>=50 cars): {'scenes': 27, 'MAE': 23.925925925925927, 'RMSE': 36.978472215701494, 'MAPE_%': 27.076019637037348, 'exact_count_acc_%': 0.0, 'within_10pct_acc_%': 40.74074074074074, 'mean_signed_error': 6.296296296296297, 'total_pred': 3799, 'total_gt': 3629, 'total_error_%': 4.684486084320749}

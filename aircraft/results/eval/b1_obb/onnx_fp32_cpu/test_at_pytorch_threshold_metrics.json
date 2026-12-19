@@ -1,0 +1,59 @@
+{
+  "conf": 0.75,
+  "geometry": "obb",
+  "border_mode": "fallback",
+  "scenes": 70,
+  "gt_objects": 2531,
+  "pred_objects": 2422,
+  "TP@0.5": 2335,
+  "precision": 0.9640792733278283,
+  "recall": 0.9225602528644804,
+  "F1": 0.9428629113668484,
+  "recall_by_size": {
+    "<32 px": [
+      0.5946745562130178,
+      338
+    ],
+    "32-96 px": [
+      0.9644714038128249,
+      1154
+    ],
+    ">96 px": [
+      0.9826756496631376,
+      1039
+    ]
+  },
+  "counting": {
+    "MAE": 3.0428571428571427,
+    "RMSE": 8.059599422871019,
+    "MAPE_%": 13.264075942469047,
+    "exact_count_acc_%": 40.0,
+    "within_10pct_acc_%": 70.0,
+    "mean_signed_error": -1.5571428571428572,
+    "total_pred": 2422,
+    "total_gt": 2531
+  },
+  "mAP50": 0.9689800431133987,
+  "mAP50_95": 0.735029552786218,
+  "timing": {
+    "device": "cpu",
+    "machine": "macOS-15.5-arm64-arm-64bit",
+    "processor": "arm",
+    "wall_s": 297.5,
+    "inference_conf_floor": 0.01,
+    "tta": false,
+    "tile": 1024,
+    "overlap": 256,
+    "batch": 1,
+    "weights": "weights/export/b1_obb/onnx_fp32_cpu.onnx",
+    "input_scale": 1.0,
+    "mean_scene_total_ms": 4195.2128571428575,
+    "mean_model_ms_per_tile": 174.47574648611968,
+    "tiles": 1674
+  },
+  "run": "b1_obb",
+  "split": "test",
+  "variant": "onnx_fp32_cpu",
+  "tta": false,
+  "input_scale": 1.0
+}

@@ -1,0 +1,294 @@
+{
+ "session": "e788b545d3bc",
+ "model": "yolo26x_ft_openimages",
+ "filename": "037_set2.jpg",
+ "conf": 0.55,
+ "count": 9,
+ "image": {
+  "width": 4800,
+  "height": 2703
+ },
+ "tiles": 1,
+ "oriented": false,
+ "timing_ms": {
+  "decode": 36.7,
+  "routing": 120.8,
+  "model": 97.5,
+  "tiling_and_model_total": 97.5,
+  "merge": 0.0,
+  "draw": 28.4,
+  "end_to_end_first_run": 283.4
+ },
+ "device": "mps",
+ "border_restored": 0,
+ "tta": false,
+ "default_conf": 0.55,
+ "is_default_threshold": true,
+ "route": {
+  "type": "photo",
+  "auto": true,
+  "p_photo": 0.5524,
+  "ms": 120.8,
+  "rule": "band_0.4",
+  "counts": {
+   "photo": 9,
+   "satellite": 8
+  }
+ },
+ "expected_error": {
+  "on": "held-out Open Images test photos",
+  "scenes": 2063,
+  "mae": 0.11,
+  "mape_pct": 6.2,
+  "exact_pct": 91.3,
+  "within10_pct": 91.3,
+  "recall": 0.93,
+  "precision": 0.962,
+  "ge3": {
+   "scenes": 89,
+   "mae": 0.93,
+   "mape_pct": 25.8,
+   "recall": 0.706
+  }
+ },
+ "model_description": "YOLO26x (COCO-pretrained, fine-tuned on Open Images airplane photos) at 640 px",
+ "detections": [
+  {
+   "id": 1,
+   "conf": 0.8496,
+   "polygon": [
+    [
+     4444.4,
+     1316.5
+    ],
+    [
+     4703.2,
+     1316.5
+    ],
+    [
+     4703.2,
+     1546.4
+    ],
+    [
+     4444.4,
+     1546.4
+    ]
+   ],
+   "center": [
+    4573.8,
+    1431.5
+   ]
+  },
+  {
+   "id": 2,
+   "conf": 0.8099,
+   "polygon": [
+    [
+     623.2,
+     329.4
+    ],
+    [
+     864.2,
+     329.4
+    ],
+    [
+     864.2,
+     553.9
+    ],
+    [
+     623.2,
+     553.9
+    ]
+   ],
+   "center": [
+    743.7,
+    441.6
+   ]
+  },
+  {
+   "id": 3,
+   "conf": 0.7904,
+   "polygon": [
+    [
+     1616.6,
+     1065.8
+    ],
+    [
+     1871.1,
+     1065.8
+    ],
+    [
+     1871.1,
+     1313.8
+    ],
+    [
+     1616.6,
+     1313.8
+    ]
+   ],
+   "center": [
+    1743.8,
+    1189.8
+   ]
+  },
+  {
+   "id": 4,
+   "conf": 0.7768,
+   "polygon": [
+    [
+     2546.9,
+     755.6
+    ],
+    [
+     2793.8,
+     755.6
+    ],
+    [
+     2793.8,
+     991.4
+    ],
+    [
+     2546.9,
+     991.4
+    ]
+   ],
+   "center": [
+    2670.4,
+    873.5
+   ]
+  },
+  {
+   "id": 5,
+   "conf": 0.77,
+   "polygon": [
+    [
+     369.3,
+     1535.8
+    ],
+    [
+     610.8,
+     1535.8
+    ],
+    [
+     610.8,
+     1771.0
+    ],
+    [
+     369.3,
+     1771.0
+    ]
+   ],
+   "center": [
+    490.0,
+    1653.4
+   ]
+  },
+  {
+   "id": 6,
+   "conf": 0.7671,
+   "polygon": [
+    [
+     2340.1,
+     1613.6
+    ],
+    [
+     2559.6,
+     1613.6
+    ],
+    [
+     2559.6,
+     1825.2
+    ],
+    [
+     2340.1,
+     1825.2
+    ]
+   ],
+   "center": [
+    2449.9,
+    1719.4
+   ]
+  },
+  {
+   "id": 7,
+   "conf": 0.7469,
+   "polygon": [
+    [
+     1083.6,
+     1564.9
+    ],
+    [
+     1381.5,
+     1564.9
+    ],
+    [
+     1381.5,
+     1806.8
+    ],
+    [
+     1083.6,
+     1806.8
+    ]
+   ],
+   "center": [
+    1232.6,
+    1685.8
+   ]
+  },
+  {
+   "id": 8,
+   "conf": 0.6684,
+   "polygon": [
+    [
+     2805.1,
+     312.7
+    ],
+    [
+     3036.5,
+     312.7
+    ],
+    [
+     3036.5,
+     629.0
+    ],
+    [
+     2805.1,
+     629.0
+    ]
+   ],
+   "center": [
+    2920.8,
+    470.9
+   ]
+  },
+  {
+   "id": 9,
+   "conf": 0.6114,
+   "polygon": [
+    [
+     177.5,
+     1087.0
+    ],
+    [
+     364.4,
+     1087.0
+    ],
+    [
+     364.4,
+     1290.6
+    ],
+    [
+     177.5,
+     1290.6
+    ]
+   ],
+   "center": [
+    270.9,
+    1188.8
+   ]
+  }
+ ],
+ "annotated_url": "/api/annotated/e788b545d3bc.jpg?c=0.55",
+ "ground_truth_count": 8,
+ "note": "external dataset (HRPlanesv2), never trained on"
+}

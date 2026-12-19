@@ -1,0 +1,13 @@
+Model,Class,Recall,GT,Count MAE,RMSE,MAPE %,Exact %,±10 % %,Total error %,Pred/GT ships
+B1 YOLO26s OBB,large ships (>= 50 m),0.736,246,0.56,1.43,30.0,76.9,36.4,1.6,250/246
+B1 YOLO26s OBB,small boats (< 50 m),,,6.68,15.18,50.4,25.0,41.6,1.7,8863/8714
+B1 YOLO26s OBB + half-size pass (website),large ships (>= 50 m),0.789,246,0.54,1.41,29.3,76.9,39.4,4.1,256/246
+B1 YOLO26s OBB + half-size pass (website),small boats (< 50 m),,,6.66,15.17,50.4,25.0,41.6,1.7,8861/8714
+E0 YOLO26n OBB,large ships (>= 50 m),0.691,246,0.54,1.53,30.4,75.0,33.3,-5.7,232/246
+E0 YOLO26n OBB,small boats (< 50 m),,,8.03,17.24,72.9,19.4,36.6,3.4,9009/8714
+E0 YOLO26n OBB + half-size pass (website),large ships (>= 50 m),0.748,246,0.53,1.56,27.5,77.8,39.4,-0.4,245/246
+E0 YOLO26n OBB + half-size pass (website),small boats (< 50 m),,,7.98,17.22,72.9,19.4,36.6,3.4,9012/8714
+F1 = B1 + land negatives,large ships (>= 50 m),0.715,246,0.63,1.91,30.7,76.9,36.4,0.0,246/246
+F1 = B1 + land negatives,small boats (< 50 m),,,6.32,13.12,48.9,16.7,32.7,0.6,8765/8714
+F1 = B1 + land negatives + half-size pass (website),large ships (>= 50 m),0.760,246,0.61,1.87,28.9,75.9,33.3,0.0,246/246
+F1 = B1 + land negatives + half-size pass (website),small boats (< 50 m),,,6.30,13.11,48.9,16.7,33.7,0.6,8766/8714

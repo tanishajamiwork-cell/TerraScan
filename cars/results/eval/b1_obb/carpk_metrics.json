@@ -1,0 +1,92 @@
+{
+  "conf": 0.45,
+  "geometry": "hbb",
+  "border_mode": "fallback",
+  "scenes": 459,
+  "counting_cars": {
+    "scenes": 459,
+    "MAE": 103.15904139433552,
+    "RMSE": 110.29001183352757,
+    "MAPE_%": 99.66787791429229,
+    "exact_count_acc_%": 0.0,
+    "within_10pct_acc_%": 0.0,
+    "mean_signed_error": -103.15904139433552,
+    "total_pred": 150,
+    "total_gt": 47500,
+    "total_error_%": -99.68421052631578
+  },
+  "counting_cars_dense_ge50": {
+    "scenes": 414,
+    "MAE": 112.41787439613526,
+    "RMSE": 115.88317663931777,
+    "MAPE_%": 99.7000343500445,
+    "exact_count_acc_%": 0.0,
+    "within_10pct_acc_%": 0.0,
+    "mean_signed_error": -112.41787439613526,
+    "total_pred": 146,
+    "total_gt": 46687,
+    "total_error_%": -99.68727911410028
+  },
+  "counting_vehicles": {
+    "scenes": 459,
+    "MAE": 99.99346405228758,
+    "RMSE": 107.03065958641602,
+    "MAPE_%": 96.85545246912855,
+    "exact_count_acc_%": 0.0,
+    "within_10pct_acc_%": 0.0,
+    "mean_signed_error": -99.99346405228758,
+    "total_pred": 1603,
+    "total_gt": 47500,
+    "total_error_%": -96.62526315789474
+  },
+  "gt_cars": 47500,
+  "pred_cars": 150,
+  "TP@0.5": 54,
+  "precision": 0.36,
+  "recall": 0.0011368421052631579,
+  "F1": 0.002266526757607555,
+  "vehicles_agnostic": {
+    "precision": 0.9232688708671242,
+    "recall": 0.031157894736842107,
+    "F1": 0.060281449198623306
+  },
+  "recall_by_size": {
+    "<24 px": [
+      0.0,
+      11
+    ],
+    "24-40 px": [
+      0.013966480446927373,
+      1074
+    ],
+    ">=40 px": [
+      0.0008402456102553054,
+      46415
+    ]
+  },
+  "mAP50": 0.05746873988659999,
+  "mAP50_95": 0.018686556561174437,
+  "timing": {
+    "device": "mps",
+    "machine": "macOS-15.5-arm64-arm-64bit",
+    "processor": "arm",
+    "wall_s": 72.4,
+    "inference_conf_floor": 0.01,
+    "tta": false,
+    "tile": 1024,
+    "overlap": 256,
+    "batch": 4,
+    "weights": "runs/b1_obb/weights/best.pt",
+    "input_scale": 1.0,
+    "agnostic_topk": true,
+    "max_det": 1000,
+    "mean_scene_total_ms": 140.68082788671023,
+    "mean_model_ms_per_tile": 69.61960784313726,
+    "tiles": 918
+  },
+  "run": "b1_obb",
+  "split": "carpk",
+  "variant": "pytorch_fp32",
+  "tta": false,
+  "input_scale": 1.0
+}

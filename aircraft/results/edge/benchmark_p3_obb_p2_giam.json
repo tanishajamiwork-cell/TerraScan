@@ -1,0 +1,155 @@
+{
+  "run": "p3_obb_p2_giam",
+  "variants": {
+    "pytorch_fp32_mps": {
+      "variant": "pytorch_fp32_mps",
+      "model_file": "runs/p3_obb_p2_giam/weights/best.pt",
+      "size_mb": 22.26,
+      "load_s": 0.05,
+      "n_timed_tiles": 50,
+      "latency_ms_median": 64.98,
+      "latency_ms_p90": 67.11,
+      "latency_ms_mean": 65.15,
+      "fps": 15.39,
+      "breakdown_ms_median": {
+        "preprocess": 1.17,
+        "inference": 13.15,
+        "postprocess": 49.88
+      },
+      "peak_rss_mb": 855.6,
+      "mean_detections_per_tile_at_conf_0.01": 7.7,
+      "mps_driver_allocated_mb": 1155.4
+    },
+    "pytorch_fp16_mps": {
+      "variant": "pytorch_fp16_mps",
+      "model_file": "runs/p3_obb_p2_giam/weights/best.pt",
+      "size_mb": 22.26,
+      "load_s": 0.05,
+      "n_timed_tiles": 50,
+      "latency_ms_median": 49.85,
+      "latency_ms_p90": 50.34,
+      "latency_ms_mean": 49.89,
+      "fps": 20.06,
+      "breakdown_ms_median": {
+        "preprocess": 0.91,
+        "inference": 10.99,
+        "postprocess": 37.39
+      },
+      "peak_rss_mb": 846.0,
+      "mean_detections_per_tile_at_conf_0.01": 7.7,
+      "mps_driver_allocated_mb": 1157.5
+    },
+    "pytorch_fp32_cpu": {
+      "variant": "pytorch_fp32_cpu",
+      "model_file": "runs/p3_obb_p2_giam/weights/best.pt",
+      "size_mb": 22.26,
+      "load_s": 0.04,
+      "n_timed_tiles": 50,
+      "latency_ms_median": 332.08,
+      "latency_ms_p90": 341.79,
+      "latency_ms_mean": 334.5,
+      "fps": 3.01,
+      "breakdown_ms_median": {
+        "preprocess": 1.15,
+        "inference": 329.44,
+        "postprocess": 0.87
+      },
+      "peak_rss_mb": 1295.7,
+      "mean_detections_per_tile_at_conf_0.01": 7.7
+    },
+    "coreml_fp32": {
+      "variant": "coreml_fp32",
+      "model_file": "weights/export/p3_obb_p2_giam/coreml_fp32.mlpackage",
+      "size_mb": 42.15,
+      "load_s": 0.0,
+      "n_timed_tiles": 50,
+      "latency_ms_median": 201.42,
+      "latency_ms_p90": 213.41,
+      "latency_ms_mean": 201.09,
+      "fps": 4.96,
+      "breakdown_ms_median": {
+        "preprocess": 1.28,
+        "inference": 199.72,
+        "postprocess": 0.11
+      },
+      "peak_rss_mb": 988.4,
+      "mean_detections_per_tile_at_conf_0.01": 9.6
+    },
+    "coreml_fp16": {
+      "variant": "coreml_fp16",
+      "model_file": "weights/export/p3_obb_p2_giam/coreml_fp16.mlpackage",
+      "size_mb": 21.23,
+      "load_s": 0.01,
+      "n_timed_tiles": 50,
+      "latency_ms_median": 27.1,
+      "latency_ms_p90": 28.73,
+      "latency_ms_mean": 27.86,
+      "fps": 36.89,
+      "breakdown_ms_median": {
+        "preprocess": 1.0,
+        "inference": 25.78,
+        "postprocess": 0.09
+      },
+      "peak_rss_mb": 824.1,
+      "mean_detections_per_tile_at_conf_0.01": 9.6
+    },
+    "coreml_w8a16": {
+      "variant": "coreml_w8a16",
+      "model_file": "weights/export/p3_obb_p2_giam/coreml_w8a16.mlpackage",
+      "size_mb": 10.88,
+      "load_s": 0.0,
+      "n_timed_tiles": 50,
+      "latency_ms_median": 27.27,
+      "latency_ms_p90": 31.73,
+      "latency_ms_mean": 28.22,
+      "fps": 36.67,
+      "breakdown_ms_median": {
+        "preprocess": 1.19,
+        "inference": 25.75,
+        "postprocess": 0.1
+      },
+      "peak_rss_mb": 826.9,
+      "mean_detections_per_tile_at_conf_0.01": 9.5
+    },
+    "onnx_fp32_cpu": {
+      "variant": "onnx_fp32_cpu",
+      "model_file": "weights/export/p3_obb_p2_giam/onnx_fp32_cpu.onnx",
+      "size_mb": 42.08,
+      "load_s": 0.01,
+      "n_timed_tiles": 50,
+      "latency_ms_median": 200.3,
+      "latency_ms_p90": 212.17,
+      "latency_ms_mean": 201.81,
+      "fps": 4.99,
+      "breakdown_ms_median": {
+        "preprocess": 2.73,
+        "inference": 196.9,
+        "postprocess": 0.17
+      },
+      "peak_rss_mb": 1647.3,
+      "mean_detections_per_tile_at_conf_0.01": 9.6
+    },
+    "onnx_int8_cpu": {
+      "variant": "onnx_int8_cpu",
+      "model_file": "weights/export/p3_obb_p2_giam/onnx_int8_cpu.onnx",
+      "size_mb": 12.12,
+      "load_s": 0.01,
+      "n_timed_tiles": 50,
+      "latency_ms_median": 220.9,
+      "latency_ms_p90": 252.67,
+      "latency_ms_mean": 231.87,
+      "fps": 4.53,
+      "breakdown_ms_median": {
+        "preprocess": 3.22,
+        "inference": 216.93,
+        "postprocess": 0.22
+      },
+      "peak_rss_mb": 1539.4,
+      "mean_detections_per_tile_at_conf_0.01": 9.5
+    }
+  },
+  "machine": "macOS-15.5-arm64-arm-64bit",
+  "python": "3.12.16",
+  "params_M": 10.615,
+  "gflops_at_1024": 74.86
+}

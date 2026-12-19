@@ -1,0 +1,124 @@
+{
+  "conf": 0.55,
+  "geometry": "obb",
+  "border_mode": "fallback",
+  "two_scale": true,
+  "scenes": 108,
+  "counting_ships": {
+    "scenes": 108,
+    "MAE": 6.75,
+    "RMSE": 15.111008986583013,
+    "MAPE_%": 45.135420859144574,
+    "exact_count_acc_%": 23.14814814814815,
+    "within_10pct_acc_%": 42.592592592592595,
+    "mean_signed_error": 1.4537037037037037,
+    "total_pred": 9117,
+    "total_gt": 8960,
+    "total_error_%": 1.7522321428571428
+  },
+  "counting_ships_dense_ge50": {
+    "scenes": 25,
+    "MAE": 19.2,
+    "RMSE": 29.83554926593442,
+    "MAPE_%": 8.149753782887133,
+    "exact_count_acc_%": 8.0,
+    "within_10pct_acc_%": 72.0,
+    "mean_signed_error": 8.32,
+    "total_pred": 8272,
+    "total_gt": 8064,
+    "total_error_%": 2.579365079365079
+  },
+  "counting_large_ships_ge50m": {
+    "scenes": 108,
+    "MAE": 0.5370370370370371,
+    "RMSE": 1.4076510510355476,
+    "MAPE_%": 29.306878166292748,
+    "exact_count_acc_%": 76.85185185185185,
+    "within_10pct_acc_%": 39.39393939393939,
+    "mean_signed_error": 0.09259259259259259,
+    "total_pred": 256,
+    "total_gt": 246,
+    "total_error_%": 4.0650406504065035
+  },
+  "counting_small_boats_lt50m": {
+    "scenes": 108,
+    "MAE": 6.657407407407407,
+    "RMSE": 15.17277044454845,
+    "MAPE_%": 50.42364880108126,
+    "exact_count_acc_%": 25.0,
+    "within_10pct_acc_%": 41.584158415841586,
+    "mean_signed_error": 1.3611111111111112,
+    "total_pred": 8861,
+    "total_gt": 8714,
+    "total_error_%": 1.686940555428047
+  },
+  "counting_ships_ge12m_no_mini_boats": {
+    "scenes": 108,
+    "MAE": 3.5833333333333335,
+    "RMSE": 7.015195147888829,
+    "MAPE_%": 40.84734243209969,
+    "exact_count_acc_%": 37.96296296296296,
+    "within_10pct_acc_%": 38.2716049382716,
+    "mean_signed_error": -0.4722222222222222,
+    "total_pred": 3218,
+    "total_gt": 3269,
+    "total_error_%": -1.560110125420618
+  },
+  "recall_large_ships_ge50m": [
+    0.7886178861788617,
+    246
+  ],
+  "gt_ships": 8960,
+  "pred_ships": 9117,
+  "TP@0.5": 8445,
+  "precision": 0.9262915432708128,
+  "recall": 0.9425223214285714,
+  "F1": 0.9343364496321293,
+  "recall_by_size": {
+    "<24 px": [
+      0.5462184873949579,
+      119
+    ],
+    "24-48 px": [
+      0.9479323308270676,
+      5320
+    ],
+    "48-96 px": [
+      0.9573277369709688,
+      2859
+    ],
+    "96-256 px": [
+      0.9151103565365025,
+      589
+    ],
+    ">=256 px (longer than tile overlap)": [
+      0.8356164383561644,
+      73
+    ]
+  },
+  "mAP50": 0.9621515055406258,
+  "mAP50_95": 0.6323127632776343,
+  "timing": {
+    "device": "mps",
+    "machine": "macOS-15.5-arm64-arm-64bit",
+    "processor": "arm",
+    "wall_s": 74.6,
+    "inference_conf_floor": 0.01,
+    "tta": false,
+    "tile": 1024,
+    "overlap": 256,
+    "batch": 4,
+    "weights": "runs/b1_obb/weights/best.pt",
+    "input_scale": 1.0,
+    "agnostic_topk": true,
+    "max_det": 1000,
+    "mean_scene_total_ms": 919.3472222222224,
+    "mean_model_ms_per_tile": 73.73483217521014,
+    "tiles": 1473
+  },
+  "run": "b1_obb",
+  "split": "test",
+  "variant": "pytorch_fp32",
+  "tta": false,
+  "input_scale": 1.0
+}

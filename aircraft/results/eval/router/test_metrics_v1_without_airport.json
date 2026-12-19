@@ -1,0 +1,42 @@
+{
+ "router": {
+  "C": 30,
+  "cv_balanced_accuracy": 0.9911377183967112,
+  "train": {
+   "satellite_dota_train": 500,
+   "photo_openimages_val": 699
+  }
+ },
+ "test": {
+  "dota_val_scenes": {
+   "images": 30,
+   "true_route": "satellite",
+   "accuracy_%": 96.66666666666667,
+   "misrouted": 1
+  },
+  "dota_test_scenes": {
+   "images": 70,
+   "true_route": "satellite",
+   "accuracy_%": 95.71428571428572,
+   "misrouted": 3
+  },
+  "dota_val_other": {
+   "images": 200,
+   "true_route": "satellite",
+   "accuracy_%": 99.0,
+   "misrouted": 2
+  },
+  "hrplanesv2": {
+   "images": 210,
+   "true_route": "satellite",
+   "accuracy_%": 97.61904761904762,
+   "misrouted": 5
+  },
+  "openimages_test": {
+   "images": 2246,
+   "true_route": "photo",
+   "accuracy_%": 97.9073909171861,
+   "misrouted": 47
+  }
+ }
+}

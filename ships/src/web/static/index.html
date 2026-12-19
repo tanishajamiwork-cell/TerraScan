@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satellite ship counter</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --muted:#5b6470; --line:#dde1e6; --accent:#0b6bcb; --warn:#a4380b; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }   /* author display rules (e.g. .badge) must not override the hidden attribute */
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:18px 28px; background:var(--card); border-bottom:1px solid var(--line); }
+  header h1 { margin:0; font-size:20px; }
+  header p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+  main { display:grid; grid-template-columns: 320px 1fr; gap:20px; padding:20px 28px; align-items:start; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; }
+  label { display:block; font-weight:600; font-size:13px; margin:14px 0 6px; }
+  label:first-child { margin-top:0; }
+  select, button, input[type=file] { width:100%; font:inherit; }
+  select { padding:7px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  #drop { border:2px dashed var(--line); border-radius:8px; padding:18px; text-align:center; color:var(--muted); cursor:pointer; }
+  #drop.over { border-color:var(--accent); background:#eef5fc; }
+  #drop strong { color:var(--ink); display:block; word-break:break-all; }
+  .row { display:flex; align-items:center; gap:10px; }
+  input[type=range] { flex:1; }
+  #confv { font-variant-numeric:tabular-nums; width:42px; text-align:right; font-weight:600; }
+  .hint { font-size:12px; color:var(--muted); margin-top:4px; }
+  button { margin-top:16px; padding:10px; border:0; border-radius:6px; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+  button:disabled { background:#9bb7d4; cursor:default; }
+  .stats { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+  .stat .v { font-size:28px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .stat .k { font-size:12px; color:var(--muted); }
+  .stat.big .v { color:var(--accent); font-size:40px; }
+  #viewer { position:relative; overflow:auto; max-height:70vh; border:1px solid var(--line); border-radius:6px; background:#222; }
+  #viewer img { display:block; max-width:100%; cursor:zoom-in; }
+  #viewer.zoom img { max-width:none; cursor:zoom-out; }
+  .downloads { display:flex; gap:10px; margin:12px 0; }
+  .downloads a { padding:7px 12px; border:1px solid var(--line); border-radius:6px; text-decoration:none; color:var(--accent); font-weight:600; font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+  th, td { text-align:right; padding:4px 8px; border-bottom:1px solid var(--line); }
+  th:first-child, td:first-child { text-align:left; }
+  #tablewrap { max-height:320px; overflow:auto; }
+  #status { margin-top:12px; font-size:13px; color:var(--muted); min-height:18px; }
+  #status.err { color:var(--warn); }
+  .empty { color:var(--muted); text-align:center; padding:60px 20px; }
+  details { margin-top:14px; font-size:13px; color:var(--muted); }
+  details summary { cursor:pointer; }
+  .warn { background:#fff6e5; border:1px solid #f0d9a8; color:#5a4310; padding:8px 10px; border-radius:6px; }
+  button.secondary { background:#fff; color:var(--accent); border:1px solid var(--line); margin-top:10px; padding:7px; }
+  .acc { margin:0 0 14px; padding:10px 12px; background:#eef5fc; border-radius:6px; font-size:13px; }
+  .badge { display:inline-block; font-size:11px; font-weight:700; padding:1px 6px; border-radius:4px; background:#fff6e5; color:#7a4b00; margin-left:6px; }
+  @media (max-width: 860px) { main { grid-template-columns:1fr; } .stats { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Satellite ship counter</h1>
+  <p>Upload a top-down satellite or aerial image of a port, harbour, anchorage or coastline and the ships are counted straight away.
+     Or <a href="/map" style="font-weight:600">🚢 open the ports map</a> to pick a harbour anywhere in the world and count the ships in an area of its satellite view.</p>
+</header>
+<main>
+  <section class="card">
+    <label>Image</label>
+    <div id="drop" tabindex="0">Drop an image here or click to choose<br><span class="hint">JPG, PNG or TIFF, any size. Counting starts as soon as you choose a file.</span><strong id="fname"></strong></div>
+    <input id="file" type="file" accept="image/*,.tif,.tiff" hidden>
+
+    <label for="model">Model</label>
+    <select id="model"></select>
+    <div class="hint" id="modelhint"></div>
+
+    <label for="gsd">Image resolution (metres per pixel)</label>
+    <input id="gsd" type="number" min="0.01" max="30" step="0.01" placeholder="e.g. 0.5" style="width:100%;padding:7px;border:1px solid var(--line);border-radius:6px;font:inherit">
+    <div class="hint"><strong>Needed to leave out mini boats.</strong> With it, every ship's length is measured in metres: mini boats are shown in grey and not counted, the rest are split into <em>medium boats/ships</em> and <em>large ships</em> (50 m or longer). Without it, every boat is counted.</div>
+
+    <label for="minlen">Do not count boats shorter than (m)</label>
+    <input id="minlen" type="number" min="0" max="400" step="1" value="12" style="width:100%;padding:7px;border:1px solid var(--line);border-radius:6px;font:inherit">
+    <div class="hint">Default 12 m: dinghies, jet skis and small motorboats are left out. 0 counts everything.</div>
+
+    <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input id="longships" type="checkbox" checked> Look for very long ships (tankers, warships)</label>
+    <div class="hint">Runs the image a second time at half size so ships too long for one tile are counted once. On the test images 55 of the 59 long ships it added were real. Switch it off for container terminals, where long container stacks on the quay can be mistaken for ships. Changing it updates the count instantly.</div>
+
+    <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input id="verify" type="checkbox"> Experimental: double-check every box</label>
+    <div class="hint">Off by default. A second small network looks at each box again, with its surroundings, and leaves out boxes it judges are not ships (drawn thin violet, not counted). <strong>Measured, it did not help:</strong> on the held-out test images the counting error rose slightly (6.63 → 6.94 ships per image), and on a Mumbai port area it removed real tugs while keeping crane shadows. For container terminals, switching off "Look for very long ships" and entering the resolution work better.</div>
+
+    <button id="go" disabled>Count ships</button>
+    <div id="status"></div>
+    <details id="adv">
+      <summary>Advanced: detection threshold</summary>
+      <p class="warn">Leave this alone for the most accurate count. The default was calibrated on validation images for the selected model. Changing it <strong>changes the count</strong>: lower finds more ships but adds false ones, higher misses some.</p>
+      <div class="row"><input id="conf" type="range" min="0.05" max="0.95" step="0.01" value="0.5"><span id="confv">0.50</span></div>
+      <button id="reset" class="secondary" type="button">Reset to calibrated value</button>
+    </details>
+    <details><summary>How the count is made</summary>
+      <p>The image is cut into overlapping 1024×1024 tiles at full resolution, so small boats are not shrunk away. Each tile goes through a YOLO26 detector with rotated boxes that we trained on the ships of the DOTA satellite/aerial dataset, including harbours and container yards with no ships so that quays and containers are not counted. Duplicates from overlapping tiles are merged, so each ship is counted once. Very long ships (warships, tankers) do not fit inside one full-size tile, so the image is also run once at half size, where they fit whole; that pass contributes only ships longer than the tile overlap and replaces the pieces of them found at full size.</p>
+      <p>The ship count is the number of boxes above the calibrated threshold. With a resolution given, a ship's length is the long side of its box × metres per pixel; 50 m or more counts as a <em>large ship</em>. The detector works best when ships are at least about 20 pixels long (typical of 0.1–1 m satellite imagery).</p>
+    </details>
+  </section>
+
+  <section class="card" id="out">
+    <div class="empty" id="empty">Results will appear here.</div>
+    <div id="res" hidden>
+      <div class="stats">
+        <div class="stat big"><div class="v" id="count">0</div><div class="k"><span id="countk">ships counted</span> <span class="badge" id="custom" hidden>custom threshold</span></div></div>
+        <div class="stat"><div class="v" id="time">0</div><div class="k">processing time (s)</div></div>
+        <div class="stat"><div class="v" id="large">–</div><div class="k" id="largek">large ≥ 50 m / medium / mini (not counted)</div></div>
+        <div class="stat"><div class="v" id="size">0</div><div class="k">image size (px)</div></div>
+        <div class="stat"><div class="v" id="pai">–</div><div class="k" id="paik">Port Activity Index (ships per km² of image)</div></div>
+      </div>
+      <div class="acc warn" id="nogsd" hidden>No resolution given, so lengths are unknown and <strong>mini boats are included in this count</strong>. Enter the image resolution (metres per pixel) to leave them out.</div>
+      <div class="acc" id="acc"></div>
+      <div class="hint" id="timing"></div>
+      <div class="downloads"><a id="dlimg" download>Download annotated image</a><a id="dlcsv">Download detections (CSV)</a></div>
+      <div id="viewer"><img id="img" alt="Annotated detections"></div>
+      <div class="hint">Click the image to view it at full resolution. Yellow boxes are counted ships (medium boats/ships when a resolution is given), red boxes large ships, thin grey boxes mini boats that are not counted, thin violet boxes things the double-check judged not to be ships (piers, quays, containers). Counted ships are numbered as in the table (numbers are hidden on images with more than 400 ships).</div>
+      <h3 style="font-size:15px;margin:18px 0 8px">Detections</h3>
+      <div id="tablewrap"><table><thead><tr><th>ID</th><th>Size</th><th>Counted</th><th>Length (m)</th><th>Confidence</th><th>Centre x</th><th>Centre y</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let file = null, session = null, models = [], pending = null;
+const cur = () => models.find(x => x.name === $('model').value);
+
+async function loadModels() {
+  const r = await fetch('/api/models'); const j = await r.json(); models = j.models;
+  if (!models.length) { setStatus('No trained model found in runs/*/weights/best.pt', true); return; }
+  $('model').innerHTML = models.map(m => `<option value="${m.name}">${m.description}${m.recommended ? ' (recommended)' : ''}</option>`).join('');
+  const rec = models.find(m => m.recommended); if (rec) $('model').value = rec.name;
+  $('conf').min = j.conf_floor; onModel();
+}
+function onModel() {
+  const m = cur(); if (!m) return;
+  setConf(m.default_conf);
+  let h = m.recommended ? 'Recommended: lowest ship-counting error on the validation images. ' : '';
+  h += m.calibrated ? `Calibrated threshold ${m.default_conf.toFixed(2)}` : 'Not yet calibrated';
+  if (m.tta) h += ', with flip test-time augmentation (slower, more accurate on validation)';
+  $('modelhint').textContent = h + '.';
+  session = null;
+}
+function setConf(v) { $('conf').value = v; $('confv').textContent = Number(v).toFixed(2); }
+function setStatus(t, err=false) { $('status').textContent = t; $('status').className = err ? 'err' : ''; }
+function pick(f) { if (!f) return; file = f; $('fname').textContent = f.name; $('go').disabled = false; session = null; }
+
+$('drop').onclick = () => $('file').click();
+$('drop').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') $('file').click(); };
+$('file').onchange = e => { pick(e.target.files[0]); if (file) run(); };
+['dragover','dragenter'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave','drop'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
+$('drop').addEventListener('drop', e => { pick(e.dataTransfer.files[0]); if (file) run(); });
+$('model').onchange = () => { onModel(); if (file) run(); };
+$('conf').oninput = () => {
+  $('confv').textContent = Number($('conf').value).toFixed(2);
+  if (!session) return;
+  clearTimeout(pending); pending = setTimeout(rethreshold, 200);
+};
+let lastDefault = null;
+$('reset').onclick = () => { setConf(lastDefault ?? cur().default_conf); if (session) rethreshold(); };
+$('viewer').onclick = () => $('viewer').classList.toggle('zoom');
+$('go').onclick = run;
+$('longships').onchange = () => { if (session) rethreshold(); };
+$('verify').onchange = () => { if (session) rethreshold(); };
+$('minlen').oninput = () => { if (!session) return; clearTimeout(pending); pending = setTimeout(rethreshold, 300); };
+
+async function run() {
+  if (!file) return;
+  setConf(cur().default_conf);              // every new count starts from the calibrated setting
+  const fd = new FormData(); fd.append('file', file); fd.append('model', $('model').value);
+  if ($('gsd').value) fd.append('gsd', $('gsd').value);
+  fd.append('min_length_m', $('minlen').value || '0');
+  fd.append('long_ships', $('longships').checked);
+  fd.append('verify_ships', $('verify').checked);
+  $('go').disabled = true; setStatus('Counting: running the detector over the whole image…');
+  const t0 = performance.now();
+  try {
+    const r = await fetch('/api/detect', {method:'POST', body:fd});
+    const j = await r.json(); if (!r.ok) throw new Error(j.detail || r.statusText);
+    session = j.session; setConf(j.default_conf); show(j, (performance.now() - t0) / 1000);
+    setStatus((j.count_large != null ? `Done: ${j.count} ships counted (${j.count_large} large, ${j.count_medium} medium; ${j.count_mini_not_counted} mini boats left out).` : `Done: ${j.count} ships (all sizes: no resolution given).`) + notShips(j));
+  } catch (e) { setStatus('Error: ' + e.message, true); }
+  $('go').disabled = false;
+}
+
+async function rethreshold() {
+  const fd = new FormData(); fd.append('session', session); fd.append('conf', $('conf').value);
+  fd.append('min_length_m', $('minlen').value || '0');
+  fd.append('long_ships', $('longships').checked);
+  fd.append('verify_ships', $('verify').checked);
+  try {
+    const r = await fetch('/api/threshold', {method:'POST', body:fd});
+    const j = await r.json(); if (!r.ok) throw new Error(j.detail || r.statusText);
+    show(j, null);
+    setStatus((j.is_default_threshold ? `${j.count} ships (calibrated threshold).` : `${j.count} ships at custom threshold ${j.conf.toFixed(2)}.`) + notShips(j));
+  } catch (e) { setStatus('Error: ' + e.message, true); session = null; }
+}
+
+function notShips(j) {
+  if (!j.ship_check_available) return ' (double-check not available for this model)';
+  return j.ship_check ? ` ${j.count_not_ships} box${j.count_not_ships === 1 ? '' : 'es'} left out by the double-check (violet).` : '';
+}
+
+function errLine(e) {
+  return `on ${e.scenes} ${e.on} the ship count was off by <strong>${e.mae} ships per image on average</strong> (${e.mape_pct}% of the true count), exactly right on ${e.exact_pct}% and within ±10% on ${e.within10_pct}% of images`;
+}
+
+function show(j, wall) {
+  $('empty').hidden = true; $('res').hidden = false;
+  $('count').textContent = j.count;
+  $('large').textContent = j.count_large != null ? `${j.count_large} / ${j.count_medium} / ${j.count_mini_not_counted}` : '–';
+  const act = j.activity || {};
+  if (act.ships_per_km2 != null) {
+    $('pai').textContent = act.ships_per_km2;
+    $('paik').textContent = `Port Activity Index: ships per km² of image (${act.large_ships_per_km2} large/km², area ${act.area_km2} km²)`;
+  } else {
+    $('pai').textContent = act.ships_per_megapixel ?? '–';
+    $('paik').textContent = 'ships per megapixel (enter the resolution for ships per km²)';
+  }
+  $('countk').textContent = j.mini_boat_filter ? `ships ≥ ${j.min_length_m} m counted` : 'ships counted (all sizes)';
+  $('nogsd').hidden = j.gsd != null;
+  $('custom').hidden = j.is_default_threshold;
+  const t = j.timing_ms;
+  $('time').textContent = (t.end_to_end_first_run / 1000).toFixed(2);
+  lastDefault = j.default_conf;
+  $('size').textContent = `${j.image.width}×${j.image.height}`;
+  const e = j.mini_boat_filter && j.expected_error_no_mini ? j.expected_error_no_mini : j.expected_error,
+        d = j.mini_boat_filter ? null : j.expected_error_dense, c = j.expected_error_large;
+  let h = '';
+  if (e) {
+    h = `<strong>How accurate is this count?</strong> Measured with this model: ${errLine(e)}` +
+        (e.recall != null ? `; it found ${(e.recall*100).toFixed(1)}% of the ships and ${(e.precision*100).toFixed(1)}% of its detections were real ships.` : '.');
+    if (d) h += ` On the ${d.scenes} busiest harbours (50+ ships) it was off by ${d.mae} ships (${d.mape_pct}%).`;
+    if (j.mini_boat_filter && !j.expected_error_no_mini) h += ` <em>(That figure is for all boats; your ${j.min_length_m} m limit was not measured.)</em>`;
+    if (c && j.count_large != null) h += ` The large-ship count (50 m or longer) was off by ${c.mae} per image on average.`;
+    h += ' Ships close to the length limit can fall on either side of it, because the measured length depends on how tightly the box fits. Other likely misses are boats moored tightly side by side and ships in shadow or haze.';
+    if (!j.is_default_threshold) h += ' <em>These figures apply to the calibrated threshold, not your custom one.</em>';
+    if (j.long_ship_pass_available && !j.long_ship_pass) h += ' <em>Measured with the long-ship pass on; with it off, very long ships may be split in two or missed.</em>';
+  } else h = 'This model has not been evaluated yet, so its error is unknown.';
+  $('acc').innerHTML = h;
+  $('timing').textContent = `Server time on ${j.device.toUpperCase()}: detector ${(t.model/1000).toFixed(2)} s on ${j.tiles} tile${j.tiles > 1 ? 's' : ''}${j.tiles_half_size ? (j.long_ship_pass ? ` + ${j.tiles_half_size} at half size (${j.long_from_half_size} long ship${j.long_from_half_size === 1 ? '' : 's'})` : ' (long-ship pass switched off)') : ''}, merge ${t.merge.toFixed(0)} ms, drawing ${t.draw.toFixed(0)} ms` +
+    (wall ? ` · round trip incl. upload ${wall.toFixed(2)} s` : '') + ` · ${j.oriented ? 'rotated' : 'horizontal'} boxes${j.tta ? ' · flip TTA' : ''} · model ${j.model}`;
+  $('img').src = j.annotated_url;
+  $('dlimg').href = j.annotated_url; $('dlimg').download = (j.filename || 'image').replace(/\.[^.]+$/, '') + `_ships_${j.count}.jpg`;
+  $('dlcsv').href = `/api/detections/${j.session}.csv`;
+  $('rows').innerHTML = j.detections.map(d => `<tr${d.counted ? '' : ' style="color:#999"'}><td>${d.id ?? ''}</td><td>${d.size ?? 'ship'}</td><td>${d.counted ? 'yes' : 'no'}</td><td>${d.length_m ?? ''}</td><td>${d.conf.toFixed(3)}</td><td>${d.center[0].toFixed(0)}</td><td>${d.center[1].toFixed(0)}</td></tr>`).join('');
+}
+loadModels();
+</script>
+</body>
+</html>

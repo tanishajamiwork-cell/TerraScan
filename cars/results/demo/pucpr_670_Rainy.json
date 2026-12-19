@@ -1,0 +1,175 @@
+{
+ "session": "cce0f52268f3",
+ "model": "e0_n_obb",
+ "filename": "670_Rainy.jpg",
+ "conf": 0.5,
+ "count": 0,
+ "count_large_vehicles": 4,
+ "count_all_vehicles": 4,
+ "image": {
+  "width": 1280,
+  "height": 720
+ },
+ "tiles": 2,
+ "oriented": true,
+ "image_kind": "satellite",
+ "input_scale": 1.0,
+ "timing_ms": {
+  "decode": 2.9,
+  "model": 51.6,
+  "tiling_and_model_total": 52.6,
+  "merge": 0.4,
+  "draw": 3.1,
+  "end_to_end_first_run": 59.1
+ },
+ "device": "mps",
+ "border_restored": 0,
+ "tta": false,
+ "default_conf": 0.5,
+ "is_default_threshold": true,
+ "expected_error": {
+  "on": "held-out DOTA test scenes",
+  "scenes": 165,
+  "mae": 18.86,
+  "mape_pct": 69.5,
+  "exact_pct": 22.4,
+  "within10_pct": 32.4,
+  "recall": 0.835,
+  "precision": 0.611
+ },
+ "expected_error_dense": {
+  "on": "dense test car parks (50+ cars)",
+  "scenes": 27,
+  "mae": 23.22,
+  "mape_pct": 24.3,
+  "exact_pct": 3.7,
+  "within10_pct": 29.6
+ },
+ "expected_error_cowc": {
+  "on": "external COWC car parks (Utah, never trained on)",
+  "scenes": 21,
+  "mae": 49.33,
+  "mape_pct": 27.3,
+  "exact_pct": 0.0,
+  "within10_pct": 9.5
+ },
+ "expected_error_kind": null,
+ "model_description": "YOLO26n, oriented boxes (edge)",
+ "detections": [
+  {
+   "id": 1,
+   "cls": 1,
+   "class": "large_vehicle",
+   "conf": 0.6925,
+   "polygon": [
+    [
+     863.8,
+     113.7
+    ],
+    [
+     860.1,
+     58.0
+    ],
+    [
+     839.1,
+     59.4
+    ],
+    [
+     842.8,
+     115.1
+    ]
+   ],
+   "center": [
+    851.5,
+    86.6
+   ]
+  },
+  {
+   "id": 2,
+   "cls": 1,
+   "class": "large_vehicle",
+   "conf": 0.6705,
+   "polygon": [
+    [
+     800.6,
+     118.9
+    ],
+    [
+     800.9,
+     60.4
+    ],
+    [
+     778.7,
+     60.3
+    ],
+    [
+     778.4,
+     118.8
+    ]
+   ],
+   "center": [
+    789.6,
+    89.6
+   ]
+  },
+  {
+   "id": 3,
+   "cls": 1,
+   "class": "large_vehicle",
+   "conf": 0.6621,
+   "polygon": [
+    [
+     829.3,
+     114.8
+    ],
+    [
+     830.0,
+     57.8
+    ],
+    [
+     809.6,
+     57.6
+    ],
+    [
+     808.9,
+     114.5
+    ]
+   ],
+   "center": [
+    819.4,
+    86.2
+   ]
+  },
+  {
+   "id": 4,
+   "cls": 1,
+   "class": "large_vehicle",
+   "conf": 0.6136,
+   "polygon": [
+    [
+     896.2,
+     113.3
+    ],
+    [
+     891.0,
+     59.5
+    ],
+    [
+     869.2,
+     61.6
+    ],
+    [
+     874.4,
+     115.4
+    ]
+   ],
+   "center": [
+    882.7,
+    87.4
+   ]
+  }
+ ],
+ "annotated_url": "/api/annotated/cce0f52268f3.jpg?c=0.5",
+ "ground_truth_car_count": 328,
+ "note": "external PUCPR+ (fixed high camera, oblique view), busiest image"
+}

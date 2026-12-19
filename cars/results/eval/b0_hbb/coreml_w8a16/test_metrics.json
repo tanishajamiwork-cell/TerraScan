@@ -1,0 +1,92 @@
+{
+  "conf": 0.4,
+  "geometry": "hbb",
+  "border_mode": "fallback",
+  "scenes": 165,
+  "counting_cars": {
+    "scenes": 165,
+    "MAE": 23.87878787878788,
+    "RMSE": 108.11200701405029,
+    "MAPE_%": 191.2906919187067,
+    "exact_count_acc_%": 16.969696969696972,
+    "within_10pct_acc_%": 32.35294117647059,
+    "mean_signed_error": 18.278787878787877,
+    "total_pred": 8454,
+    "total_gt": 5438,
+    "total_error_%": 55.461566752482526
+  },
+  "counting_cars_dense_ge50": {
+    "scenes": 27,
+    "MAE": 22.11111111111111,
+    "RMSE": 33.0549486405535,
+    "MAPE_%": 25.07681474635869,
+    "exact_count_acc_%": 7.4074074074074066,
+    "within_10pct_acc_%": 44.44444444444444,
+    "mean_signed_error": 1.2222222222222223,
+    "total_pred": 3662,
+    "total_gt": 3629,
+    "total_error_%": 0.9093414163681455
+  },
+  "counting_vehicles": {
+    "scenes": 165,
+    "MAE": 27.587878787878786,
+    "RMSE": 113.04785792671254,
+    "MAPE_%": 149.69605041386117,
+    "exact_count_acc_%": 10.303030303030303,
+    "within_10pct_acc_%": 31.515151515151512,
+    "mean_signed_error": 15.757575757575758,
+    "total_pred": 12425,
+    "total_gt": 9825,
+    "total_error_%": 26.463104325699742
+  },
+  "gt_cars": 5438,
+  "pred_cars": 8454,
+  "TP@0.5": 4610,
+  "precision": 0.5453039981074048,
+  "recall": 0.8477381390216991,
+  "F1": 0.6636913331413763,
+  "vehicles_agnostic": {
+    "precision": 0.6548088531187123,
+    "recall": 0.8280916030534351,
+    "F1": 0.7313258426966291
+  },
+  "recall_by_size": {
+    "<24 px": [
+      0.6307821698906644,
+      1189
+    ],
+    "24-40 px": [
+      0.9336978810663021,
+      2926
+    ],
+    ">=40 px": [
+      0.8526077097505669,
+      1323
+    ]
+  },
+  "mAP50": 0.7595097757903653,
+  "mAP50_95": 0.4608000704086549,
+  "timing": {
+    "device": "cpu",
+    "machine": "macOS-15.5-arm64-arm-64bit",
+    "processor": "arm",
+    "wall_s": 34.0,
+    "inference_conf_floor": 0.01,
+    "tta": false,
+    "tile": 1024,
+    "overlap": 256,
+    "batch": 1,
+    "weights": "weights/export/b0_hbb/coreml_w8a16.mlpackage",
+    "input_scale": 1.0,
+    "agnostic_topk": true,
+    "max_det": 1000,
+    "mean_scene_total_ms": 196.23030303030302,
+    "mean_model_ms_per_tile": 22.559436865823773,
+    "tiles": 1405
+  },
+  "run": "b0_hbb",
+  "split": "test",
+  "variant": "coreml_w8a16",
+  "tta": false,
+  "input_scale": 1.0
+}

@@ -1,0 +1,34 @@
+{
+  "run": "e0_n_obb",
+  "method": "Visual judgement of each crop on the sheets results/figures/audit_e0_n_obb/*.jpg by the assistant (Claude), 8 Dec 2026, with the ground-truth boxes drawn in (green car, blue large vehicle). One judge, no second opinion: treat as an estimate; every call can be re-checked on the sheets.",
+  "categories": [
+    "box between two labelled cars",
+    "hard: tiny or shadowed",
+    "label doubtful: truck/trailer labelled small-vehicle",
+    "labelled large vehicle",
+    "real car, not labelled",
+    "shifted box on a labelled car",
+    "unclear",
+    "unlabelled bus/minibus (not a car)",
+    "visible car, missed"
+  ],
+  "FP": {
+    "n": 60,
+    "judgements": {
+      "unclear": 3,
+      "real car, not labelled": 53,
+      "box between two labelled cars": 1,
+      "labelled large vehicle": 1,
+      "unlabelled bus/minibus (not a car)": 1,
+      "shifted box on a labelled car": 1
+    }
+  },
+  "FN": {
+    "n": 30,
+    "judgements": {
+      "visible car, missed": 22,
+      "hard: tiny or shadowed": 4,
+      "label doubtful: truck/trailer labelled small-vehicle": 4
+    }
+  }
+}

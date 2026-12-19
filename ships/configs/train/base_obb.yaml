@@ -1,0 +1,30 @@
+# Shared training hyper-parameters for every ship model (only `model`/`weights`/`epochs` differ between runs).
+# Same recipe as the aircraft and car projects, so the three projects are comparable; ship-specific notes below.
+data: data/processed/ship_dota/data.yaml
+imgsz: 1024          # = tile size: ships kept at native resolution (median ship length 42 px; no down-scaling)
+epochs: 100          # overridden per run on Kaggle (GPU quota: src/kaggle/make_bundle.py BUDGET)
+patience: 30         # stop if val fitness (mAP50-95) does not improve for 30 epochs
+batch: 8
+optimizer: AdamW
+lr0: 0.001
+lrf: 0.01            # cosine decay to lr0*lrf
+cos_lr: true
+weight_decay: 0.0005
+warmup_epochs: 3
+seed: 0
+deterministic: true
+workers: 4
+cache: false
+max_det: 1000        # crowded harbours: hundreds of moored boats in one tile (default 300 would truncate)
+# --- augmentation ---
+degrees: 180.0       # ships have any heading in overhead imagery -> full rotation invariance
+fliplr: 0.5
+flipud: 0.5          # no "up" direction from overhead
+scale: 0.5           # GSD varies across scenes (DOTA p5-p95 0.11-0.66 m/px) -> scale jitter
+translate: 0.1
+mosaic: 1.0          # mixes scenes/backgrounds, more ships per batch
+close_mosaic: 5      # last 5 epochs without mosaic to match test-time tile statistics
+mixup: 0.0           # blends would create semi-transparent "ghost" ships -> harms counting
+hsv_h: 0.015
+hsv_s: 0.5
+hsv_v: 0.4           # brightness/contrast: sensor, season, sun angle and shadows across harbours

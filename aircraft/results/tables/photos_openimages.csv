@@ -1,0 +1,7 @@
+Detector,Split,Photos,Aircraft,P,R,F1,mAP50,mAP50-95,Count MAE,MAPE %,Exact %,>=3 photos,>=3 R,>=3 MAE,>=3 MAPE %,Note
+YOLO26ftx COCO @640,val,645,801,0.955,0.933,0.944,0.970,0.885,0.107,6.4,91.0,28,0.777,0.75,19.5,deployed (pre-declared val rule)
+YOLO26ftx COCO @640,test,2063,2517,0.962,0.930,0.946,0.972,0.892,0.110,6.2,91.3,89,0.706,0.93,25.8,deployed (pre-declared val rule)
+yolo26x_640+1280_f0.5_m384,val,645,801,0.962,0.923,0.942,0.966,0.894,0.113,7.2,89.5,28,0.816,0.71,20.6,best multi-scale on val (comparison)
+yolo26x_640+1280_f0.5_m384,test,2063,2517,0.958,0.907,0.932,0.965,0.887,0.137,8.9,88.5,89,0.732,0.89,25.0,best multi-scale on val (comparison)
+B0 satellite model (tiled),val,645,801,0.000,0.000,0.000,0.001,0.000,1.191,95.8,5.0,28,0.000,3.61,97.9,cross-domain reference
+B0 satellite model (tiled),test,2063,2517,0.034,0.003,0.005,0.006,0.002,1.176,96.7,5.1,89,0.022,3.36,96.7,cross-domain reference

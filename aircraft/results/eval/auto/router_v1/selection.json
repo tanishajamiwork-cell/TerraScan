@@ -1,0 +1,19 @@
+{
+ "rule": "band_0.4",
+ "satellite_model": "b0_hbb",
+ "satellite_conf": 0.55,
+ "photo": {
+  "rule": "lowest val count MAE (ties: higher F1); threshold = max F1 on val",
+  "size": "x",
+  "imgsz": 640,
+  "fuse_iou": null,
+  "max_px": null,
+  "extra_nms": null,
+  "conf": 0.5,
+  "val_MAE": 0.11162790697674418,
+  "val_F1": 0.9425287356321839,
+  "weights": "weights/pretrained/yolo26x.pt",
+  "chosen_at": "2026-12-04 19:35"
+ },
+ "criterion": "lowest mean of DOTA-val and Open-Images-val count MAPE"
+}

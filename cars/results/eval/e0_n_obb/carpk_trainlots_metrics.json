@@ -1,0 +1,92 @@
+{
+  "conf": 0.5,
+  "geometry": "hbb",
+  "border_mode": "fallback",
+  "scenes": 989,
+  "counting_cars": {
+    "scenes": 989,
+    "MAE": 42.24064711830131,
+    "RMSE": 44.57563073484776,
+    "MAPE_%": 99.19606539509012,
+    "exact_count_acc_%": 0.0,
+    "within_10pct_acc_%": 0.0,
+    "mean_signed_error": -42.24064711830131,
+    "total_pred": 498,
+    "total_gt": 42274,
+    "total_error_%": -98.82197095141223
+  },
+  "counting_cars_dense_ge50": {
+    "scenes": 306,
+    "MAE": 59.310457516339866,
+    "RMSE": 59.953876607450816,
+    "MAPE_%": 97.72012426932555,
+    "exact_count_acc_%": 0.0,
+    "within_10pct_acc_%": 0.0,
+    "mean_signed_error": -59.310457516339866,
+    "total_pred": 463,
+    "total_gt": 18612,
+    "total_error_%": -97.5123576187406
+  },
+  "counting_vehicles": {
+    "scenes": 989,
+    "MAE": 41.25884732052578,
+    "RMSE": 43.66830810160874,
+    "MAPE_%": 96.71954568479102,
+    "exact_count_acc_%": 0.0,
+    "within_10pct_acc_%": 0.0,
+    "mean_signed_error": -41.25884732052578,
+    "total_pred": 1469,
+    "total_gt": 42274,
+    "total_error_%": -96.52505085868383
+  },
+  "gt_cars": 42274,
+  "pred_cars": 498,
+  "TP@0.5": 469,
+  "precision": 0.9417670682730924,
+  "recall": 0.01109428963429058,
+  "F1": 0.0219302347330029,
+  "vehicles_agnostic": {
+    "precision": 0.9503063308373043,
+    "recall": 0.03302266168330416,
+    "F1": 0.0638273552339803
+  },
+  "recall_by_size": {
+    "<24 px": [
+      null,
+      0
+    ],
+    "24-40 px": [
+      0.0,
+      260
+    ],
+    ">=40 px": [
+      0.011162945684771743,
+      42014
+    ]
+  },
+  "mAP50": 0.08420597043720784,
+  "mAP50_95": 0.031603653588454725,
+  "timing": {
+    "device": "mps",
+    "machine": "macOS-15.5-arm64-arm-64bit",
+    "processor": "arm",
+    "wall_s": 83.7,
+    "inference_conf_floor": 0.01,
+    "tta": false,
+    "tile": 1024,
+    "overlap": 256,
+    "batch": 4,
+    "weights": "runs/e0_n_obb/weights/best.pt",
+    "input_scale": 1.0,
+    "agnostic_topk": true,
+    "max_det": 1000,
+    "mean_scene_total_ms": 64.57633973710819,
+    "mean_model_ms_per_tile": 31.71865520728008,
+    "tiles": 1978
+  },
+  "run": "e0_n_obb",
+  "split": "carpk_trainlots",
+  "variant": "pytorch_fp32",
+  "tta": false,
+  "input_scale": 1.0
+}

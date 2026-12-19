@@ -1,0 +1,21 @@
+labelled 0/7541 0s {'gt_neg5': 4, 'background': 1}
+labelled 1000/7541 4s {'gt_neg5': 201, 'background': 984, 'gt_neg4': 730, 'gt_neg1': 666, 'gt_neg3': 3640, 'gt_ship': 6011, 'gt_neg2': 2305}
+labelled 2000/7541 7s {'gt_neg5': 437, 'background': 1971, 'gt_neg4': 1405, 'gt_neg1': 1421, 'gt_neg3': 4000, 'gt_ship': 9779, 'gt_neg2': 4693}
+labelled 3000/7541 11s {'gt_neg5': 631, 'background': 2960, 'gt_neg4': 2057, 'gt_neg1': 2250, 'gt_neg3': 4000, 'gt_ship': 13478, 'gt_neg2': 7617}
+labelled 4000/7541 14s {'gt_neg5': 834, 'background': 3947, 'gt_neg4': 2684, 'gt_neg1': 2933, 'gt_neg3': 4000, 'gt_ship': 17372, 'gt_neg2': 9680}
+labelled 5000/7541 17s {'gt_neg5': 1047, 'background': 4924, 'gt_neg4': 3179, 'gt_neg1': 3786, 'gt_neg3': 4000, 'gt_ship': 21227, 'gt_neg2': 12000}
+labelled 6000/7541 21s {'gt_neg5': 1284, 'background': 5909, 'gt_neg4': 3613, 'gt_neg1': 4461, 'gt_neg3': 4000, 'gt_ship': 24995, 'gt_neg2': 12000}
+labelled 7000/7541 24s {'gt_neg5': 1491, 'background': 6898, 'gt_neg4': 4148, 'gt_neg1': 5212, 'gt_neg3': 4000, 'gt_ship': 29747, 'gt_neg2': 12000}
+f1_landneg 0/7541 3s {'gt_neg5': 1583, 'background': 7436, 'gt_neg4': 4529, 'gt_neg1': 5697, 'gt_neg3': 4000, 'gt_ship': 30000, 'gt_neg2': 12000, 'det_fp_f1_landneg': 1}
+f1_landneg 800/7541 46s {'gt_neg5': 1583, 'background': 7436, 'gt_neg4': 4529, 'gt_neg1': 5697, 'gt_neg3': 4000, 'gt_ship': 30000, 'gt_neg2': 12000, 'det_fp_f1_landneg': 211, 'det_ship': 280}
+f1_landneg 1600/7541 236s {'gt_neg5': 1583, 'background': 7436, 'gt_neg4': 4529, 'gt_neg1': 5697, 'gt_neg3': 4000, 'gt_ship': 30000, 'gt_neg2': 12000, 'det_fp_f1_landneg': 3530, 'det_ship': 8328}
+f1_landneg 2400/7541 296s {'gt_neg5': 1583, 'background': 7436, 'gt_neg4': 4529, 'gt_neg1': 5697, 'gt_neg3': 4000, 'gt_ship': 30000, 'gt_neg2': 12000, 'det_fp_f1_landneg': 4711, 'det_ship': 9296}
+f1_landneg 3200/7541 341s {'gt_neg5': 1583, 'background': 7436, 'gt_neg4': 4529, 'gt_neg1': 5697, 'gt_neg3': 4000, 'gt_ship': 30000, 'gt_neg2': 12000, 'det_fp_f1_landneg': 5042, 'det_ship': 9456}
+f1_landneg 4000/7541 415s {'gt_neg5': 1583, 'background': 7436, 'gt_neg4': 4529, 'gt_neg1': 5697, 'gt_neg3': 4000, 'gt_ship': 30000, 'gt_neg2': 12000, 'det_fp_f1_landneg': 6007, 'det_ship': 10521}
+f1_landneg 4800/7541 474s {'gt_neg5': 1583, 'background': 7436, 'gt_neg4': 4529, 'gt_neg1': 5697, 'gt_neg3': 4000, 'gt_ship': 30000, 'gt_neg2': 12000, 'det_fp_f1_landneg': 6091, 'det_ship': 10538}
+f1_landneg 5600/7541 568s {'gt_neg5': 1583, 'background': 7436, 'gt_neg4': 4529, 'gt_neg1': 5697, 'gt_neg3': 4000, 'gt_ship': 30000, 'gt_neg2': 12000, 'det_fp_f1_landneg': 6640, 'det_ship': 12274}
+f1_landneg 6400/7541 625s {'gt_neg5': 1583, 'background': 7436, 'gt_neg4': 4529, 'gt_neg1': 5697, 'gt_neg3': 4000, 'gt_ship': 30000, 'gt_neg2': 12000, 'det_fp_f1_landneg': 7687, 'det_ship': 12925}
+f1_landneg 7200/7541 680s {'gt_neg5': 1583, 'background': 7436, 'gt_neg4': 4529, 'gt_neg1': 5697, 'gt_neg3': 4000, 'gt_ship': 30000, 'gt_neg2': 12000, 'det_fp_f1_landneg': 8771, 'det_ship': 14007}
+b1_obb 0/1000 2s {'gt_neg5': 1583, 'background': 7436, 'gt_neg4': 4529, 'gt_neg1': 5697, 'gt_neg3': 4000, 'gt_ship': 30000, 'gt_neg2': 12000, 'det_fp_f1_landneg': 9335, 'det_ship': 14636}
+b1_obb 800/1000 56s {'gt_neg5': 1583, 'background': 7436, 'gt_neg4': 4529, 'gt_neg1': 5697, 'gt_neg3': 4000, 'gt_ship': 30000, 'gt_neg2': 12000, 'det_fp_f1_landneg': 9335, 'det_ship': 14636, 'det_fp_b1_obb': 1255}
+saved {'gt_neg5': 1583, 'background': 7436, 'gt_neg4': 4529, 'gt_neg1': 5697, 'gt_neg3': 4000, 'gt_ship': 30000, 'gt_neg2': 12000, 'det_fp_f1_landneg': 9335, 'det_ship': 14636, 'det_fp_b1_obb': 1777}

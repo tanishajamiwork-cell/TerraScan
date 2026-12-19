@@ -1,0 +1,7951 @@
+{
+ "session": "dbe5cac13891",
+ "model": "f1_landneg",
+ "filename": "P0704.jpg",
+ "conf": 0.55,
+ "gsd": 0.255885823667,
+ "count": 115,
+ "count_large": 0,
+ "count_medium": 115,
+ "count_mini_not_counted": 131,
+ "count_all_detections": 246,
+ "min_length_m": 12.0,
+ "mini_boat_filter": true,
+ "image": {
+  "width": 2136,
+  "height": 1436
+ },
+ "tiles": 6,
+ "tiles_half_size": 2,
+ "long_from_half_size": 0,
+ "long_ship_pass": true,
+ "long_ship_pass_available": true,
+ "oriented": true,
+ "timing_ms": {
+  "decode": 6.0,
+  "model": 605.8,
+  "tiling_and_model_total": 614.5,
+  "merge": 49.8,
+  "draw": 10.6,
+  "end_to_end_first_run": 681.0
+ },
+ "device": "mps",
+ "border_restored": 0,
+ "tta": false,
+ "default_conf": 0.55,
+ "is_default_threshold": true,
+ "expected_error": {
+  "on": "held-out DOTA test scenes",
+  "scenes": 108,
+  "mae": 6.63,
+  "mape_pct": 44.5,
+  "exact_pct": 15.7,
+  "within10_pct": 38.0,
+  "recall": 0.935,
+  "precision": 0.93
+ },
+ "expected_error_dense": {
+  "on": "busy test harbours (50+ ships)",
+  "scenes": 25,
+  "mae": 17.28,
+  "mape_pct": 7.5,
+  "exact_pct": 8.0,
+  "within10_pct": 76.0
+ },
+ "expected_error_large": {
+  "on": "large ships (\u2265 50 m)",
+  "scenes": 108,
+  "mae": 0.61,
+  "mape_pct": 28.9,
+  "exact_pct": 75.9,
+  "within10_pct": 33.3
+ },
+ "expected_error_no_mini": {
+  "on": "held-out test scenes, counting only ships \u2265 12 m (mini boats left out)",
+  "scenes": 108,
+  "mae": 4.05,
+  "mape_pct": 39.9,
+  "exact_pct": 37.0,
+  "within10_pct": 40.7
+ },
+ "model_description": "YOLO26s, B1 fine-tuned with extra land negatives (quays, trucks)",
+ "detections": [
+  {
+   "id": 1,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8941,
+   "polygon": [
+    [
+     645.6,
+     997.2
+    ],
+    [
+     615.2,
+     928.5
+    ],
+    [
+     596.1,
+     937.0
+    ],
+    [
+     626.4,
+     1005.6
+    ]
+   ],
+   "center": [
+    620.8,
+    967.1
+   ],
+   "length_px": 75.1,
+   "length_m": 19.2,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 2,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8919,
+   "polygon": [
+    [
+     511.0,
+     1162.9
+    ],
+    [
+     485.4,
+     1086.8
+    ],
+    [
+     461.4,
+     1094.8
+    ],
+    [
+     487.1,
+     1171.0
+    ]
+   ],
+   "center": [
+    486.2,
+    1128.9
+   ],
+   "length_px": 80.3,
+   "length_m": 20.6,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 3,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8911,
+   "polygon": [
+    [
+     271.4,
+     868.9
+    ],
+    [
+     239.9,
+     782.1
+    ],
+    [
+     215.8,
+     790.9
+    ],
+    [
+     247.3,
+     877.6
+    ]
+   ],
+   "center": [
+    243.6,
+    829.9
+   ],
+   "length_px": 92.3,
+   "length_m": 23.6,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 4,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8899,
+   "polygon": [
+    [
+     325.2,
+     845.3
+    ],
+    [
+     291.4,
+     768.7
+    ],
+    [
+     268.5,
+     778.8
+    ],
+    [
+     302.2,
+     855.4
+    ]
+   ],
+   "center": [
+    296.8,
+    812.1
+   ],
+   "length_px": 83.7,
+   "length_m": 21.4,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 5,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8887,
+   "polygon": [
+    [
+     106.9,
+     946.5
+    ],
+    [
+     69.2,
+     863.1
+    ],
+    [
+     45.2,
+     873.9
+    ],
+    [
+     83.0,
+     957.3
+    ]
+   ],
+   "center": [
+    76.1,
+    910.2
+   ],
+   "length_px": 91.6,
+   "length_m": 23.4,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 6,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8882,
+   "polygon": [
+    [
+     423.7,
+     1088.2
+    ],
+    [
+     389.9,
+     1000.7
+    ],
+    [
+     364.4,
+     1010.5
+    ],
+    [
+     398.2,
+     1098.1
+    ]
+   ],
+   "center": [
+    394.1,
+    1049.4
+   ],
+   "length_px": 93.8,
+   "length_m": 24.0,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 7,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.884,
+   "polygon": [
+    [
+     952.3,
+     567.7
+    ],
+    [
+     931.0,
+     516.4
+    ],
+    [
+     913.8,
+     523.5
+    ],
+    [
+     935.2,
+     574.9
+    ]
+   ],
+   "center": [
+    933.1,
+    545.6
+   ],
+   "length_px": 55.6,
+   "length_m": 14.2,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 8,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8793,
+   "polygon": [
+    [
+     1242.9,
+     278.4
+    ],
+    [
+     1218.6,
+     219.6
+    ],
+    [
+     1200.6,
+     227.0
+    ],
+    [
+     1224.9,
+     285.8
+    ]
+   ],
+   "center": [
+    1221.8,
+    252.7
+   ],
+   "length_px": 63.7,
+   "length_m": 16.3,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 9,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8793,
+   "polygon": [
+    [
+     204.0,
+     1182.9
+    ],
+    [
+     175.4,
+     1110.8
+    ],
+    [
+     153.5,
+     1119.5
+    ],
+    [
+     182.0,
+     1191.6
+    ]
+   ],
+   "center": [
+    178.7,
+    1151.2
+   ],
+   "length_px": 77.5,
+   "length_m": 19.8,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 10,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8739,
+   "polygon": [
+    [
+     374.6,
+     1112.4
+    ],
+    [
+     343.0,
+     1041.2
+    ],
+    [
+     319.9,
+     1051.4
+    ],
+    [
+     351.6,
+     1122.6
+    ]
+   ],
+   "center": [
+    347.3,
+    1081.9
+   ],
+   "length_px": 78.0,
+   "length_m": 19.9,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 11,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8708,
+   "polygon": [
+    [
+     160.9,
+     756.2
+    ],
+    [
+     97.4,
+     614.1
+    ],
+    [
+     62.0,
+     629.9
+    ],
+    [
+     125.5,
+     772.0
+    ]
+   ],
+   "center": [
+    111.5,
+    693.0
+   ],
+   "length_px": 155.7,
+   "length_m": 39.8,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 12,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8692,
+   "polygon": [
+    [
+     1083.2,
+     512.1
+    ],
+    [
+     1057.0,
+     456.2
+    ],
+    [
+     1040.3,
+     464.0
+    ],
+    [
+     1066.5,
+     519.9
+    ]
+   ],
+   "center": [
+    1061.8,
+    488.0
+   ],
+   "length_px": 61.7,
+   "length_m": 15.8,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 13,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8684,
+   "polygon": [
+    [
+     1226.3,
+     203.7
+    ],
+    [
+     1202.2,
+     147.8
+    ],
+    [
+     1184.5,
+     155.4
+    ],
+    [
+     1208.6,
+     211.3
+    ]
+   ],
+   "center": [
+    1205.4,
+    179.5
+   ],
+   "length_px": 60.8,
+   "length_m": 15.6,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 14,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8656,
+   "polygon": [
+    [
+     285.5,
+     709.6
+    ],
+    [
+     230.6,
+     593.8
+    ],
+    [
+     201.6,
+     607.6
+    ],
+    [
+     256.4,
+     723.3
+    ]
+   ],
+   "center": [
+    243.5,
+    658.6
+   ],
+   "length_px": 128.1,
+   "length_m": 32.8,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 15,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8633,
+   "polygon": [
+    [
+     384.6,
+     61.0
+    ],
+    [
+     351.1,
+     0.0
+    ],
+    [
+     331.6,
+     4.7
+    ],
+    [
+     365.0,
+     70.9
+    ]
+   ],
+   "center": [
+    358.1,
+    34.2
+   ],
+   "length_px": 74.1,
+   "length_m": 19.0,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 16,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8607,
+   "polygon": [
+    [
+     557.4,
+     1128.2
+    ],
+    [
+     540.2,
+     1059.0
+    ],
+    [
+     518.8,
+     1064.4
+    ],
+    [
+     536.0,
+     1133.5
+    ]
+   ],
+   "center": [
+    538.1,
+    1096.3
+   ],
+   "length_px": 71.3,
+   "length_m": 18.2,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 17,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8597,
+   "polygon": [
+    [
+     251.7,
+     723.2
+    ],
+    [
+     200.0,
+     610.2
+    ],
+    [
+     172.4,
+     622.8
+    ],
+    [
+     224.2,
+     735.9
+    ]
+   ],
+   "center": [
+    212.1,
+    673.0
+   ],
+   "length_px": 124.3,
+   "length_m": 31.8,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 18,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8592,
+   "polygon": [
+    [
+     453.6,
+     1076.4
+    ],
+    [
+     416.9,
+     1003.5
+    ],
+    [
+     394.9,
+     1014.6
+    ],
+    [
+     431.6,
+     1087.5
+    ]
+   ],
+   "center": [
+    424.2,
+    1045.5
+   ],
+   "length_px": 81.7,
+   "length_m": 20.9,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 19,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8575,
+   "polygon": [
+    [
+     560.6,
+     30.1
+    ],
+    [
+     551.2,
+     10.0
+    ],
+    [
+     469.6,
+     47.8
+    ],
+    [
+     478.9,
+     68.0
+    ]
+   ],
+   "center": [
+    515.1,
+    39.0
+   ],
+   "length_px": 90.0,
+   "length_m": 23.0,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 20,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8566,
+   "polygon": [
+    [
+     1427.0,
+     196.4
+    ],
+    [
+     1405.6,
+     140.6
+    ],
+    [
+     1386.2,
+     148.0
+    ],
+    [
+     1407.5,
+     203.8
+    ]
+   ],
+   "center": [
+    1406.6,
+    172.2
+   ],
+   "length_px": 59.8,
+   "length_m": 15.3,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 21,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8563,
+   "polygon": [
+    [
+     366.7,
+     1213.8
+    ],
+    [
+     349.7,
+     1149.2
+    ],
+    [
+     330.3,
+     1154.3
+    ],
+    [
+     347.3,
+     1218.9
+    ]
+   ],
+   "center": [
+    348.5,
+    1184.0
+   ],
+   "length_px": 66.8,
+   "length_m": 17.1,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 22,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8551,
+   "polygon": [
+    [
+     438.5,
+     1177.7
+    ],
+    [
+     420.4,
+     1112.2
+    ],
+    [
+     400.7,
+     1117.6
+    ],
+    [
+     418.7,
+     1183.2
+    ]
+   ],
+   "center": [
+    419.6,
+    1147.7
+   ],
+   "length_px": 68.0,
+   "length_m": 17.4,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 23,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8547,
+   "polygon": [
+    [
+     1249.7,
+     191.3
+    ],
+    [
+     1221.5,
+     131.7
+    ],
+    [
+     1203.9,
+     140.0
+    ],
+    [
+     1232.2,
+     199.6
+    ]
+   ],
+   "center": [
+    1226.8,
+    165.6
+   ],
+   "length_px": 65.9,
+   "length_m": 16.9,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 24,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8522,
+   "polygon": [
+    [
+     975.4,
+     558.2
+    ],
+    [
+     950.6,
+     506.4
+    ],
+    [
+     934.7,
+     514.0
+    ],
+    [
+     959.4,
+     565.8
+    ]
+   ],
+   "center": [
+    955.0,
+    536.1
+   ],
+   "length_px": 57.4,
+   "length_m": 14.7,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 25,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8522,
+   "polygon": [
+    [
+     877.8,
+     1033.1
+    ],
+    [
+     857.9,
+     988.7
+    ],
+    [
+     842.0,
+     995.9
+    ],
+    [
+     861.9,
+     1040.3
+    ]
+   ],
+   "center": [
+    859.9,
+    1014.5
+   ],
+   "length_px": 48.6,
+   "length_m": 12.4,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 26,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8508,
+   "polygon": [
+    [
+     390.9,
+     1206.2
+    ],
+    [
+     367.2,
+     1140.3
+    ],
+    [
+     347.3,
+     1147.5
+    ],
+    [
+     371.0,
+     1213.3
+    ]
+   ],
+   "center": [
+    369.1,
+    1176.8
+   ],
+   "length_px": 70.0,
+   "length_m": 17.9,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 27,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8485,
+   "polygon": [
+    [
+     1268.4,
+     181.8
+    ],
+    [
+     1247.4,
+     130.6
+    ],
+    [
+     1230.7,
+     137.4
+    ],
+    [
+     1251.7,
+     188.7
+    ]
+   ],
+   "center": [
+    1249.6,
+    159.6
+   ],
+   "length_px": 55.4,
+   "length_m": 14.2,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 28,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8482,
+   "polygon": [
+    [
+     362.1,
+     285.6
+    ],
+    [
+     336.7,
+     233.9
+    ],
+    [
+     319.2,
+     242.4
+    ],
+    [
+     344.6,
+     294.2
+    ]
+   ],
+   "center": [
+    340.6,
+    264.0
+   ],
+   "length_px": 57.7,
+   "length_m": 14.8,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 29,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8479,
+   "polygon": [
+    [
+     456.4,
+     1172.7
+    ],
+    [
+     444.5,
+     1104.5
+    ],
+    [
+     423.8,
+     1108.1
+    ],
+    [
+     435.7,
+     1176.4
+    ]
+   ],
+   "center": [
+    440.1,
+    1140.4
+   ],
+   "length_px": 69.3,
+   "length_m": 17.7,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 30,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8476,
+   "polygon": [
+    [
+     216.6,
+     732.7
+    ],
+    [
+     147.7,
+     583.6
+    ],
+    [
+     118.2,
+     597.2
+    ],
+    [
+     187.2,
+     746.3
+    ]
+   ],
+   "center": [
+    167.4,
+    664.9
+   ],
+   "length_px": 164.2,
+   "length_m": 42.0,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 31,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8476,
+   "polygon": [
+    [
+     345.7,
+     1226.9
+    ],
+    [
+     328.7,
+     1157.8
+    ],
+    [
+     307.8,
+     1162.9
+    ],
+    [
+     324.7,
+     1232.0
+    ]
+   ],
+   "center": [
+    326.7,
+    1194.9
+   ],
+   "length_px": 71.1,
+   "length_m": 18.2,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 32,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.846,
+   "polygon": [
+    [
+     1083.3,
+     947.4
+    ],
+    [
+     1064.6,
+     898.8
+    ],
+    [
+     1047.8,
+     905.3
+    ],
+    [
+     1066.5,
+     953.9
+    ]
+   ],
+   "center": [
+    1065.5,
+    926.4
+   ],
+   "length_px": 52.1,
+   "length_m": 13.3,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 33,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.845,
+   "polygon": [
+    [
+     1294.4,
+     248.2
+    ],
+    [
+     1277.3,
+     198.5
+    ],
+    [
+     1260.0,
+     204.5
+    ],
+    [
+     1277.1,
+     254.1
+    ]
+   ],
+   "center": [
+    1277.2,
+    226.3
+   ],
+   "length_px": 52.5,
+   "length_m": 13.4,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 34,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8429,
+   "polygon": [
+    [
+     1084.2,
+     585.0
+    ],
+    [
+     1067.5,
+     534.8
+    ],
+    [
+     1050.4,
+     540.5
+    ],
+    [
+     1067.1,
+     590.6
+    ]
+   ],
+   "center": [
+    1067.3,
+    562.7
+   ],
+   "length_px": 52.9,
+   "length_m": 13.5,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 35,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8428,
+   "polygon": [
+    [
+     200.2,
+     291.1
+    ],
+    [
+     171.7,
+     208.8
+    ],
+    [
+     134.8,
+     221.6
+    ],
+    [
+     163.3,
+     303.9
+    ]
+   ],
+   "center": [
+    167.5,
+    256.4
+   ],
+   "length_px": 87.1,
+   "length_m": 22.3,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 36,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8426,
+   "polygon": [
+    [
+     1064.6,
+     593.4
+    ],
+    [
+     1045.8,
+     544.4
+    ],
+    [
+     1028.2,
+     551.1
+    ],
+    [
+     1047.0,
+     600.1
+    ]
+   ],
+   "center": [
+    1046.4,
+    572.2
+   ],
+   "length_px": 52.5,
+   "length_m": 13.4,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 37,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8419,
+   "polygon": [
+    [
+     1266.9,
+     252.5
+    ],
+    [
+     1254.1,
+     204.6
+    ],
+    [
+     1237.3,
+     209.1
+    ],
+    [
+     1250.1,
+     257.0
+    ]
+   ],
+   "center": [
+    1252.1,
+    230.8
+   ],
+   "length_px": 49.6,
+   "length_m": 12.7,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 38,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8418,
+   "polygon": [
+    [
+     1461.2,
+     319.8
+    ],
+    [
+     1441.0,
+     273.7
+    ],
+    [
+     1424.3,
+     281.0
+    ],
+    [
+     1444.6,
+     327.1
+    ]
+   ],
+   "center": [
+    1442.8,
+    300.4
+   ],
+   "length_px": 50.4,
+   "length_m": 12.9,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 39,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8414,
+   "polygon": [
+    [
+     1468.5,
+     180.3
+    ],
+    [
+     1447.7,
+     124.0
+    ],
+    [
+     1429.0,
+     131.0
+    ],
+    [
+     1449.7,
+     187.2
+    ]
+   ],
+   "center": [
+    1448.7,
+    155.6
+   ],
+   "length_px": 59.9,
+   "length_m": 15.3,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 40,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8412,
+   "polygon": [
+    [
+     1314.7,
+     236.0
+    ],
+    [
+     1296.1,
+     186.8
+    ],
+    [
+     1279.0,
+     193.3
+    ],
+    [
+     1297.7,
+     242.5
+    ]
+   ],
+   "center": [
+    1296.9,
+    214.6
+   ],
+   "length_px": 52.6,
+   "length_m": 13.5,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 41,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8407,
+   "polygon": [
+    [
+     1018.8,
+     610.8
+    ],
+    [
+     1002.4,
+     561.6
+    ],
+    [
+     985.6,
+     567.2
+    ],
+    [
+     1002.0,
+     616.4
+    ]
+   ],
+   "center": [
+    1002.2,
+    589.0
+   ],
+   "length_px": 51.9,
+   "length_m": 13.3,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 42,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8401,
+   "polygon": [
+    [
+     1105.7,
+     570.1
+    ],
+    [
+     1084.7,
+     523.3
+    ],
+    [
+     1068.4,
+     530.5
+    ],
+    [
+     1089.4,
+     577.4
+    ]
+   ],
+   "center": [
+    1087.1,
+    550.3
+   ],
+   "length_px": 51.3,
+   "length_m": 13.1,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 43,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8397,
+   "polygon": [
+    [
+     537.2,
+     6.2
+    ],
+    [
+     526.5,
+     0.0
+    ],
+    [
+     456.8,
+     20.5
+    ],
+    [
+     467.6,
+     41.6
+    ]
+   ],
+   "center": [
+    497.0,
+    17.1
+   ],
+   "length_px": 78.1,
+   "length_m": 20.0,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 44,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8382,
+   "polygon": [
+    [
+     748.4,
+     938.7
+    ],
+    [
+     724.8,
+     878.3
+    ],
+    [
+     703.8,
+     886.5
+    ],
+    [
+     727.5,
+     946.9
+    ]
+   ],
+   "center": [
+    726.1,
+    912.6
+   ],
+   "length_px": 64.9,
+   "length_m": 16.6,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 45,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8382,
+   "polygon": [
+    [
+     1652.5,
+     619.4
+    ],
+    [
+     1633.1,
+     572.5
+    ],
+    [
+     1616.8,
+     579.3
+    ],
+    [
+     1636.3,
+     626.2
+    ]
+   ],
+   "center": [
+    1634.7,
+    599.4
+   ],
+   "length_px": 50.8,
+   "length_m": 13.0,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 46,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8381,
+   "polygon": [
+    [
+     1291.7,
+     173.4
+    ],
+    [
+     1265.6,
+     120.6
+    ],
+    [
+     1248.6,
+     129.0
+    ],
+    [
+     1274.7,
+     181.8
+    ]
+   ],
+   "center": [
+    1270.2,
+    151.2
+   ],
+   "length_px": 58.9,
+   "length_m": 15.1,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 47,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.838,
+   "polygon": [
+    [
+     1175.5,
+     974.1
+    ],
+    [
+     1160.2,
+     928.7
+    ],
+    [
+     1144.8,
+     933.9
+    ],
+    [
+     1160.1,
+     979.3
+    ]
+   ],
+   "center": [
+    1160.2,
+    954.0
+   ],
+   "length_px": 48.0,
+   "length_m": 12.3,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 48,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.838,
+   "polygon": [
+    [
+     995.8,
+     546.8
+    ],
+    [
+     974.7,
+     501.9
+    ],
+    [
+     959.2,
+     509.1
+    ],
+    [
+     980.3,
+     554.1
+    ]
+   ],
+   "center": [
+    977.5,
+    528.0
+   ],
+   "length_px": 49.6,
+   "length_m": 12.7,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 49,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8366,
+   "polygon": [
+    [
+     1333.7,
+     155.7
+    ],
+    [
+     1311.0,
+     100.0
+    ],
+    [
+     1294.0,
+     106.9
+    ],
+    [
+     1316.7,
+     162.6
+    ]
+   ],
+   "center": [
+    1313.8,
+    131.3
+   ],
+   "length_px": 60.1,
+   "length_m": 15.4,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 50,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8359,
+   "polygon": [
+    [
+     1039.0,
+     530.2
+    ],
+    [
+     1016.1,
+     479.9
+    ],
+    [
+     999.9,
+     487.3
+    ],
+    [
+     1022.8,
+     537.6
+    ]
+   ],
+   "center": [
+    1019.4,
+    508.8
+   ],
+   "length_px": 55.2,
+   "length_m": 14.1,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 51,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8358,
+   "polygon": [
+    [
+     271.3,
+     285.3
+    ],
+    [
+     245.5,
+     233.0
+    ],
+    [
+     228.9,
+     241.2
+    ],
+    [
+     254.7,
+     293.5
+    ]
+   ],
+   "center": [
+    250.1,
+    263.2
+   ],
+   "length_px": 58.3,
+   "length_m": 14.9,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 52,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8349,
+   "polygon": [
+    [
+     261.6,
+     333.1
+    ],
+    [
+     232.4,
+     265.9
+    ],
+    [
+     214.2,
+     273.8
+    ],
+    [
+     243.4,
+     341.0
+    ]
+   ],
+   "center": [
+    237.9,
+    303.4
+   ],
+   "length_px": 73.3,
+   "length_m": 18.8,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 53,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8342,
+   "polygon": [
+    [
+     1257.6,
+     873.3
+    ],
+    [
+     1236.1,
+     822.4
+    ],
+    [
+     1219.4,
+     829.4
+    ],
+    [
+     1240.9,
+     880.3
+    ]
+   ],
+   "center": [
+    1238.5,
+    851.4
+   ],
+   "length_px": 55.3,
+   "length_m": 14.1,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 54,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8335,
+   "polygon": [
+    [
+     219.7,
+     51.4
+    ],
+    [
+     173.9,
+     0.2
+    ],
+    [
+     158.6,
+     13.9
+    ],
+    [
+     204.3,
+     65.1
+    ]
+   ],
+   "center": [
+    189.1,
+    32.6
+   ],
+   "length_px": 68.7,
+   "length_m": 17.6,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 55,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.833,
+   "polygon": [
+    [
+     601.2,
+     1110.4
+    ],
+    [
+     583.3,
+     1047.7
+    ],
+    [
+     560.7,
+     1054.2
+    ],
+    [
+     578.6,
+     1116.9
+    ]
+   ],
+   "center": [
+    581.0,
+    1082.3
+   ],
+   "length_px": 65.2,
+   "length_m": 16.7,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 56,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8313,
+   "polygon": [
+    [
+     1485.0,
+     375.9
+    ],
+    [
+     1468.1,
+     331.3
+    ],
+    [
+     1451.5,
+     337.5
+    ],
+    [
+     1468.4,
+     382.2
+    ]
+   ],
+   "center": [
+    1468.2,
+    356.7
+   ],
+   "length_px": 47.8,
+   "length_m": 12.2,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 57,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.831,
+   "polygon": [
+    [
+     717.3,
+     746.6
+    ],
+    [
+     700.9,
+     687.5
+    ],
+    [
+     681.6,
+     692.9
+    ],
+    [
+     698.0,
+     751.9
+    ]
+   ],
+   "center": [
+    699.4,
+    719.7
+   ],
+   "length_px": 61.3,
+   "length_m": 15.7,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 58,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8304,
+   "polygon": [
+    [
+     361.3,
+     669.9
+    ],
+    [
+     320.1,
+     577.6
+    ],
+    [
+     293.3,
+     589.6
+    ],
+    [
+     334.4,
+     681.9
+    ]
+   ],
+   "center": [
+    327.3,
+    629.8
+   ],
+   "length_px": 101.0,
+   "length_m": 25.9,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 59,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8293,
+   "polygon": [
+    [
+     416.6,
+     795.0
+    ],
+    [
+     382.0,
+     721.5
+    ],
+    [
+     358.6,
+     732.5
+    ],
+    [
+     393.2,
+     806.0
+    ]
+   ],
+   "center": [
+    387.6,
+    763.7
+   ],
+   "length_px": 81.2,
+   "length_m": 20.8,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 60,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8291,
+   "polygon": [
+    [
+     1131.6,
+     570.7
+    ],
+    [
+     1110.0,
+     517.1
+    ],
+    [
+     1091.8,
+     524.5
+    ],
+    [
+     1113.5,
+     578.0
+    ]
+   ],
+   "center": [
+    1111.7,
+    547.6
+   ],
+   "length_px": 57.8,
+   "length_m": 14.8,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 61,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8288,
+   "polygon": [
+    [
+     1574.3,
+     345.3
+    ],
+    [
+     1557.8,
+     295.2
+    ],
+    [
+     1539.4,
+     301.3
+    ],
+    [
+     1555.9,
+     351.4
+    ]
+   ],
+   "center": [
+    1556.8,
+    323.3
+   ],
+   "length_px": 52.7,
+   "length_m": 13.5,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 62,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8287,
+   "polygon": [
+    [
+     872.8,
+     681.7
+    ],
+    [
+     852.3,
+     628.3
+    ],
+    [
+     832.8,
+     635.7
+    ],
+    [
+     853.2,
+     689.2
+    ]
+   ],
+   "center": [
+    852.8,
+    658.7
+   ],
+   "length_px": 57.2,
+   "length_m": 14.6,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 63,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8276,
+   "polygon": [
+    [
+     1041.5,
+     602.9
+    ],
+    [
+     1025.3,
+     552.2
+    ],
+    [
+     1006.9,
+     558.1
+    ],
+    [
+     1023.1,
+     608.8
+    ]
+   ],
+   "center": [
+    1024.2,
+    580.5
+   ],
+   "length_px": 53.2,
+   "length_m": 13.6,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 64,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8274,
+   "polygon": [
+    [
+     1360.1,
+     215.4
+    ],
+    [
+     1339.4,
+     167.7
+    ],
+    [
+     1321.8,
+     175.3
+    ],
+    [
+     1342.5,
+     223.1
+    ]
+   ],
+   "center": [
+    1340.9,
+    195.4
+   ],
+   "length_px": 52.1,
+   "length_m": 13.3,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 65,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8274,
+   "polygon": [
+    [
+     1410.8,
+     342.1
+    ],
+    [
+     1393.6,
+     297.5
+    ],
+    [
+     1377.2,
+     303.8
+    ],
+    [
+     1394.4,
+     348.5
+    ]
+   ],
+   "center": [
+    1394.0,
+    323.0
+   ],
+   "length_px": 47.9,
+   "length_m": 12.2,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 66,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8269,
+   "polygon": [
+    [
+     1124.9,
+     493.5
+    ],
+    [
+     1100.1,
+     440.0
+    ],
+    [
+     1080.2,
+     449.2
+    ],
+    [
+     1105.1,
+     502.7
+    ]
+   ],
+   "center": [
+    1102.6,
+    471.4
+   ],
+   "length_px": 59.0,
+   "length_m": 15.1,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 67,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8263,
+   "polygon": [
+    [
+     1683.9,
+     601.5
+    ],
+    [
+     1666.3,
+     557.0
+    ],
+    [
+     1649.9,
+     563.5
+    ],
+    [
+     1667.4,
+     608.0
+    ]
+   ],
+   "center": [
+    1666.9,
+    582.5
+   ],
+   "length_px": 47.8,
+   "length_m": 12.2,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 68,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8252,
+   "polygon": [
+    [
+     1403.7,
+     198.9
+    ],
+    [
+     1379.8,
+     148.4
+    ],
+    [
+     1363.5,
+     156.0
+    ],
+    [
+     1387.4,
+     206.5
+    ]
+   ],
+   "center": [
+    1383.6,
+    177.4
+   ],
+   "length_px": 55.9,
+   "length_m": 14.3,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 69,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.825,
+   "polygon": [
+    [
+     481.2,
+     174.0
+    ],
+    [
+     452.6,
+     131.5
+    ],
+    [
+     437.8,
+     141.5
+    ],
+    [
+     466.4,
+     184.0
+    ]
+   ],
+   "center": [
+    459.5,
+    157.8
+   ],
+   "length_px": 51.3,
+   "length_m": 13.1,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 70,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8249,
+   "polygon": [
+    [
+     1354.7,
+     145.3
+    ],
+    [
+     1329.9,
+     90.2
+    ],
+    [
+     1313.8,
+     97.5
+    ],
+    [
+     1338.6,
+     152.6
+    ]
+   ],
+   "center": [
+    1334.2,
+    121.4
+   ],
+   "length_px": 60.5,
+   "length_m": 15.5,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 71,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8248,
+   "polygon": [
+    [
+     1141.3,
+     988.5
+    ],
+    [
+     1125.3,
+     942.6
+    ],
+    [
+     1109.1,
+     948.2
+    ],
+    [
+     1125.2,
+     994.2
+    ]
+   ],
+   "center": [
+    1125.2,
+    968.4
+   ],
+   "length_px": 48.7,
+   "length_m": 12.5,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 72,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8237,
+   "polygon": [
+    [
+     816.6,
+     1098.8
+    ],
+    [
+     790.3,
+     1038.2
+    ],
+    [
+     771.8,
+     1046.2
+    ],
+    [
+     798.0,
+     1106.8
+    ]
+   ],
+   "center": [
+    794.2,
+    1072.5
+   ],
+   "length_px": 66.1,
+   "length_m": 16.9,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 73,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8222,
+   "polygon": [
+    [
+     1368.9,
+     430.9
+    ],
+    [
+     1350.2,
+     385.0
+    ],
+    [
+     1333.3,
+     391.9
+    ],
+    [
+     1352.0,
+     437.8
+    ]
+   ],
+   "center": [
+    1351.1,
+    411.4
+   ],
+   "length_px": 49.5,
+   "length_m": 12.7,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 74,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8213,
+   "polygon": [
+    [
+     1336.2,
+     225.1
+    ],
+    [
+     1316.8,
+     176.6
+    ],
+    [
+     1301.2,
+     182.9
+    ],
+    [
+     1320.5,
+     231.3
+    ]
+   ],
+   "center": [
+    1318.7,
+    204.0
+   ],
+   "length_px": 52.2,
+   "length_m": 13.3,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 75,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8212,
+   "polygon": [
+    [
+     1038.4,
+     1031.8
+    ],
+    [
+     1022.0,
+     987.8
+    ],
+    [
+     1006.3,
+     993.7
+    ],
+    [
+     1022.7,
+     1037.6
+    ]
+   ],
+   "center": [
+    1022.3,
+    1012.7
+   ],
+   "length_px": 46.9,
+   "length_m": 12.0,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 76,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8208,
+   "polygon": [
+    [
+     1265.4,
+     937.9
+    ],
+    [
+     1247.1,
+     891.8
+    ],
+    [
+     1231.9,
+     897.8
+    ],
+    [
+     1250.2,
+     943.9
+    ]
+   ],
+   "center": [
+    1248.7,
+    917.8
+   ],
+   "length_px": 49.6,
+   "length_m": 12.7,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 77,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8179,
+   "polygon": [
+    [
+     1549.1,
+     279.6
+    ],
+    [
+     1526.2,
+     237.9
+    ],
+    [
+     1512.4,
+     245.5
+    ],
+    [
+     1535.3,
+     287.2
+    ]
+   ],
+   "center": [
+    1530.8,
+    262.5
+   ],
+   "length_px": 47.6,
+   "length_m": 12.2,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 78,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8175,
+   "polygon": [
+    [
+     1346.7,
+     434.5
+    ],
+    [
+     1329.3,
+     389.8
+    ],
+    [
+     1313.6,
+     395.9
+    ],
+    [
+     1331.0,
+     440.6
+    ]
+   ],
+   "center": [
+    1330.2,
+    415.2
+   ],
+   "length_px": 47.9,
+   "length_m": 12.3,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 79,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8167,
+   "polygon": [
+    [
+     1228.4,
+     948.9
+    ],
+    [
+     1213.0,
+     903.9
+    ],
+    [
+     1197.1,
+     909.4
+    ],
+    [
+     1212.5,
+     954.3
+    ]
+   ],
+   "center": [
+    1212.7,
+    929.1
+   ],
+   "length_px": 47.5,
+   "length_m": 12.2,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 80,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8166,
+   "polygon": [
+    [
+     241.9,
+     36.1
+    ],
+    [
+     200.4,
+     0.0
+    ],
+    [
+     185.4,
+     0.7
+    ],
+    [
+     226.8,
+     49.0
+    ]
+   ],
+   "center": [
+    213.6,
+    21.4
+   ],
+   "length_px": 63.6,
+   "length_m": 16.3,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 81,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8164,
+   "polygon": [
+    [
+     1538.8,
+     350.3
+    ],
+    [
+     1518.8,
+     307.2
+    ],
+    [
+     1503.1,
+     314.5
+    ],
+    [
+     1523.1,
+     357.6
+    ]
+   ],
+   "center": [
+    1520.9,
+    332.4
+   ],
+   "length_px": 47.5,
+   "length_m": 12.2,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 82,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8154,
+   "polygon": [
+    [
+     693.9,
+     751.5
+    ],
+    [
+     677.5,
+     699.9
+    ],
+    [
+     658.9,
+     705.7
+    ],
+    [
+     675.2,
+     757.4
+    ]
+   ],
+   "center": [
+    676.4,
+    728.6
+   ],
+   "length_px": 54.1,
+   "length_m": 13.8,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 83,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8152,
+   "polygon": [
+    [
+     1051.0,
+     959.4
+    ],
+    [
+     1027.9,
+     913.4
+    ],
+    [
+     1012.8,
+     921.1
+    ],
+    [
+     1035.9,
+     967.0
+    ]
+   ],
+   "center": [
+    1031.9,
+    940.2
+   ],
+   "length_px": 51.5,
+   "length_m": 13.2,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 84,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8144,
+   "polygon": [
+    [
+     459.1,
+     197.7
+    ],
+    [
+     428.5,
+     148.2
+    ],
+    [
+     412.0,
+     158.4
+    ],
+    [
+     442.6,
+     207.9
+    ]
+   ],
+   "center": [
+    435.5,
+    178.1
+   ],
+   "length_px": 58.2,
+   "length_m": 14.9,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 85,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8133,
+   "polygon": [
+    [
+     802.4,
+     713.6
+    ],
+    [
+     781.0,
+     657.6
+    ],
+    [
+     749.0,
+     669.9
+    ],
+    [
+     770.4,
+     725.8
+    ]
+   ],
+   "center": [
+    775.7,
+    691.7
+   ],
+   "length_px": 59.9,
+   "length_m": 15.3,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 86,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8126,
+   "polygon": [
+    [
+     1302.4,
+     922.3
+    ],
+    [
+     1282.5,
+     876.3
+    ],
+    [
+     1265.5,
+     883.6
+    ],
+    [
+     1285.4,
+     929.6
+    ]
+   ],
+   "center": [
+    1283.9,
+    903.0
+   ],
+   "length_px": 50.1,
+   "length_m": 12.8,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 87,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8118,
+   "polygon": [
+    [
+     1151.2,
+     917.3
+    ],
+    [
+     1133.1,
+     871.1
+    ],
+    [
+     1104.3,
+     882.4
+    ],
+    [
+     1122.4,
+     928.6
+    ]
+   ],
+   "center": [
+    1127.8,
+    899.8
+   ],
+   "length_px": 49.6,
+   "length_m": 12.7,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 88,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8111,
+   "polygon": [
+    [
+     1588.3,
+     331.3
+    ],
+    [
+     1573.1,
+     286.2
+    ],
+    [
+     1558.7,
+     291.1
+    ],
+    [
+     1573.9,
+     336.1
+    ]
+   ],
+   "center": [
+    1573.5,
+    311.2
+   ],
+   "length_px": 47.5,
+   "length_m": 12.2,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 89,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8098,
+   "polygon": [
+    [
+     1587.7,
+     458.6
+    ],
+    [
+     1571.5,
+     412.4
+    ],
+    [
+     1555.4,
+     418.1
+    ],
+    [
+     1571.6,
+     464.3
+    ]
+   ],
+   "center": [
+    1571.6,
+    438.3
+   ],
+   "length_px": 49.0,
+   "length_m": 12.5,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 90,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8097,
+   "polygon": [
+    [
+     1014.6,
+     539.6
+    ],
+    [
+     995.0,
+     492.5
+    ],
+    [
+     980.7,
+     498.5
+    ],
+    [
+     1000.2,
+     545.6
+    ]
+   ],
+   "center": [
+    997.6,
+    519.0
+   ],
+   "length_px": 51.0,
+   "length_m": 13.0,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 91,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8072,
+   "polygon": [
+    [
+     222.8,
+     899.3
+    ],
+    [
+     194.3,
+     814.3
+    ],
+    [
+     167.4,
+     823.3
+    ],
+    [
+     195.8,
+     908.3
+    ]
+   ],
+   "center": [
+    195.1,
+    861.3
+   ],
+   "length_px": 89.7,
+   "length_m": 22.9,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 92,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8065,
+   "polygon": [
+    [
+     1375.7,
+     137.3
+    ],
+    [
+     1356.1,
+     87.3
+    ],
+    [
+     1339.3,
+     93.9
+    ],
+    [
+     1358.9,
+     143.9
+    ]
+   ],
+   "center": [
+    1357.5,
+    115.6
+   ],
+   "length_px": 53.8,
+   "length_m": 13.8,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 93,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8063,
+   "polygon": [
+    [
+     989.5,
+     1047.3
+    ],
+    [
+     967.5,
+     1005.4
+    ],
+    [
+     951.6,
+     1013.8
+    ],
+    [
+     973.6,
+     1055.7
+    ]
+   ],
+   "center": [
+    970.6,
+    1030.6
+   ],
+   "length_px": 47.3,
+   "length_m": 12.1,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 94,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8035,
+   "polygon": [
+    [
+     995.7,
+     615.6
+    ],
+    [
+     978.3,
+     571.3
+    ],
+    [
+     963.3,
+     577.2
+    ],
+    [
+     980.7,
+     621.4
+    ]
+   ],
+   "center": [
+    979.5,
+    596.4
+   ],
+   "length_px": 47.5,
+   "length_m": 12.2,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 95,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8021,
+   "polygon": [
+    [
+     1099.2,
+     935.6
+    ],
+    [
+     1081.5,
+     890.8
+    ],
+    [
+     1069.0,
+     895.8
+    ],
+    [
+     1086.7,
+     940.6
+    ]
+   ],
+   "center": [
+    1084.1,
+    915.7
+   ],
+   "length_px": 48.1,
+   "length_m": 12.3,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 96,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8004,
+   "polygon": [
+    [
+     1186.4,
+     901.9
+    ],
+    [
+     1169.4,
+     858.1
+    ],
+    [
+     1154.1,
+     864.0
+    ],
+    [
+     1171.1,
+     907.8
+    ]
+   ],
+   "center": [
+    1170.2,
+    882.9
+   ],
+   "length_px": 46.9,
+   "length_m": 12.0,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 97,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8002,
+   "polygon": [
+    [
+     933.5,
+     646.9
+    ],
+    [
+     917.8,
+     599.4
+    ],
+    [
+     901.2,
+     604.9
+    ],
+    [
+     916.9,
+     652.4
+    ]
+   ],
+   "center": [
+    917.3,
+    625.9
+   ],
+   "length_px": 50.0,
+   "length_m": 12.8,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 98,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7987,
+   "polygon": [
+    [
+     847.2,
+     685.0
+    ],
+    [
+     829.5,
+     636.0
+    ],
+    [
+     812.9,
+     642.0
+    ],
+    [
+     830.6,
+     691.0
+    ]
+   ],
+   "center": [
+    830.0,
+    663.5
+   ],
+   "length_px": 52.2,
+   "length_m": 13.4,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 99,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7968,
+   "polygon": [
+    [
+     693.9,
+     678.1
+    ],
+    [
+     671.1,
+     628.3
+    ],
+    [
+     653.0,
+     636.6
+    ],
+    [
+     675.7,
+     686.4
+    ]
+   ],
+   "center": [
+    673.4,
+    657.3
+   ],
+   "length_px": 54.8,
+   "length_m": 14.0,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 100,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7954,
+   "polygon": [
+    [
+     121.9,
+     101.1
+    ],
+    [
+     92.0,
+     31.4
+    ],
+    [
+     69.6,
+     41.0
+    ],
+    [
+     99.4,
+     110.7
+    ]
+   ],
+   "center": [
+    95.7,
+    71.0
+   ],
+   "length_px": 75.9,
+   "length_m": 19.4,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 101,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7914,
+   "polygon": [
+    [
+     756.6,
+     724.6
+    ],
+    [
+     737.9,
+     676.0
+    ],
+    [
+     707.2,
+     687.8
+    ],
+    [
+     725.8,
+     736.4
+    ]
+   ],
+   "center": [
+    731.9,
+    706.2
+   ],
+   "length_px": 52.1,
+   "length_m": 13.3,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 102,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7899,
+   "polygon": [
+    [
+     1470.1,
+     95.8
+    ],
+    [
+     1450.4,
+     48.7
+    ],
+    [
+     1433.3,
+     55.8
+    ],
+    [
+     1453.0,
+     103.0
+    ]
+   ],
+   "center": [
+    1451.7,
+    75.8
+   ],
+   "length_px": 51.1,
+   "length_m": 13.1,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 103,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7868,
+   "polygon": [
+    [
+     323.6,
+     66.3
+    ],
+    [
+     300.0,
+     25.8
+    ],
+    [
+     284.8,
+     34.7
+    ],
+    [
+     308.5,
+     75.2
+    ]
+   ],
+   "center": [
+    304.2,
+    50.5
+   ],
+   "length_px": 46.9,
+   "length_m": 12.0,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 104,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7848,
+   "polygon": [
+    [
+     738.2,
+     661.2
+    ],
+    [
+     716.3,
+     614.9
+    ],
+    [
+     699.6,
+     622.7
+    ],
+    [
+     721.5,
+     669.1
+    ]
+   ],
+   "center": [
+    718.9,
+    642.0
+   ],
+   "length_px": 51.3,
+   "length_m": 13.1,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 105,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7844,
+   "polygon": [
+    [
+     1116.0,
+     929.9
+    ],
+    [
+     1097.9,
+     883.9
+    ],
+    [
+     1081.2,
+     890.5
+    ],
+    [
+     1099.4,
+     936.5
+    ]
+   ],
+   "center": [
+    1098.6,
+    910.2
+   ],
+   "length_px": 49.5,
+   "length_m": 12.7,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 106,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7831,
+   "polygon": [
+    [
+     569.2,
+     146.0
+    ],
+    [
+     579.4,
+     132.7
+    ],
+    [
+     541.5,
+     103.4
+    ],
+    [
+     531.2,
+     116.6
+    ]
+   ],
+   "center": [
+    555.3,
+    124.7
+   ],
+   "length_px": 48.0,
+   "length_m": 12.3,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 107,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.783,
+   "polygon": [
+    [
+     551.3,
+     208.4
+    ],
+    [
+     524.9,
+     149.8
+    ],
+    [
+     499.4,
+     161.2
+    ],
+    [
+     525.8,
+     219.9
+    ]
+   ],
+   "center": [
+    525.4,
+    184.8
+   ],
+   "length_px": 64.3,
+   "length_m": 16.4,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 108,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7777,
+   "polygon": [
+    [
+     970.9,
+     632.3
+    ],
+    [
+     948.5,
+     584.7
+    ],
+    [
+     924.4,
+     596.0
+    ],
+    [
+     946.9,
+     643.6
+    ]
+   ],
+   "center": [
+    947.7,
+    614.1
+   ],
+   "length_px": 52.6,
+   "length_m": 13.5,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 109,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7688,
+   "polygon": [
+    [
+     234.1,
+     1266.1
+    ],
+    [
+     213.5,
+     1205.3
+    ],
+    [
+     194.8,
+     1211.6
+    ],
+    [
+     215.4,
+     1272.4
+    ]
+   ],
+   "center": [
+    214.5,
+    1238.9
+   ],
+   "length_px": 64.2,
+   "length_m": 16.4,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 110,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7682,
+   "polygon": [
+    [
+     993.8,
+     310.0
+    ],
+    [
+     987.0,
+     295.9
+    ],
+    [
+     944.1,
+     316.7
+    ],
+    [
+     950.9,
+     330.8
+    ]
+   ],
+   "center": [
+    968.9,
+    313.3
+   ],
+   "length_px": 47.6,
+   "length_m": 12.2,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 111,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7648,
+   "polygon": [
+    [
+     902.8,
+     590.7
+    ],
+    [
+     882.9,
+     538.9
+    ],
+    [
+     850.2,
+     551.4
+    ],
+    [
+     870.0,
+     603.2
+    ]
+   ],
+   "center": [
+    876.5,
+    571.0
+   ],
+   "length_px": 55.5,
+   "length_m": 14.2,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 112,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7602,
+   "polygon": [
+    [
+     661.3,
+     739.6
+    ],
+    [
+     636.8,
+     686.4
+    ],
+    [
+     618.8,
+     694.6
+    ],
+    [
+     643.4,
+     747.9
+    ]
+   ],
+   "center": [
+    640.1,
+    717.1
+   ],
+   "length_px": 58.6,
+   "length_m": 15.0,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 113,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7213,
+   "polygon": [
+    [
+     384.1,
+     264.9
+    ],
+    [
+     365.0,
+     222.1
+    ],
+    [
+     348.9,
+     229.3
+    ],
+    [
+     368.0,
+     272.1
+    ]
+   ],
+   "center": [
+    366.5,
+    247.1
+   ],
+   "length_px": 46.9,
+   "length_m": 12.0,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 114,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.6999,
+   "polygon": [
+    [
+     861.7,
+     127.5
+    ],
+    [
+     856.7,
+     110.8
+    ],
+    [
+     804.5,
+     126.5
+    ],
+    [
+     809.5,
+     143.2
+    ]
+   ],
+   "center": [
+    833.1,
+    127.0
+   ],
+   "length_px": 54.5,
+   "length_m": 14.0,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": 115,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.6371,
+   "polygon": [
+    [
+     213.4,
+     93.5
+    ],
+    [
+     180.9,
+     57.2
+    ],
+    [
+     165.5,
+     71.0
+    ],
+    [
+     198.0,
+     107.3
+    ]
+   ],
+   "center": [
+    189.5,
+    82.2
+   ],
+   "length_px": 48.7,
+   "length_m": 12.5,
+   "size": "medium boat/ship",
+   "counted": true
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.861,
+   "polygon": [
+    [
+     1427.0,
+     335.4
+    ],
+    [
+     1410.9,
+     291.9
+    ],
+    [
+     1395.1,
+     297.8
+    ],
+    [
+     1411.2,
+     341.2
+    ]
+   ],
+   "center": [
+    1411.1,
+    316.6
+   ],
+   "length_px": 46.3,
+   "length_m": 11.9,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8485,
+   "polygon": [
+    [
+     1710.5,
+     637.1
+    ],
+    [
+     1699.2,
+     607.8
+    ],
+    [
+     1687.7,
+     612.3
+    ],
+    [
+     1698.9,
+     641.6
+    ]
+   ],
+   "center": [
+    1699.1,
+    624.7
+   ],
+   "length_px": 31.4,
+   "length_m": 8.0,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8467,
+   "polygon": [
+    [
+     1478.8,
+     311.6
+    ],
+    [
+     1462.8,
+     273.1
+    ],
+    [
+     1449.2,
+     278.7
+    ],
+    [
+     1465.3,
+     317.2
+    ]
+   ],
+   "center": [
+    1464.0,
+    295.2
+   ],
+   "length_px": 41.7,
+   "length_m": 10.7,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8452,
+   "polygon": [
+    [
+     1413.6,
+     403.7
+    ],
+    [
+     1399.2,
+     360.9
+    ],
+    [
+     1383.3,
+     366.2
+    ],
+    [
+     1397.7,
+     409.0
+    ]
+   ],
+   "center": [
+    1398.5,
+    384.9
+   ],
+   "length_px": 45.1,
+   "length_m": 11.5,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.842,
+   "polygon": [
+    [
+     1107.3,
+     997.9
+    ],
+    [
+     1091.3,
+     959.4
+    ],
+    [
+     1076.8,
+     965.5
+    ],
+    [
+     1092.8,
+     1003.9
+    ]
+   ],
+   "center": [
+    1092.0,
+    981.7
+   ],
+   "length_px": 41.6,
+   "length_m": 10.7,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8383,
+   "polygon": [
+    [
+     1776.1,
+     857.7
+    ],
+    [
+     1763.7,
+     821.7
+    ],
+    [
+     1750.7,
+     826.2
+    ],
+    [
+     1763.1,
+     862.2
+    ]
+   ],
+   "center": [
+    1763.4,
+    841.9
+   ],
+   "length_px": 38.1,
+   "length_m": 9.8,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8377,
+   "polygon": [
+    [
+     1280.0,
+     926.0
+    ],
+    [
+     1263.2,
+     883.2
+    ],
+    [
+     1248.2,
+     889.1
+    ],
+    [
+     1265.1,
+     931.9
+    ]
+   ],
+   "center": [
+    1264.1,
+    907.5
+   ],
+   "length_px": 46.1,
+   "length_m": 11.8,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8375,
+   "polygon": [
+    [
+     1194.0,
+     961.9
+    ],
+    [
+     1179.5,
+     920.1
+    ],
+    [
+     1163.8,
+     925.5
+    ],
+    [
+     1178.3,
+     967.3
+    ]
+   ],
+   "center": [
+    1178.9,
+    943.7
+   ],
+   "length_px": 44.2,
+   "length_m": 11.3,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8363,
+   "polygon": [
+    [
+     1724.5,
+     630.8
+    ],
+    [
+     1713.5,
+     601.2
+    ],
+    [
+     1701.5,
+     605.7
+    ],
+    [
+     1712.5,
+     635.3
+    ]
+   ],
+   "center": [
+    1713.0,
+    618.3
+   ],
+   "length_px": 31.6,
+   "length_m": 8.1,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8359,
+   "polygon": [
+    [
+     1058.0,
+     1019.5
+    ],
+    [
+     1036.9,
+     979.2
+    ],
+    [
+     1022.3,
+     986.8
+    ],
+    [
+     1043.4,
+     1027.2
+    ]
+   ],
+   "center": [
+    1040.2,
+    1003.2
+   ],
+   "length_px": 45.5,
+   "length_m": 11.7,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8337,
+   "polygon": [
+    [
+     1606.3,
+     680.5
+    ],
+    [
+     1596.1,
+     653.4
+    ],
+    [
+     1584.9,
+     657.6
+    ],
+    [
+     1595.1,
+     684.7
+    ]
+   ],
+   "center": [
+    1595.6,
+    669.0
+   ],
+   "length_px": 28.9,
+   "length_m": 7.4,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8331,
+   "polygon": [
+    [
+     1620.2,
+     674.3
+    ],
+    [
+     1609.6,
+     645.6
+    ],
+    [
+     1596.9,
+     650.3
+    ],
+    [
+     1607.5,
+     679.0
+    ]
+   ],
+   "center": [
+    1608.5,
+    662.3
+   ],
+   "length_px": 30.5,
+   "length_m": 7.8,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8319,
+   "polygon": [
+    [
+     1450.7,
+     388.9
+    ],
+    [
+     1435.2,
+     345.6
+    ],
+    [
+     1417.8,
+     351.8
+    ],
+    [
+     1433.3,
+     395.1
+    ]
+   ],
+   "center": [
+    1434.3,
+    370.3
+   ],
+   "length_px": 46.0,
+   "length_m": 11.8,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8318,
+   "polygon": [
+    [
+     1244.7,
+     942.9
+    ],
+    [
+     1231.8,
+     900.0
+    ],
+    [
+     1215.6,
+     904.9
+    ],
+    [
+     1228.5,
+     947.8
+    ]
+   ],
+   "center": [
+    1230.1,
+    923.9
+   ],
+   "length_px": 44.8,
+   "length_m": 11.5,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8308,
+   "polygon": [
+    [
+     1648.9,
+     1070.5
+    ],
+    [
+     1638.0,
+     1034.3
+    ],
+    [
+     1624.3,
+     1038.4
+    ],
+    [
+     1635.2,
+     1074.6
+    ]
+   ],
+   "center": [
+    1636.6,
+    1054.5
+   ],
+   "length_px": 37.8,
+   "length_m": 9.7,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8307,
+   "polygon": [
+    [
+     1123.0,
+     991.6
+    ],
+    [
+     1109.3,
+     950.3
+    ],
+    [
+     1094.0,
+     955.3
+    ],
+    [
+     1107.6,
+     996.7
+    ]
+   ],
+   "center": [
+    1108.5,
+    973.5
+   ],
+   "length_px": 43.6,
+   "length_m": 11.2,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8292,
+   "polygon": [
+    [
+     1495.0,
+     303.2
+    ],
+    [
+     1478.7,
+     264.9
+    ],
+    [
+     1464.6,
+     270.9
+    ],
+    [
+     1480.9,
+     309.2
+    ]
+   ],
+   "center": [
+    1479.8,
+    287.0
+   ],
+   "length_px": 41.6,
+   "length_m": 10.7,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.829,
+   "polygon": [
+    [
+     1697.5,
+     643.7
+    ],
+    [
+     1687.3,
+     613.1
+    ],
+    [
+     1675.7,
+     617.0
+    ],
+    [
+     1686.0,
+     647.6
+    ]
+   ],
+   "center": [
+    1686.6,
+    630.3
+   ],
+   "length_px": 32.2,
+   "length_m": 8.2,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8276,
+   "polygon": [
+    [
+     1089.9,
+     1005.9
+    ],
+    [
+     1072.7,
+     965.6
+    ],
+    [
+     1058.4,
+     971.7
+    ],
+    [
+     1075.5,
+     1012.0
+    ]
+   ],
+   "center": [
+    1074.1,
+    988.8
+   ],
+   "length_px": 43.8,
+   "length_m": 11.2,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8276,
+   "polygon": [
+    [
+     1513.8,
+     296.9
+    ],
+    [
+     1495.5,
+     254.7
+    ],
+    [
+     1482.2,
+     260.5
+    ],
+    [
+     1500.5,
+     302.7
+    ]
+   ],
+   "center": [
+    1498.0,
+    278.7
+   ],
+   "length_px": 46.0,
+   "length_m": 11.8,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.826,
+   "polygon": [
+    [
+     1391.7,
+     347.7
+    ],
+    [
+     1373.3,
+     305.9
+    ],
+    [
+     1358.7,
+     312.3
+    ],
+    [
+     1377.2,
+     354.1
+    ]
+   ],
+   "center": [
+    1375.2,
+    330.0
+   ],
+   "length_px": 45.7,
+   "length_m": 11.7,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8253,
+   "polygon": [
+    [
+     928.3,
+     1012.7
+    ],
+    [
+     910.8,
+     969.5
+    ],
+    [
+     897.6,
+     974.8
+    ],
+    [
+     915.1,
+     1018.1
+    ]
+   ],
+   "center": [
+    912.9,
+    993.8
+   ],
+   "length_px": 46.6,
+   "length_m": 11.9,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8251,
+   "polygon": [
+    [
+     1664.7,
+     663.7
+    ],
+    [
+     1649.3,
+     630.6
+    ],
+    [
+     1635.9,
+     636.9
+    ],
+    [
+     1651.3,
+     670.0
+    ]
+   ],
+   "center": [
+    1650.3,
+    650.3
+   ],
+   "length_px": 36.5,
+   "length_m": 9.3,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8249,
+   "polygon": [
+    [
+     1608.9,
+     928.4
+    ],
+    [
+     1590.6,
+     894.6
+    ],
+    [
+     1577.7,
+     901.6
+    ],
+    [
+     1595.9,
+     935.4
+    ]
+   ],
+   "center": [
+    1593.3,
+    915.0
+   ],
+   "length_px": 38.4,
+   "length_m": 9.8,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8244,
+   "polygon": [
+    [
+     1582.9,
+     693.4
+    ],
+    [
+     1570.8,
+     663.9
+    ],
+    [
+     1558.5,
+     669.0
+    ],
+    [
+     1570.6,
+     698.4
+    ]
+   ],
+   "center": [
+    1570.7,
+    681.2
+   ],
+   "length_px": 31.9,
+   "length_m": 8.2,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.824,
+   "polygon": [
+    [
+     1642.4,
+     971.5
+    ],
+    [
+     1625.8,
+     934.3
+    ],
+    [
+     1611.9,
+     940.5
+    ],
+    [
+     1628.5,
+     977.7
+    ]
+   ],
+   "center": [
+    1627.2,
+    956.0
+   ],
+   "length_px": 40.7,
+   "length_m": 10.4,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8237,
+   "polygon": [
+    [
+     897.9,
+     1021.8
+    ],
+    [
+     874.9,
+     982.1
+    ],
+    [
+     860.0,
+     990.8
+    ],
+    [
+     883.0,
+     1030.5
+    ]
+   ],
+   "center": [
+    878.9,
+    1006.3
+   ],
+   "length_px": 45.9,
+   "length_m": 11.7,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8215,
+   "polygon": [
+    [
+     1595.2,
+     690.1
+    ],
+    [
+     1583.0,
+     659.6
+    ],
+    [
+     1572.1,
+     663.9
+    ],
+    [
+     1584.2,
+     694.4
+    ]
+   ],
+   "center": [
+    1583.6,
+    677.0
+   ],
+   "length_px": 32.8,
+   "length_m": 8.4,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8212,
+   "polygon": [
+    [
+     271.3,
+     73.7
+    ],
+    [
+     245.4,
+     42.5
+    ],
+    [
+     232.5,
+     53.2
+    ],
+    [
+     258.4,
+     84.4
+    ]
+   ],
+   "center": [
+    251.9,
+    63.5
+   ],
+   "length_px": 40.5,
+   "length_m": 10.4,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.821,
+   "polygon": [
+    [
+     1688.7,
+     946.9
+    ],
+    [
+     1672.0,
+     912.6
+    ],
+    [
+     1659.0,
+     918.9
+    ],
+    [
+     1675.6,
+     953.3
+    ]
+   ],
+   "center": [
+    1673.8,
+    932.9
+   ],
+   "length_px": 38.2,
+   "length_m": 9.8,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8207,
+   "polygon": [
+    [
+     1735.4,
+     581.3
+    ],
+    [
+     1718.8,
+     540.7
+    ],
+    [
+     1703.8,
+     546.8
+    ],
+    [
+     1720.3,
+     587.5
+    ]
+   ],
+   "center": [
+    1719.6,
+    564.1
+   ],
+   "length_px": 43.9,
+   "length_m": 11.2,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8206,
+   "polygon": [
+    [
+     1809.4,
+     896.4
+    ],
+    [
+     1799.2,
+     860.5
+    ],
+    [
+     1785.6,
+     864.4
+    ],
+    [
+     1795.8,
+     900.3
+    ]
+   ],
+   "center": [
+    1797.5,
+    880.4
+   ],
+   "length_px": 37.4,
+   "length_m": 9.6,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8199,
+   "polygon": [
+    [
+     1222.9,
+     885.9
+    ],
+    [
+     1203.6,
+     844.0
+    ],
+    [
+     1187.9,
+     851.2
+    ],
+    [
+     1207.1,
+     893.1
+    ]
+   ],
+   "center": [
+    1205.4,
+    868.6
+   ],
+   "length_px": 46.1,
+   "length_m": 11.8,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8196,
+   "polygon": [
+    [
+     1021.9,
+     1032.7
+    ],
+    [
+     1002.0,
+     992.6
+    ],
+    [
+     987.9,
+     999.6
+    ],
+    [
+     1007.8,
+     1039.7
+    ]
+   ],
+   "center": [
+    1004.9,
+    1016.2
+   ],
+   "length_px": 44.7,
+   "length_m": 11.4,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8194,
+   "polygon": [
+    [
+     1502.0,
+     363.4
+    ],
+    [
+     1487.5,
+     324.3
+    ],
+    [
+     1471.7,
+     330.2
+    ],
+    [
+     1486.3,
+     369.2
+    ]
+   ],
+   "center": [
+    1486.9,
+    346.8
+   ],
+   "length_px": 41.7,
+   "length_m": 10.7,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8191,
+   "polygon": [
+    [
+     1431.4,
+     395.2
+    ],
+    [
+     1417.0,
+     354.3
+    ],
+    [
+     1403.0,
+     359.2
+    ],
+    [
+     1417.4,
+     400.1
+    ]
+   ],
+   "center": [
+    1417.2,
+    377.2
+   ],
+   "length_px": 43.4,
+   "length_m": 11.1,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8191,
+   "polygon": [
+    [
+     1566.3,
+     274.9
+    ],
+    [
+     1549.3,
+     233.0
+    ],
+    [
+     1533.9,
+     239.3
+    ],
+    [
+     1550.9,
+     281.1
+    ]
+   ],
+   "center": [
+    1550.1,
+    257.1
+   ],
+   "length_px": 45.1,
+   "length_m": 11.5,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8188,
+   "polygon": [
+    [
+     1520.4,
+     548.2
+    ],
+    [
+     1506.0,
+     506.3
+    ],
+    [
+     1491.2,
+     511.4
+    ],
+    [
+     1505.6,
+     553.3
+    ]
+   ],
+   "center": [
+    1505.8,
+    529.8
+   ],
+   "length_px": 44.3,
+   "length_m": 11.3,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8173,
+   "polygon": [
+    [
+     1374.4,
+     356.6
+    ],
+    [
+     1359.3,
+     316.7
+    ],
+    [
+     1344.6,
+     322.3
+    ],
+    [
+     1359.8,
+     362.2
+    ]
+   ],
+   "center": [
+    1359.5,
+    339.4
+   ],
+   "length_px": 42.7,
+   "length_m": 10.9,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8152,
+   "polygon": [
+    [
+     1464.5,
+     378.6
+    ],
+    [
+     1453.0,
+     344.0
+    ],
+    [
+     1438.7,
+     348.7
+    ],
+    [
+     1450.1,
+     383.4
+    ]
+   ],
+   "center": [
+    1451.6,
+    363.7
+   ],
+   "length_px": 36.5,
+   "length_m": 9.3,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.815,
+   "polygon": [
+    [
+     1570.1,
+     704.5
+    ],
+    [
+     1557.2,
+     674.1
+    ],
+    [
+     1545.0,
+     679.2
+    ],
+    [
+     1557.9,
+     709.7
+    ]
+   ],
+   "center": [
+    1557.5,
+    691.9
+   ],
+   "length_px": 33.0,
+   "length_m": 8.5,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.815,
+   "polygon": [
+    [
+     1746.7,
+     870.7
+    ],
+    [
+     1731.1,
+     831.6
+    ],
+    [
+     1717.9,
+     836.8
+    ],
+    [
+     1733.5,
+     875.9
+    ]
+   ],
+   "center": [
+    1732.3,
+    853.8
+   ],
+   "length_px": 42.1,
+   "length_m": 10.8,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8147,
+   "polygon": [
+    [
+     1621.5,
+     920.9
+    ],
+    [
+     1605.1,
+     884.9
+    ],
+    [
+     1591.1,
+     891.3
+    ],
+    [
+     1607.5,
+     927.3
+    ]
+   ],
+   "center": [
+    1606.3,
+    906.1
+   ],
+   "length_px": 39.6,
+   "length_m": 10.1,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8132,
+   "polygon": [
+    [
+     964.1,
+     997.3
+    ],
+    [
+     947.9,
+     954.5
+    ],
+    [
+     932.2,
+     960.4
+    ],
+    [
+     948.4,
+     1003.3
+    ]
+   ],
+   "center": [
+    948.1,
+    978.9
+   ],
+   "length_px": 45.8,
+   "length_m": 11.7,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.813,
+   "polygon": [
+    [
+     1808.2,
+     844.0
+    ],
+    [
+     1793.6,
+     804.2
+    ],
+    [
+     1780.2,
+     809.1
+    ],
+    [
+     1794.8,
+     849.0
+    ]
+   ],
+   "center": [
+    1794.2,
+    826.6
+   ],
+   "length_px": 42.5,
+   "length_m": 10.9,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8126,
+   "polygon": [
+    [
+     1640.2,
+     756.3
+    ],
+    [
+     1628.3,
+     724.0
+    ],
+    [
+     1616.0,
+     728.5
+    ],
+    [
+     1627.9,
+     760.8
+    ]
+   ],
+   "center": [
+    1628.1,
+    742.4
+   ],
+   "length_px": 34.4,
+   "length_m": 8.8,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8116,
+   "polygon": [
+    [
+     1792.9,
+     850.6
+    ],
+    [
+     1778.6,
+     810.9
+    ],
+    [
+     1765.9,
+     815.5
+    ],
+    [
+     1780.1,
+     855.1
+    ]
+   ],
+   "center": [
+    1779.4,
+    833.0
+   ],
+   "length_px": 42.1,
+   "length_m": 10.8,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8092,
+   "polygon": [
+    [
+     1684.1,
+     645.1
+    ],
+    [
+     1674.3,
+     618.6
+    ],
+    [
+     1661.8,
+     623.2
+    ],
+    [
+     1671.6,
+     649.7
+    ]
+   ],
+   "center": [
+    1672.9,
+    634.2
+   ],
+   "length_px": 28.2,
+   "length_m": 7.2,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8088,
+   "polygon": [
+    [
+     919.6,
+     1081.8
+    ],
+    [
+     901.8,
+     1039.2
+    ],
+    [
+     885.4,
+     1046.1
+    ],
+    [
+     903.2,
+     1088.6
+    ]
+   ],
+   "center": [
+    902.5,
+    1063.9
+   ],
+   "length_px": 46.2,
+   "length_m": 11.8,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.808,
+   "polygon": [
+    [
+     336.2,
+     296.9
+    ],
+    [
+     317.8,
+     262.1
+    ],
+    [
+     305.2,
+     268.7
+    ],
+    [
+     323.7,
+     303.6
+    ]
+   ],
+   "center": [
+    320.7,
+    282.8
+   ],
+   "length_px": 39.5,
+   "length_m": 10.1,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8067,
+   "polygon": [
+    [
+     1718.3,
+     930.9
+    ],
+    [
+     1701.5,
+     898.4
+    ],
+    [
+     1689.2,
+     904.8
+    ],
+    [
+     1706.0,
+     937.2
+    ]
+   ],
+   "center": [
+    1703.8,
+    917.8
+   ],
+   "length_px": 36.5,
+   "length_m": 9.4,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8063,
+   "polygon": [
+    [
+     1605.3,
+     450.8
+    ],
+    [
+     1590.4,
+     413.5
+    ],
+    [
+     1577.1,
+     418.9
+    ],
+    [
+     1592.0,
+     456.1
+    ]
+   ],
+   "center": [
+    1591.2,
+    434.8
+   ],
+   "length_px": 40.1,
+   "length_m": 10.3,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8051,
+   "polygon": [
+    [
+     1800.2,
+     736.3
+    ],
+    [
+     1790.6,
+     705.6
+    ],
+    [
+     1778.9,
+     709.3
+    ],
+    [
+     1788.5,
+     739.9
+    ]
+   ],
+   "center": [
+    1789.5,
+    722.8
+   ],
+   "length_px": 32.1,
+   "length_m": 8.2,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8042,
+   "polygon": [
+    [
+     842.9,
+     1051.4
+    ],
+    [
+     825.2,
+     1009.6
+    ],
+    [
+     801.0,
+     1019.8
+    ],
+    [
+     818.7,
+     1061.7
+    ]
+   ],
+   "center": [
+    822.0,
+    1035.6
+   ],
+   "length_px": 45.4,
+   "length_m": 11.6,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8038,
+   "polygon": [
+    [
+     1749.7,
+     921.7
+    ],
+    [
+     1734.9,
+     885.6
+    ],
+    [
+     1720.3,
+     891.5
+    ],
+    [
+     1735.1,
+     927.6
+    ]
+   ],
+   "center": [
+    1735.0,
+    906.6
+   ],
+   "length_px": 39.0,
+   "length_m": 10.0,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8032,
+   "polygon": [
+    [
+     1472.8,
+     694.8
+    ],
+    [
+     1455.6,
+     654.1
+    ],
+    [
+     1440.5,
+     660.6
+    ],
+    [
+     1457.7,
+     701.2
+    ]
+   ],
+   "center": [
+    1456.6,
+    677.7
+   ],
+   "length_px": 44.2,
+   "length_m": 11.3,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.803,
+   "polygon": [
+    [
+     1017.0,
+     973.5
+    ],
+    [
+     997.1,
+     934.7
+    ],
+    [
+     981.6,
+     942.7
+    ],
+    [
+     1001.5,
+     981.5
+    ]
+   ],
+   "center": [
+    999.3,
+    958.1
+   ],
+   "length_px": 43.6,
+   "length_m": 11.2,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8025,
+   "polygon": [
+    [
+     1783.9,
+     1056.9
+    ],
+    [
+     1772.9,
+     1030.0
+    ],
+    [
+     1761.0,
+     1034.9
+    ],
+    [
+     1772.0,
+     1061.8
+    ]
+   ],
+   "center": [
+    1772.5,
+    1045.9
+   ],
+   "length_px": 29.0,
+   "length_m": 7.4,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8021,
+   "polygon": [
+    [
+     1652.0,
+     751.9
+    ],
+    [
+     1642.8,
+     727.9
+    ],
+    [
+     1633.0,
+     731.7
+    ],
+    [
+     1642.2,
+     755.6
+    ]
+   ],
+   "center": [
+    1642.5,
+    741.8
+   ],
+   "length_px": 25.6,
+   "length_m": 6.6,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8019,
+   "polygon": [
+    [
+     1617.1,
+     1085.1
+    ],
+    [
+     1602.0,
+     1045.0
+    ],
+    [
+     1587.0,
+     1050.7
+    ],
+    [
+     1602.1,
+     1090.7
+    ]
+   ],
+   "center": [
+    1602.0,
+    1067.9
+   ],
+   "length_px": 42.8,
+   "length_m": 10.9,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.801,
+   "polygon": [
+    [
+     1592.0,
+     936.3
+    ],
+    [
+     1575.9,
+     903.1
+    ],
+    [
+     1562.5,
+     909.6
+    ],
+    [
+     1578.5,
+     942.8
+    ]
+   ],
+   "center": [
+    1577.2,
+    923.0
+   ],
+   "length_px": 36.9,
+   "length_m": 9.4,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.8003,
+   "polygon": [
+    [
+     1448.8,
+     518.5
+    ],
+    [
+     1433.1,
+     477.9
+    ],
+    [
+     1419.0,
+     483.3
+    ],
+    [
+     1434.7,
+     523.9
+    ]
+   ],
+   "center": [
+    1433.9,
+    500.9
+   ],
+   "length_px": 43.6,
+   "length_m": 11.1,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7992,
+   "polygon": [
+    [
+     1825.8,
+     1042.4
+    ],
+    [
+     1808.4,
+     1009.7
+    ],
+    [
+     1796.4,
+     1016.1
+    ],
+    [
+     1813.8,
+     1048.7
+    ]
+   ],
+   "center": [
+    1811.1,
+    1029.2
+   ],
+   "length_px": 37.0,
+   "length_m": 9.5,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7989,
+   "polygon": [
+    [
+     1664.7,
+     748.1
+    ],
+    [
+     1654.7,
+     723.1
+    ],
+    [
+     1643.8,
+     727.5
+    ],
+    [
+     1653.8,
+     752.5
+    ]
+   ],
+   "center": [
+    1654.2,
+    737.8
+   ],
+   "length_px": 26.9,
+   "length_m": 6.9,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7986,
+   "polygon": [
+    [
+     1592.8,
+     819.0
+    ],
+    [
+     1583.7,
+     791.0
+    ],
+    [
+     1573.3,
+     794.3
+    ],
+    [
+     1582.4,
+     822.4
+    ]
+   ],
+   "center": [
+    1583.1,
+    806.7
+   ],
+   "length_px": 29.5,
+   "length_m": 7.5,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7981,
+   "polygon": [
+    [
+     1543.9,
+     954.4
+    ],
+    [
+     1529.0,
+     918.8
+    ],
+    [
+     1516.5,
+     924.1
+    ],
+    [
+     1531.4,
+     959.6
+    ]
+   ],
+   "center": [
+    1530.2,
+    939.2
+   ],
+   "length_px": 38.6,
+   "length_m": 9.9,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.798,
+   "polygon": [
+    [
+     1492.0,
+     736.1
+    ],
+    [
+     1480.0,
+     704.7
+    ],
+    [
+     1467.4,
+     709.5
+    ],
+    [
+     1479.4,
+     740.9
+    ]
+   ],
+   "center": [
+    1479.7,
+    722.8
+   ],
+   "length_px": 33.6,
+   "length_m": 8.6,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7977,
+   "polygon": [
+    [
+     867.8,
+     1102.8
+    ],
+    [
+     846.8,
+     1060.9
+    ],
+    [
+     831.5,
+     1068.6
+    ],
+    [
+     852.5,
+     1110.4
+    ]
+   ],
+   "center": [
+    849.6,
+    1085.7
+   ],
+   "length_px": 46.8,
+   "length_m": 12.0,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7975,
+   "polygon": [
+    [
+     1487.7,
+     561.1
+    ],
+    [
+     1471.4,
+     521.0
+    ],
+    [
+     1457.4,
+     526.7
+    ],
+    [
+     1473.8,
+     566.8
+    ]
+   ],
+   "center": [
+    1472.6,
+    543.9
+   ],
+   "length_px": 43.3,
+   "length_m": 11.1,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7965,
+   "polygon": [
+    [
+     1744.5,
+     1072.7
+    ],
+    [
+     1734.4,
+     1045.4
+    ],
+    [
+     1722.9,
+     1049.7
+    ],
+    [
+     1733.0,
+     1077.0
+    ]
+   ],
+   "center": [
+    1733.7,
+    1061.2
+   ],
+   "length_px": 29.1,
+   "length_m": 7.5,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7963,
+   "polygon": [
+    [
+     1558.6,
+     946.7
+    ],
+    [
+     1546.1,
+     913.2
+    ],
+    [
+     1534.1,
+     917.7
+    ],
+    [
+     1546.7,
+     951.2
+    ]
+   ],
+   "center": [
+    1546.4,
+    932.2
+   ],
+   "length_px": 35.7,
+   "length_m": 9.1,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7951,
+   "polygon": [
+    [
+     1326.6,
+     436.0
+    ],
+    [
+     1311.8,
+     398.0
+    ],
+    [
+     1297.8,
+     403.5
+    ],
+    [
+     1312.7,
+     441.4
+    ]
+   ],
+   "center": [
+    1312.2,
+    419.7
+   ],
+   "length_px": 40.7,
+   "length_m": 10.4,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7948,
+   "polygon": [
+    [
+     282.0,
+     45.9
+    ],
+    [
+     257.3,
+     10.9
+    ],
+    [
+     243.4,
+     20.7
+    ],
+    [
+     268.0,
+     55.7
+    ]
+   ],
+   "center": [
+    262.7,
+    33.3
+   ],
+   "length_px": 42.9,
+   "length_m": 11.0,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7946,
+   "polygon": [
+    [
+     1653.8,
+     910.2
+    ],
+    [
+     1639.5,
+     872.8
+    ],
+    [
+     1626.7,
+     877.7
+    ],
+    [
+     1641.0,
+     915.1
+    ]
+   ],
+   "center": [
+    1640.3,
+    894.0
+   ],
+   "length_px": 40.0,
+   "length_m": 10.2,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7946,
+   "polygon": [
+    [
+     1606.9,
+     974.0
+    ],
+    [
+     1598.0,
+     947.0
+    ],
+    [
+     1586.4,
+     950.8
+    ],
+    [
+     1595.2,
+     977.8
+    ]
+   ],
+   "center": [
+    1596.6,
+    962.4
+   ],
+   "length_px": 28.4,
+   "length_m": 7.3,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7929,
+   "polygon": [
+    [
+     1128.5,
+     794.4
+    ],
+    [
+     1110.4,
+     752.9
+    ],
+    [
+     1091.3,
+     761.2
+    ],
+    [
+     1109.4,
+     802.7
+    ]
+   ],
+   "center": [
+    1109.9,
+    777.8
+   ],
+   "length_px": 45.3,
+   "length_m": 11.6,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7919,
+   "polygon": [
+    [
+     1380.2,
+     414.3
+    ],
+    [
+     1364.3,
+     376.4
+    ],
+    [
+     1350.0,
+     382.4
+    ],
+    [
+     1365.9,
+     420.3
+    ]
+   ],
+   "center": [
+    1365.1,
+    398.3
+   ],
+   "length_px": 41.1,
+   "length_m": 10.5,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7918,
+   "polygon": [
+    [
+     1825.8,
+     888.2
+    ],
+    [
+     1813.5,
+     853.1
+    ],
+    [
+     1800.4,
+     857.7
+    ],
+    [
+     1812.7,
+     892.8
+    ]
+   ],
+   "center": [
+    1813.1,
+    873.0
+   ],
+   "length_px": 37.2,
+   "length_m": 9.5,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.791,
+   "polygon": [
+    [
+     1693.5,
+     734.8
+    ],
+    [
+     1679.8,
+     702.4
+    ],
+    [
+     1667.1,
+     707.8
+    ],
+    [
+     1680.7,
+     740.1
+    ]
+   ],
+   "center": [
+    1680.3,
+    721.3
+   ],
+   "length_px": 35.1,
+   "length_m": 9.0,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7901,
+   "polygon": [
+    [
+     847.7,
+     1107.7
+    ],
+    [
+     829.9,
+     1069.7
+    ],
+    [
+     816.5,
+     1076.0
+    ],
+    [
+     834.3,
+     1113.9
+    ]
+   ],
+   "center": [
+    832.1,
+    1091.8
+   ],
+   "length_px": 41.9,
+   "length_m": 10.7,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7901,
+   "polygon": [
+    [
+     1716.1,
+     726.4
+    ],
+    [
+     1706.3,
+     700.8
+    ],
+    [
+     1695.2,
+     705.1
+    ],
+    [
+     1705.0,
+     730.7
+    ]
+   ],
+   "center": [
+    1705.6,
+    715.8
+   ],
+   "length_px": 27.4,
+   "length_m": 7.0,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.79,
+   "polygon": [
+    [
+     1749.5,
+     754.5
+    ],
+    [
+     1739.3,
+     727.1
+    ],
+    [
+     1727.9,
+     731.4
+    ],
+    [
+     1738.1,
+     758.7
+    ]
+   ],
+   "center": [
+    1738.7,
+    742.9
+   ],
+   "length_px": 29.2,
+   "length_m": 7.5,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7897,
+   "polygon": [
+    [
+     1716.6,
+     884.3
+    ],
+    [
+     1702.1,
+     852.3
+    ],
+    [
+     1688.6,
+     858.4
+    ],
+    [
+     1703.1,
+     890.4
+    ]
+   ],
+   "center": [
+    1702.6,
+    871.3
+   ],
+   "length_px": 35.1,
+   "length_m": 9.0,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7888,
+   "polygon": [
+    [
+     1583.5,
+     648.0
+    ],
+    [
+     1566.4,
+     608.3
+    ],
+    [
+     1547.7,
+     616.4
+    ],
+    [
+     1564.8,
+     656.0
+    ]
+   ],
+   "center": [
+    1565.6,
+    632.2
+   ],
+   "length_px": 43.1,
+   "length_m": 11.0,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7873,
+   "polygon": [
+    [
+     1539.8,
+     857.6
+    ],
+    [
+     1525.5,
+     817.3
+    ],
+    [
+     1511.4,
+     822.3
+    ],
+    [
+     1525.7,
+     862.6
+    ]
+   ],
+   "center": [
+    1525.6,
+    839.9
+   ],
+   "length_px": 42.8,
+   "length_m": 10.9,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7845,
+   "polygon": [
+    [
+     1341.3,
+     371.0
+    ],
+    [
+     1327.1,
+     330.5
+    ],
+    [
+     1311.6,
+     335.9
+    ],
+    [
+     1325.9,
+     376.4
+    ]
+   ],
+   "center": [
+    1326.5,
+    353.4
+   ],
+   "length_px": 42.9,
+   "length_m": 11.0,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7841,
+   "polygon": [
+    [
+     1309.1,
+     385.0
+    ],
+    [
+     1289.0,
+     344.2
+    ],
+    [
+     1274.0,
+     351.6
+    ],
+    [
+     1294.1,
+     392.4
+    ]
+   ],
+   "center": [
+    1291.5,
+    368.3
+   ],
+   "length_px": 45.5,
+   "length_m": 11.6,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7836,
+   "polygon": [
+    [
+     1769.1,
+     1062.2
+    ],
+    [
+     1758.8,
+     1033.7
+    ],
+    [
+     1746.9,
+     1038.0
+    ],
+    [
+     1757.2,
+     1066.4
+    ]
+   ],
+   "center": [
+    1758.0,
+    1050.1
+   ],
+   "length_px": 30.3,
+   "length_m": 7.7,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7829,
+   "polygon": [
+    [
+     1896.6,
+     963.8
+    ],
+    [
+     1882.8,
+     929.9
+    ],
+    [
+     1869.6,
+     935.3
+    ],
+    [
+     1883.4,
+     969.2
+    ]
+   ],
+   "center": [
+    1883.1,
+    949.5
+   ],
+   "length_px": 36.7,
+   "length_m": 9.4,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7818,
+   "polygon": [
+    [
+     1579.3,
+     997.1
+    ],
+    [
+     1565.2,
+     961.4
+    ],
+    [
+     1553.1,
+     966.2
+    ],
+    [
+     1567.2,
+     1001.9
+    ]
+   ],
+   "center": [
+    1566.2,
+    981.7
+   ],
+   "length_px": 38.4,
+   "length_m": 9.8,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7814,
+   "polygon": [
+    [
+     1739.5,
+     628.5
+    ],
+    [
+     1727.7,
+     599.5
+    ],
+    [
+     1717.0,
+     603.8
+    ],
+    [
+     1728.7,
+     632.8
+    ]
+   ],
+   "center": [
+    1728.2,
+    616.1
+   ],
+   "length_px": 31.3,
+   "length_m": 8.0,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7808,
+   "polygon": [
+    [
+     1706.9,
+     1091.0
+    ],
+    [
+     1693.5,
+     1060.8
+    ],
+    [
+     1681.6,
+     1066.1
+    ],
+    [
+     1695.0,
+     1096.3
+    ]
+   ],
+   "center": [
+    1694.2,
+    1078.5
+   ],
+   "length_px": 33.1,
+   "length_m": 8.5,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7766,
+   "polygon": [
+    [
+     1731.1,
+     1077.9
+    ],
+    [
+     1719.5,
+     1049.6
+    ],
+    [
+     1707.9,
+     1054.4
+    ],
+    [
+     1719.5,
+     1082.7
+    ]
+   ],
+   "center": [
+    1719.5,
+    1066.1
+   ],
+   "length_px": 30.6,
+   "length_m": 7.8,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.776,
+   "polygon": [
+    [
+     1466.0,
+     748.7
+    ],
+    [
+     1456.0,
+     718.7
+    ],
+    [
+     1444.7,
+     722.5
+    ],
+    [
+     1454.6,
+     752.5
+    ]
+   ],
+   "center": [
+    1455.3,
+    735.6
+   ],
+   "length_px": 31.6,
+   "length_m": 8.1,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7758,
+   "polygon": [
+    [
+     1643.9,
+     659.8
+    ],
+    [
+     1635.9,
+     637.2
+    ],
+    [
+     1625.6,
+     640.9
+    ],
+    [
+     1633.6,
+     663.5
+    ]
+   ],
+   "center": [
+    1634.7,
+    650.3
+   ],
+   "length_px": 24.0,
+   "length_m": 6.1,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7737,
+   "polygon": [
+    [
+     334.7,
+     229.9
+    ],
+    [
+     318.1,
+     200.5
+    ],
+    [
+     305.5,
+     207.6
+    ],
+    [
+     322.1,
+     237.0
+    ]
+   ],
+   "center": [
+    320.1,
+    218.7
+   ],
+   "length_px": 33.8,
+   "length_m": 8.7,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7711,
+   "polygon": [
+    [
+     1532.9,
+     718.0
+    ],
+    [
+     1520.7,
+     689.4
+    ],
+    [
+     1508.0,
+     694.8
+    ],
+    [
+     1520.1,
+     723.4
+    ]
+   ],
+   "center": [
+    1520.4,
+    706.4
+   ],
+   "length_px": 31.1,
+   "length_m": 8.0,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7688,
+   "polygon": [
+    [
+     1839.8,
+     831.5
+    ],
+    [
+     1825.2,
+     796.4
+    ],
+    [
+     1811.8,
+     802.0
+    ],
+    [
+     1826.5,
+     837.1
+    ]
+   ],
+   "center": [
+    1825.8,
+    816.8
+   ],
+   "length_px": 38.0,
+   "length_m": 9.7,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7611,
+   "polygon": [
+    [
+     1549.5,
+     836.0
+    ],
+    [
+     1539.1,
+     811.3
+    ],
+    [
+     1528.0,
+     815.9
+    ],
+    [
+     1538.4,
+     840.7
+    ]
+   ],
+   "center": [
+    1538.7,
+    826.0
+   ],
+   "length_px": 26.9,
+   "length_m": 6.9,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7542,
+   "polygon": [
+    [
+     248.5,
+     88.9
+    ],
+    [
+     223.6,
+     59.0
+    ],
+    [
+     211.4,
+     69.2
+    ],
+    [
+     236.3,
+     99.0
+    ]
+   ],
+   "center": [
+    230.0,
+    79.0
+   ],
+   "length_px": 38.9,
+   "length_m": 9.9,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7526,
+   "polygon": [
+    [
+     1730.2,
+     718.9
+    ],
+    [
+     1720.8,
+     696.5
+    ],
+    [
+     1711.1,
+     700.6
+    ],
+    [
+     1720.5,
+     722.9
+    ]
+   ],
+   "center": [
+    1720.7,
+    709.7
+   ],
+   "length_px": 24.3,
+   "length_m": 6.2,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.751,
+   "polygon": [
+    [
+     1509.1,
+     813.0
+    ],
+    [
+     1499.0,
+     790.3
+    ],
+    [
+     1488.8,
+     794.8
+    ],
+    [
+     1498.9,
+     817.5
+    ]
+   ],
+   "center": [
+    1499.0,
+    803.9
+   ],
+   "length_px": 24.9,
+   "length_m": 6.4,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7494,
+   "polygon": [
+    [
+     963.2,
+     106.1
+    ],
+    [
+     949.6,
+     75.5
+    ],
+    [
+     937.7,
+     80.8
+    ],
+    [
+     951.3,
+     111.3
+    ]
+   ],
+   "center": [
+    950.4,
+    93.4
+   ],
+   "length_px": 33.5,
+   "length_m": 8.6,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.744,
+   "polygon": [
+    [
+     1620.8,
+     493.0
+    ],
+    [
+     1612.7,
+     467.8
+    ],
+    [
+     1602.4,
+     471.1
+    ],
+    [
+     1610.5,
+     496.3
+    ]
+   ],
+   "center": [
+    1611.6,
+    482.1
+   ],
+   "length_px": 26.4,
+   "length_m": 6.8,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7423,
+   "polygon": [
+    [
+     296.4,
+     22.0
+    ],
+    [
+     280.5,
+     0.0
+    ],
+    [
+     268.6,
+     0.8
+    ],
+    [
+     284.5,
+     28.8
+    ]
+   ],
+   "center": [
+    282.5,
+    12.9
+   ],
+   "length_px": 32.2,
+   "length_m": 8.2,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.737,
+   "polygon": [
+    [
+     504.3,
+     209.8
+    ],
+    [
+     483.5,
+     180.2
+    ],
+    [
+     473.1,
+     187.6
+    ],
+    [
+     493.9,
+     217.1
+    ]
+   ],
+   "center": [
+    488.7,
+    198.7
+   ],
+   "length_px": 36.1,
+   "length_m": 9.2,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7361,
+   "polygon": [
+    [
+     331.5,
+     28.7
+    ],
+    [
+     313.6,
+     0.0
+    ],
+    [
+     299.6,
+     0.5
+    ],
+    [
+     317.5,
+     35.8
+    ]
+   ],
+   "center": [
+    315.6,
+    16.3
+   ],
+   "length_px": 39.6,
+   "length_m": 10.1,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7299,
+   "polygon": [
+    [
+     1449.7,
+     746.1
+    ],
+    [
+     1441.7,
+     720.4
+    ],
+    [
+     1431.5,
+     723.6
+    ],
+    [
+     1439.5,
+     749.3
+    ]
+   ],
+   "center": [
+    1440.6,
+    734.8
+   ],
+   "length_px": 26.9,
+   "length_m": 6.9,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7248,
+   "polygon": [
+    [
+     1553.5,
+     701.5
+    ],
+    [
+     1545.1,
+     679.0
+    ],
+    [
+     1535.5,
+     682.6
+    ],
+    [
+     1543.9,
+     705.1
+    ]
+   ],
+   "center": [
+    1544.5,
+    692.0
+   ],
+   "length_px": 24.0,
+   "length_m": 6.1,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7213,
+   "polygon": [
+    [
+     450.5,
+     238.7
+    ],
+    [
+     431.3,
+     207.7
+    ],
+    [
+     419.5,
+     215.0
+    ],
+    [
+     438.7,
+     246.0
+    ]
+   ],
+   "center": [
+    435.0,
+    226.8
+   ],
+   "length_px": 36.4,
+   "length_m": 9.3,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7186,
+   "polygon": [
+    [
+     1858.2,
+     1018.0
+    ],
+    [
+     1848.9,
+     994.4
+    ],
+    [
+     1837.7,
+     998.8
+    ],
+    [
+     1847.0,
+     1022.4
+    ]
+   ],
+   "center": [
+    1848.0,
+    1008.4
+   ],
+   "length_px": 25.4,
+   "length_m": 6.5,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7178,
+   "polygon": [
+    [
+     838.8,
+     248.4
+    ],
+    [
+     831.1,
+     231.7
+    ],
+    [
+     788.5,
+     251.2
+    ],
+    [
+     796.2,
+     267.9
+    ]
+   ],
+   "center": [
+    813.7,
+    249.8
+   ],
+   "length_px": 46.9,
+   "length_m": 12.0,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.7023,
+   "polygon": [
+    [
+     1496.3,
+     818.0
+    ],
+    [
+     1486.9,
+     794.1
+    ],
+    [
+     1476.7,
+     798.1
+    ],
+    [
+     1486.1,
+     821.9
+    ]
+   ],
+   "center": [
+    1486.5,
+    808.0
+   ],
+   "length_px": 25.6,
+   "length_m": 6.6,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.6994,
+   "polygon": [
+    [
+     1587.1,
+     780.3
+    ],
+    [
+     1577.6,
+     757.3
+    ],
+    [
+     1567.1,
+     761.7
+    ],
+    [
+     1576.6,
+     784.7
+    ]
+   ],
+   "center": [
+    1577.1,
+    771.0
+   ],
+   "length_px": 24.9,
+   "length_m": 6.4,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.6936,
+   "polygon": [
+    [
+     1636.7,
+     437.0
+    ],
+    [
+     1625.0,
+     405.6
+    ],
+    [
+     1608.0,
+     412.0
+    ],
+    [
+     1619.7,
+     443.3
+    ]
+   ],
+   "center": [
+    1622.3,
+    424.5
+   ],
+   "length_px": 33.5,
+   "length_m": 8.6,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.693,
+   "polygon": [
+    [
+     950.4,
+     113.2
+    ],
+    [
+     936.6,
+     83.4
+    ],
+    [
+     925.2,
+     88.7
+    ],
+    [
+     939.0,
+     118.4
+    ]
+   ],
+   "center": [
+    937.8,
+    100.9
+   ],
+   "length_px": 32.8,
+   "length_m": 8.4,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.6904,
+   "polygon": [
+    [
+     421.2,
+     203.6
+    ],
+    [
+     404.0,
+     174.1
+    ],
+    [
+     393.1,
+     180.5
+    ],
+    [
+     410.2,
+     209.9
+    ]
+   ],
+   "center": [
+    407.1,
+    192.0
+   ],
+   "length_px": 34.1,
+   "length_m": 8.7,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.6817,
+   "polygon": [
+    [
+     476.3,
+     232.2
+    ],
+    [
+     460.8,
+     202.8
+    ],
+    [
+     449.1,
+     208.9
+    ],
+    [
+     464.6,
+     238.4
+    ]
+   ],
+   "center": [
+    462.7,
+    220.6
+   ],
+   "length_px": 33.2,
+   "length_m": 8.5,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.676,
+   "polygon": [
+    [
+     1910.3,
+     995.0
+    ],
+    [
+     1899.4,
+     973.0
+    ],
+    [
+     1889.4,
+     978.0
+    ],
+    [
+     1900.3,
+     999.9
+    ]
+   ],
+   "center": [
+    1899.8,
+    986.5
+   ],
+   "length_px": 24.6,
+   "length_m": 6.3,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.6728,
+   "polygon": [
+    [
+     196.0,
+     139.0
+    ],
+    [
+     189.8,
+     124.2
+    ],
+    [
+     148.8,
+     141.4
+    ],
+    [
+     155.1,
+     156.2
+    ]
+   ],
+   "center": [
+    172.4,
+    140.2
+   ],
+   "length_px": 44.5,
+   "length_m": 11.4,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.6724,
+   "polygon": [
+    [
+     396.7,
+     216.8
+    ],
+    [
+     380.0,
+     189.3
+    ],
+    [
+     368.8,
+     196.1
+    ],
+    [
+     385.4,
+     223.6
+    ]
+   ],
+   "center": [
+    382.7,
+    206.5
+   ],
+   "length_px": 32.2,
+   "length_m": 8.2,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.6562,
+   "polygon": [
+    [
+     614.2,
+     165.3
+    ],
+    [
+     585.3,
+     136.5
+    ],
+    [
+     573.6,
+     148.3
+    ],
+    [
+     602.5,
+     177.1
+    ]
+   ],
+   "center": [
+    593.9,
+    156.8
+   ],
+   "length_px": 40.8,
+   "length_m": 10.4,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.6304,
+   "polygon": [
+    [
+     1559.9,
+     790.1
+    ],
+    [
+     1551.5,
+     771.1
+    ],
+    [
+     1542.0,
+     775.3
+    ],
+    [
+     1550.4,
+     794.3
+    ]
+   ],
+   "center": [
+    1550.9,
+    782.7
+   ],
+   "length_px": 20.8,
+   "length_m": 5.3,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.6263,
+   "polygon": [
+    [
+     619.0,
+     103.8
+    ],
+    [
+     624.7,
+     73.3
+    ],
+    [
+     612.2,
+     71.0
+    ],
+    [
+     606.6,
+     101.5
+    ]
+   ],
+   "center": [
+    615.6,
+    87.4
+   ],
+   "length_px": 31.1,
+   "length_m": 7.9,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.6227,
+   "polygon": [
+    [
+     1027.0,
+     343.0
+    ],
+    [
+     1018.2,
+     318.1
+    ],
+    [
+     1006.7,
+     322.2
+    ],
+    [
+     1015.5,
+     347.0
+    ]
+   ],
+   "center": [
+    1016.8,
+    332.6
+   ],
+   "length_px": 26.4,
+   "length_m": 6.7,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.6178,
+   "polygon": [
+    [
+     312.7,
+     250.4
+    ],
+    [
+     295.3,
+     215.2
+    ],
+    [
+     280.0,
+     222.8
+    ],
+    [
+     297.3,
+     258.0
+    ]
+   ],
+   "center": [
+    296.3,
+    236.6
+   ],
+   "length_px": 39.2,
+   "length_m": 10.0,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.6162,
+   "polygon": [
+    [
+     357.6,
+     204.9
+    ],
+    [
+     341.6,
+     175.4
+    ],
+    [
+     329.4,
+     181.9
+    ],
+    [
+     345.4,
+     211.5
+    ]
+   ],
+   "center": [
+    343.5,
+    193.4
+   ],
+   "length_px": 33.6,
+   "length_m": 8.6,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.5892,
+   "polygon": [
+    [
+     1637.0,
+     1111.9
+    ],
+    [
+     1627.8,
+     1089.6
+    ],
+    [
+     1616.3,
+     1094.3
+    ],
+    [
+     1625.5,
+     1116.6
+    ]
+   ],
+   "center": [
+    1626.7,
+    1103.1
+   ],
+   "length_px": 24.1,
+   "length_m": 6.2,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.57,
+   "polygon": [
+    [
+     345.4,
+     60.2
+    ],
+    [
+     332.4,
+     36.4
+    ],
+    [
+     321.7,
+     42.2
+    ],
+    [
+     334.8,
+     66.0
+    ]
+   ],
+   "center": [
+    333.6,
+    51.2
+   ],
+   "length_px": 27.1,
+   "length_m": 6.9,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.5574,
+   "polygon": [
+    [
+     308.5,
+     304.9
+    ],
+    [
+     295.8,
+     280.9
+    ],
+    [
+     285.2,
+     286.5
+    ],
+    [
+     298.0,
+     310.5
+    ]
+   ],
+   "center": [
+    296.9,
+    295.7
+   ],
+   "length_px": 27.2,
+   "length_m": 7.0,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.5556,
+   "polygon": [
+    [
+     420.2,
+     261.4
+    ],
+    [
+     403.6,
+     225.4
+    ],
+    [
+     389.0,
+     232.1
+    ],
+    [
+     405.6,
+     268.1
+    ]
+   ],
+   "center": [
+    404.6,
+    246.8
+   ],
+   "length_px": 39.6,
+   "length_m": 10.1,
+   "size": "mini boat",
+   "counted": false
+  }
+ ],
+ "annotated_url": "/api/annotated/dbe5cac13891.jpg?c=0.55",
+ "ground_truth_ship_count": 240,
+ "ground_truth_ge12m": 129,
+ "ground_truth_large": 0,
+ "note": "typical busy harbour (median of the test scenes with 50+ ships)"
+}

@@ -1,0 +1,91 @@
+{
+ "session": "d7562119671b",
+ "model": "yolo26x_ft_openimages",
+ "filename": "005745076a373193.jpg",
+ "conf": 0.55,
+ "count": 1,
+ "image": {
+  "width": 1024,
+  "height": 768
+ },
+ "tiles": 1,
+ "oriented": false,
+ "timing_ms": {
+  "decode": 4.7,
+  "routing": 69.4,
+  "model": 107.1,
+  "tiling_and_model_total": 107.1,
+  "merge": 0.0,
+  "draw": 2.7,
+  "end_to_end_first_run": 183.9
+ },
+ "device": "mps",
+ "border_restored": 0,
+ "tta": false,
+ "default_conf": 0.55,
+ "is_default_threshold": true,
+ "route": {
+  "type": "photo",
+  "auto": true,
+  "p_photo": 0.7862,
+  "ms": 69.4,
+  "rule": "band_0.4",
+  "counts": {
+   "photo": 1,
+   "satellite": 0
+  }
+ },
+ "expected_error": {
+  "on": "held-out Open Images test photos",
+  "scenes": 2063,
+  "mae": 0.11,
+  "mape_pct": 6.2,
+  "exact_pct": 91.3,
+  "within10_pct": 91.3,
+  "recall": 0.93,
+  "precision": 0.962,
+  "ge3": {
+   "scenes": 89,
+   "mae": 0.93,
+   "mape_pct": 25.8,
+   "recall": 0.706
+  }
+ },
+ "model_description": "YOLO26x (COCO-pretrained, fine-tuned on Open Images airplane photos) at 640 px",
+ "detections": [
+  {
+   "id": 1,
+   "conf": 0.95,
+   "polygon": [
+    [
+     0.0,
+     0.9
+    ],
+    [
+     1023.2,
+     0.9
+    ],
+    [
+     1023.2,
+     766.3
+    ],
+    [
+     0.0,
+     766.3
+    ]
+   ],
+   "center": [
+    511.6,
+    383.6
+   ]
+  }
+ ],
+ "annotated_url": "/api/annotated/d7562119671b.jpg?c=0.55",
+ "ground_truth_count": 1,
+ "note": "camera photo, one aircraft",
+ "attribution": {
+  "author": "Alper \u00c7u\u011fun",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/alper/9691122521"
+ }
+}

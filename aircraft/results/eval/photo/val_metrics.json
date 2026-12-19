@@ -1,0 +1,61 @@
+{
+ "selection": {
+  "rule": "lowest val count MAE (ties: higher F1); threshold = max F1 on val",
+  "size": "ftx",
+  "imgsz": 640,
+  "fuse_iou": null,
+  "max_px": null,
+  "extra_nms": null,
+  "conf": 0.55,
+  "val_MAE": 0.10697674418604651,
+  "val_F1": 0.9437776373973468,
+  "weights": "runs/photo_ft_x/weights/best.pt",
+  "chosen_at": "2026-12-05 04:58"
+ },
+ "all": {
+  "conf": 0.55,
+  "extra_nms": null,
+  "images": 645,
+  "gt_objects": 801,
+  "pred_objects": 782,
+  "TP@0.5": 747,
+  "precision": 0.9552429667519181,
+  "recall": 0.9325842696629213,
+  "F1": 0.9437776373973468,
+  "counting": {
+   "MAE": 0.10697674418604651,
+   "RMSE": 0.38779839723653425,
+   "MAPE_%": 6.352282515073211,
+   "exact_count_acc_%": 91.0077519379845,
+   "within_10pct_acc_%": 91.0077519379845,
+   "mean_signed_error": -0.02945736434108527,
+   "total_pred": 782,
+   "total_gt": 801
+  },
+  "median_model_ms": 93.9,
+  "mAP50": 0.9703175347655454,
+  "mAP50_95": 0.8850734606859806
+ },
+ "ge3": {
+  "conf": 0.55,
+  "extra_nms": null,
+  "images": 28,
+  "gt_objects": 103,
+  "pred_objects": 84,
+  "TP@0.5": 80,
+  "precision": 0.9523809523809523,
+  "recall": 0.7766990291262136,
+  "F1": 0.8556149732620322,
+  "counting": {
+   "MAE": 0.75,
+   "RMSE": 1.2392393980641052,
+   "MAPE_%": 19.54365079365079,
+   "exact_count_acc_%": 53.57142857142857,
+   "within_10pct_acc_%": 53.57142857142857,
+   "mean_signed_error": -0.6785714285714286,
+   "total_pred": 84,
+   "total_gt": 103
+  },
+  "median_model_ms": 95.1
+ }
+}

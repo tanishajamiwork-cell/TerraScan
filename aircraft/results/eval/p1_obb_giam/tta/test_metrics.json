@@ -1,0 +1,59 @@
+{
+  "conf": 0.2,
+  "geometry": "obb",
+  "border_mode": "fallback",
+  "scenes": 70,
+  "gt_objects": 2531,
+  "pred_objects": 2604,
+  "TP@0.5": 2329,
+  "precision": 0.8943932411674347,
+  "recall": 0.9201896483603319,
+  "F1": 0.9071080817916259,
+  "recall_by_size": {
+    "<32 px": [
+      0.7751479289940828,
+      338
+    ],
+    "32-96 px": [
+      0.9653379549393414,
+      1154
+    ],
+    ">96 px": [
+      0.917228103946102,
+      1039
+    ]
+  },
+  "counting": {
+    "MAE": 3.3,
+    "RMSE": 6.216337920581308,
+    "MAPE_%": 21.1703602608813,
+    "exact_count_acc_%": 28.57142857142857,
+    "within_10pct_acc_%": 60.0,
+    "mean_signed_error": 1.042857142857143,
+    "total_pred": 2604,
+    "total_gt": 2531
+  },
+  "mAP50": 0.907059599468439,
+  "mAP50_95": 0.6616216169015782,
+  "timing": {
+    "device": "mps",
+    "machine": "macOS-15.5-arm64-arm-64bit",
+    "processor": "arm",
+    "wall_s": 1776.2,
+    "inference_conf_floor": 0.04,
+    "tta": true,
+    "tile": 1024,
+    "overlap": 256,
+    "batch": 4,
+    "weights": "runs/p1_obb_giam/weights/best.pt",
+    "input_scale": 1.0,
+    "mean_scene_total_ms": 25313.055714285714,
+    "mean_model_ms_per_tile": 1068.3121176524312,
+    "tiles": 1674
+  },
+  "run": "p1_obb_giam",
+  "split": "test",
+  "variant": "tta",
+  "tta": true,
+  "input_scale": 1.0
+}

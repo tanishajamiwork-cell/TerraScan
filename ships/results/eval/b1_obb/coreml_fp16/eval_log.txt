@@ -1,0 +1,33 @@
+Loading weights/export/b1_obb/coreml_fp16.mlpackage for CoreML inference...
+
+val threshold (max ship F1): 0.55
+border handling on val: {
+ "drop": {
+  "F1": 0.9338587709021194,
+  "count_MAE": 7.73469387755102,
+  "MAPE_%": 29.131566621196136,
+  "pred": 4696
+ },
+ "keep": {
+  "F1": 0.932695374800638,
+  "count_MAE": 7.73469387755102,
+  "MAPE_%": 30.040720139627663,
+  "pred": 4712
+ },
+ "fallback": {
+  "F1": 0.9339291413980211,
+  "count_MAE": 7.6938775510204085,
+  "MAPE_%": 30.037548734839415,
+  "pred": 4706
+ }
+}
+b1_obb val [obb] conf=0.55: P=0.9326 R=0.9352 F1=0.9339 mAP50=0.9592 mAP50-95=0.6112 | ship count MAE=7.69 RMSE=16.73 MAPE=30.04% exact=12.2% ±10%=40.8% | 28.6 ms/tile
+recall by size: {'<24 px': (0.6183206106870229, 131), '24-48 px': (0.9334933150497086, 2917), '48-96 px': (0.963265306122449, 1470), '96-256 px': (0.9657142857142857, 175), '>=256 px (longer than tile overlap)': (None, 0)}
+large ships (>=50 m): {'scenes': 48, 'MAE': 0.625, 'RMSE': 1.707825127659933, 'MAPE_%': 19.50072846174541, 'exact_count_acc_%': 79.16666666666666, 'within_10pct_acc_%': 40.0, 'mean_signed_error': -0.5833333333333334, 'total_pred': 139, 'total_gt': 167, 'total_error_%': -16.766467065868262} recall (0.8203592814371258, 167)
+dense (>=50 ships): {'scenes': 12, 'MAE': 23.916666666666668, 'RMSE': 33.081968905533216, 'MAPE_%': 10.150434268880018, 'exact_count_acc_%': 0.0, 'within_10pct_acc_%': 75.0, 'mean_signed_error': 3.0833333333333335, 'total_pred': 4313, 'total_gt': 4276, 'total_error_%': 0.8652946679139382}
+Loading weights/export/b1_obb/coreml_fp16.mlpackage for CoreML inference...
+
+b1_obb test [obb] conf=0.55: P=0.9254 R=0.9403 F1=0.9328 mAP50=0.9613 mAP50-95=0.6306 | ship count MAE=6.80 RMSE=15.15 MAPE=44.53% exact=20.4% ±10%=40.7% | 34.1 ms/tile
+recall by size: {'<24 px': (0.5378151260504201, 119), '24-48 px': (0.9466165413533835, 5320), '48-96 px': (0.9569779643231899, 2859), '96-256 px': (0.9185059422750425, 589), '>=256 px (longer than tile overlap)': (0.6575342465753424, 73)}
+large ships (>=50 m): {'scenes': 108, 'MAE': 0.5648148148148148, 'RMSE': 1.4043582955293932, 'MAPE_%': 31.487455873186242, 'exact_count_acc_%': 76.85185185185185, 'within_10pct_acc_%': 36.36363636363637, 'mean_signed_error': 0.027777777777777776, 'total_pred': 249, 'total_gt': 246, 'total_error_%': 1.2195121951219512} recall (0.7398373983739838, 246)
+dense (>=50 ships): {'scenes': 25, 'MAE': 19.32, 'RMSE': 29.908527212151387, 'MAPE_%': 8.241805188588486, 'exact_count_acc_%': 8.0, 'within_10pct_acc_%': 72.0, 'mean_signed_error': 8.04, 'total_pred': 8265, 'total_gt': 8064, 'total_error_%': 2.492559523809524}

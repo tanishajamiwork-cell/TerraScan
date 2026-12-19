@@ -1,0 +1,100 @@
+{
+ "conf": 0.55,
+ "geometry": "obb",
+ "border_mode": "fallback",
+ "two_scale": true,
+ "scenes": 49,
+ "counting_ships": {
+  "scenes": 49,
+  "MAE": 7.163265306122449,
+  "RMSE": 14.664270057746844,
+  "MAPE_%": 28.98915143038464,
+  "exact_count_acc_%": 12.244897959183673,
+  "within_10pct_acc_%": 38.775510204081634,
+  "mean_signed_error": -0.8775510204081632,
+  "total_pred": 4650,
+  "total_gt": 4693,
+  "total_error_%": -0.9162582569784786
+ },
+ "counting_ships_dense_ge50": {
+  "scenes": 12,
+  "MAE": 20.666666666666668,
+  "RMSE": 28.609439001839934,
+  "MAPE_%": 8.194874813415387,
+  "exact_count_acc_%": 0.0,
+  "within_10pct_acc_%": 75.0,
+  "mean_signed_error": -0.8333333333333334,
+  "total_pred": 4266,
+  "total_gt": 4276,
+  "total_error_%": -0.23386342376052385
+ },
+ "counting_large_ships_ge50m": {
+  "scenes": 48,
+  "MAE": 0.8333333333333334,
+  "RMSE": 2.3540744819709225,
+  "MAPE_%": 28.944458930899607,
+  "exact_count_acc_%": 79.16666666666666,
+  "within_10pct_acc_%": 53.333333333333336,
+  "mean_signed_error": -0.6666666666666666,
+  "total_pred": 135,
+  "total_gt": 167,
+  "total_error_%": -19.16167664670659
+ },
+ "counting_small_boats_lt50m": {
+  "scenes": 48,
+  "MAE": 6.666666666666667,
+  "RMSE": 14.567372217848122,
+  "MAPE_%": 39.78948022416122,
+  "exact_count_acc_%": 18.75,
+  "within_10pct_acc_%": 40.0,
+  "mean_signed_error": -0.20833333333333334,
+  "total_pred": 4515,
+  "total_gt": 4525,
+  "total_error_%": -0.22099447513812157
+ },
+ "counting_ships_ge12m_no_mini_boats": {
+  "scenes": 48,
+  "MAE": 3.375,
+  "RMSE": 9.550305405238793,
+  "MAPE_%": 19.42889764186859,
+  "exact_count_acc_%": 35.41666666666667,
+  "within_10pct_acc_%": 50.0,
+  "mean_signed_error": -2.0,
+  "total_pred": 1268,
+  "total_gt": 1364,
+  "total_error_%": -7.038123167155426
+ },
+ "recall_large_ships_ge50m": [
+  0.8023952095808383,
+  167
+ ],
+ "gt_ships": 4693,
+ "pred_ships": 4650,
+ "TP@0.5": 4381,
+ "precision": 0.9421505376344086,
+ "recall": 0.9335180055401662,
+ "F1": 0.9378144065075457,
+ "recall_by_size": {
+  "<24 px": [
+   0.5648854961832062,
+   131
+  ],
+  "24-48 px": [
+   0.9338361330133699,
+   2917
+  ],
+  "48-96 px": [
+   0.9619047619047619,
+   1470
+  ],
+  "96-256 px": [
+   0.9657142857142857,
+   175
+  ],
+  ">=256 px (longer than tile overlap)": [
+   null,
+   0
+  ]
+ },
+ "verifier_cut": 0.05
+}

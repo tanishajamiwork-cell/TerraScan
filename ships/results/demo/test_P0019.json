@@ -1,0 +1,175 @@
+{
+ "session": "b6f4e14dea8a",
+ "model": "f1_landneg",
+ "filename": "P0019.jpg",
+ "conf": 0.55,
+ "gsd": 0.108079065446,
+ "count": 0,
+ "count_large": 0,
+ "count_medium": 0,
+ "count_mini_not_counted": 3,
+ "count_all_detections": 3,
+ "min_length_m": 12.0,
+ "mini_boat_filter": true,
+ "image": {
+  "width": 6573,
+  "height": 3727
+ },
+ "tiles": 45,
+ "tiles_half_size": 12,
+ "long_from_half_size": 0,
+ "long_ship_pass": true,
+ "long_ship_pass_available": true,
+ "oriented": true,
+ "timing_ms": {
+  "decode": 58.8,
+  "model": 2797.6,
+  "tiling_and_model_total": 2799.3,
+  "merge": 0.8,
+  "draw": 73.6,
+  "end_to_end_first_run": 2932.5
+ },
+ "device": "mps",
+ "border_restored": 0,
+ "tta": false,
+ "default_conf": 0.55,
+ "is_default_threshold": true,
+ "expected_error": {
+  "on": "held-out DOTA test scenes",
+  "scenes": 108,
+  "mae": 6.63,
+  "mape_pct": 44.5,
+  "exact_pct": 15.7,
+  "within10_pct": 38.0,
+  "recall": 0.935,
+  "precision": 0.93
+ },
+ "expected_error_dense": {
+  "on": "busy test harbours (50+ ships)",
+  "scenes": 25,
+  "mae": 17.28,
+  "mape_pct": 7.5,
+  "exact_pct": 8.0,
+  "within10_pct": 76.0
+ },
+ "expected_error_large": {
+  "on": "large ships (\u2265 50 m)",
+  "scenes": 108,
+  "mae": 0.61,
+  "mape_pct": 28.9,
+  "exact_pct": 75.9,
+  "within10_pct": 33.3
+ },
+ "expected_error_no_mini": {
+  "on": "held-out test scenes, counting only ships \u2265 12 m (mini boats left out)",
+  "scenes": 108,
+  "mae": 4.05,
+  "mape_pct": 39.9,
+  "exact_pct": 37.0,
+  "within10_pct": 40.7
+ },
+ "model_description": "YOLO26s, B1 fine-tuned with extra land negatives (quays, trucks)",
+ "detections": [
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.6899,
+   "polygon": [
+    [
+     5625.6,
+     709.9
+    ],
+    [
+     5614.6,
+     676.6
+    ],
+    [
+     5600.5,
+     681.3
+    ],
+    [
+     5611.5,
+     714.5
+    ]
+   ],
+   "center": [
+    5613.0,
+    695.6
+   ],
+   "length_px": 35.0,
+   "length_m": 3.8,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.6642,
+   "polygon": [
+    [
+     2178.8,
+     501.4
+    ],
+    [
+     2193.5,
+     458.9
+    ],
+    [
+     2172.4,
+     451.6
+    ],
+    [
+     2157.7,
+     494.0
+    ]
+   ],
+   "center": [
+    2175.6,
+    476.5
+   ],
+   "length_px": 44.9,
+   "length_m": 4.9,
+   "size": "mini boat",
+   "counted": false
+  },
+  {
+   "id": null,
+   "cls": 0,
+   "class": "ship",
+   "conf": 0.6083,
+   "polygon": [
+    [
+     4005.6,
+     947.1
+    ],
+    [
+     4013.3,
+     926.2
+    ],
+    [
+     3970.7,
+     910.4
+    ],
+    [
+     3962.9,
+     931.3
+    ]
+   ],
+   "center": [
+    3988.1,
+    928.8
+   ],
+   "length_px": 45.5,
+   "length_m": 4.9,
+   "size": "mini boat",
+   "counted": false
+  }
+ ],
+ "annotated_url": "/api/annotated/b6f4e14dea8a.jpg?c=0.55",
+ "ground_truth_ship_count": 5,
+ "ground_truth_ge12m": 0,
+ "ground_truth_large": 0,
+ "note": "small ordinary scene (5-15 ships)"
+}

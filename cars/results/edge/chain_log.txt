@@ -1,0 +1,122 @@
+=== benchmark e0_n_obb 09:45
+pytorch_fp32_mps       5.9 MB  median    20.4 ms    49.0 FPS  RSS    757 MB
+pytorch_fp16_mps       5.9 MB  median    16.9 ms    59.1 FPS  RSS    749 MB
+pytorch_fp32_cpu       5.9 MB  median    96.5 ms    10.4 FPS  RSS   1252 MB
+coreml_fp32           10.3 MB  median    89.0 ms    11.2 FPS  RSS   1405 MB
+coreml_fp16            5.3 MB  median    19.8 ms    50.5 FPS  RSS   1407 MB
+coreml_w8a16           2.8 MB  median    20.2 ms    49.4 FPS  RSS   1409 MB
+onnx_fp32_cpu         10.2 MB  median    60.5 ms    16.5 FPS  RSS   1648 MB
+onnx_int8_cpu          3.2 MB  median    54.3 ms    18.4 FPS  RSS   1342 MB
+=== benchmark b1_obb 09:47
+pytorch_fp32_mps      21.6 MB  median    48.4 ms    20.7 FPS  RSS    841 MB
+pytorch_fp16_mps      21.6 MB  median    39.4 ms    25.4 FPS  RSS    836 MB
+pytorch_fp32_cpu      21.6 MB  median   200.3 ms     5.0 FPS  RSS   1165 MB
+coreml_fp32           39.5 MB  median   190.0 ms     5.3 FPS  RSS   1275 MB
+coreml_fp16           19.9 MB  median    24.8 ms    40.3 FPS  RSS   1146 MB
+coreml_w8a16          10.1 MB  median    24.4 ms    41.0 FPS  RSS   1146 MB
+onnx_fp32_cpu         39.4 MB  median   166.7 ms     6.0 FPS  RSS   1676 MB
+onnx_int8_cpu         10.6 MB  median   167.9 ms     6.0 FPS  RSS   1589 MB
+=== benchmark b0_hbb 09:52
+pytorch_fp32_mps      20.4 MB  median    55.0 ms    18.2 FPS  RSS    832 MB
+pytorch_fp16_mps      20.4 MB  median    52.0 ms    19.2 FPS  RSS    827 MB
+pytorch_fp32_cpu      20.4 MB  median   219.7 ms     4.5 FPS  RSS   1031 MB
+coreml_fp32           38.3 MB  median   183.1 ms     5.5 FPS  RSS    911 MB
+coreml_fp16           19.3 MB  median    21.8 ms    46.0 FPS  RSS    789 MB
+coreml_w8a16           9.8 MB  median    21.2 ms    47.2 FPS  RSS    789 MB
+onnx_fp32_cpu         38.4 MB  median   141.7 ms     7.1 FPS  RSS   1218 MB
+onnx_int8_cpu         10.5 MB  median   134.3 ms     7.4 FPS  RSS   1084 MB
+=== benchmark p2_obb_p2 09:55
+pytorch_fp32_mps      21.0 MB  median    67.5 ms    14.8 FPS  RSS    846 MB
+pytorch_fp16_mps      21.0 MB  median    62.7 ms    16.0 FPS  RSS    852 MB
+pytorch_fp32_cpu      21.0 MB  median   348.2 ms     2.9 FPS  RSS   1447 MB
+coreml_fp32           39.5 MB  median   226.9 ms     4.4 FPS  RSS   1554 MB
+coreml_fp16           19.9 MB  median    27.8 ms    36.0 FPS  RSS   1384 MB
+coreml_w8a16          10.2 MB  median    27.1 ms    36.9 FPS  RSS   1424 MB
+onnx_fp32_cpu         39.4 MB  median   206.5 ms     4.8 FPS  RSS   2398 MB
+onnx_int8_cpu         11.3 MB  median   223.1 ms     4.5 FPS  RSS   2300 MB
+=== benchmark m1_m_obb 10:01
+pytorch_fp32_mps      47.5 MB  median   166.1 ms     6.0 FPS  RSS    982 MB
+pytorch_fp16_mps      47.5 MB  median   128.2 ms     7.8 FPS  RSS    964 MB
+pytorch_fp32_cpu      47.5 MB  median   553.1 ms     1.8 FPS  RSS   1475 MB
+coreml_fp32           85.3 MB  median   413.9 ms     2.4 FPS  RSS   1373 MB
+coreml_fp16           42.8 MB  median    40.3 ms    24.8 FPS  RSS   1158 MB
+coreml_w8a16          21.6 MB  median    33.1 ms    30.2 FPS  RSS   1156 MB
+onnx_fp32_cpu         85.2 MB  median   388.9 ms     2.6 FPS  RSS   2216 MB
+onnx_int8_cpu         22.2 MB  median  1031.3 ms     1.0 FPS  RSS   1948 MB
+=== roofline 10:13
+2026-12-08 10:13:40.837 Python[16323:250166] Error: resources.bin missing at file:///Users/saitanisha/Library/Caches/org.python.python/com.apple.e5rt.e5bundlecache/24F74/16E83DC50122A4F501BB4D323C3C49BF1E2933BB16D770F3E996A0C21C35EF2E/A7D1567493ADA5FA9180A84D2108E385E92F2D5871AF2952785CCCB1C5C19792.bundle/H16G.bundle/main/main_mps_graph/main_mps_graph.mpsgraphpackage/resources.bin
+2026-12-08 10:13:42.555 Python[16323:250166] Error: resources.bin missing at file:///Users/saitanisha/Library/Caches/org.python.python/com.apple.e5rt.e5bundlecache/24F74/16E83DC50122A4F501BB4D323C3C49BF1E2933BB16D770F3E996A0C21C35EF2E/A7D1567493ADA5FA9180A84D2108E385E92F2D5871AF2952785CCCB1C5C19792.bundle/H16G.bundle/main/main_mps_graph/main_mps_graph.mpsgraphpackage/resources.bin
+2026-12-08 10:14:00.314 Python[16323:250166] Error: resources.bin missing at file:///Users/saitanisha/Library/Caches/org.python.python/com.apple.e5rt.e5bundlecache/24F74/1E30AF22CAE50F276CE3E95E6E07671DDD84B418C532C06D0A520688D3314522/1072E2C41B853A06E58239FAD33527340827596EF170CDED87C51284C2F5D150.bundle/H16G.bundle/main/main_mps_graph/main_mps_graph.mpsgraphpackage/resources.bin
+2026-12-08 10:14:02.264 Python[16323:250166] Error: resources.bin missing at file:///Users/saitanisha/Library/Caches/org.python.python/com.apple.e5rt.e5bundlecache/24F74/1E30AF22CAE50F276CE3E95E6E07671DDD84B418C532C06D0A520688D3314522/1072E2C41B853A06E58239FAD33527340827596EF170CDED87C51284C2F5D150.bundle/H16G.bundle/main/main_mps_graph/main_mps_graph.mpsgraphpackage/resources.bin
+2026-12-08 10:14:19.467 Python[16323:250166] Error: resources.bin missing at file:///Users/saitanisha/Library/Caches/org.python.python/com.apple.e5rt.e5bundlecache/24F74/C82B4DE2C9A8EB0D9C98984DB6662FAB2DC412BF47E1437BF5FA5CD574EC02DD/43BFB2F15F6C7BAAE7FD025DB8BE49731D38B7A8A2EA73D9D2C156B732D18C96.bundle/H16G.bundle/main/main_mps_graph/main_mps_graph.mpsgraphpackage/resources.bin
+2026-12-08 10:14:20.917 Python[16323:250166] Error: resources.bin missing at file:///Users/saitanisha/Library/Caches/org.python.python/com.apple.e5rt.e5bundlecache/24F74/C82B4DE2C9A8EB0D9C98984DB6662FAB2DC412BF47E1437BF5FA5CD574EC02DD/43BFB2F15F6C7BAAE7FD025DB8BE49731D38B7A8A2EA73D9D2C156B732D18C96.bundle/H16G.bundle/main/main_mps_graph/main_mps_graph.mpsgraphpackage/resources.bin
+2026-12-08 10:14:41.960 Python[16323:250166] Error: resources.bin missing at file:///Users/saitanisha/Library/Caches/org.python.python/com.apple.e5rt.e5bundlecache/24F74/87D0E5A873AE016DB51A9FDCC2B896FAA58097C8C5F99407CF6692E133EC8081/F3BDACE490B3DFFC95A7AAB9ACBE4FB010D0DE169EA7665FF1981FC00D76304C.bundle/H16G.bundle/main/main_mps_graph/main_mps_graph.mpsgraphpackage/resources.bin
+2026-12-08 10:14:42.935 Python[16323:250166] Error: resources.bin missing at file:///Users/saitanisha/Library/Caches/org.python.python/com.apple.e5rt.e5bundlecache/24F74/87D0E5A873AE016DB51A9FDCC2B896FAA58097C8C5F99407CF6692E133EC8081/F3BDACE490B3DFFC95A7AAB9ACBE4FB010D0DE169EA7665FF1981FC00D76304C.bundle/H16G.bundle/main/main_mps_graph/main_mps_graph.mpsgraphpackage/resources.bin
+2026-12-08 10:14:58.590 Python[16323:250166] Error: resources.bin missing at file:///Users/saitanisha/Library/Caches/org.python.python/com.apple.e5rt.e5bundlecache/24F74/716C3F6BECFC350D3D091DE39A21D18F477E5EA80A9316549E01BC36B29C9960/3454701DE473CBDDF11167D301E545CDBD82BFC98E890703E38CAADB12334486.bundle/H16G.bundle/main/main_mps_graph/main_mps_graph.mpsgraphpackage/resources.bin
+2026-12-08 10:14:59.622 Python[16323:250166] Error: resources.bin missing at file:///Users/saitanisha/Library/Caches/org.python.python/com.apple.e5rt.e5bundlecache/24F74/716C3F6BECFC350D3D091DE39A21D18F477E5EA80A9316549E01BC36B29C9960/3454701DE473CBDDF11167D301E545CDBD82BFC98E890703E38CAADB12334486.bundle/H16G.bundle/main/main_mps_graph/main_mps_graph.mpsgraphpackage/resources.bin
+e0_n_obb {
+ "bound_on_gpu": "memory",
+b1_obb {
+ "bound_on_gpu": "compute",
+b0_hbb {
+ "bound_on_gpu": "compute",
+p2_obb_p2 {
+ "bound_on_gpu": "compute",
+m1_m_obb {
+ "bound_on_gpu": "compute",
+=== lowres e0_n_obb 10:15
+}
+val native: {'scenes': 80, 'count_MAE': 10.025, 'RMSE': 28.343, 'MAPE_%': 35.502, 'within_10pct_%': 44.444, 'total_error_%': 10.434, 'pred': 3916, 'gt': 3546, 'P': 0.785, 'R': 0.867, 'F1': 0.824}
+   0.3 m, u=1: {'scenes': 80, 'count_MAE': 19.312, 'RMSE': 40.323, 'MAPE_%': 48.671, 'within_10pct_%': 16.667, 'total_error_%': -33.644, 'pred': 2353, 'gt': 3546, 'P': 0.786, 'R': 0.521, 'F1': 0.627}
+   0.3 m, u=1.5: {'scenes': 80, 'count_MAE': 13.512, 'RMSE': 30.06, 'MAPE_%': 39.82, 'within_10pct_%': 30.556, 'total_error_%': -0.987, 'pred': 3511, 'gt': 3546, 'P': 0.783, 'R': 0.775, 'F1': 0.779}
+   0.3 m, u=2: {'scenes': 80, 'count_MAE': 12.512, 'RMSE': 28.077, 'MAPE_%': 40.101, 'within_10pct_%': 33.333, 'total_error_%': 1.156, 'pred': 3587, 'gt': 3546, 'P': 0.785, 'R': 0.794, 'F1': 0.79}
+   0.3 m, u=2.5: {'scenes': 80, 'count_MAE': 12.988, 'RMSE': 31.532, 'MAPE_%': 40.288, 'within_10pct_%': 37.5, 'total_error_%': 12.888, 'pred': 4003, 'gt': 3546, 'P': 0.744, 'R': 0.84, 'F1': 0.789}
+test native: {'scenes': 155, 'count_MAE': 19.955, 'RMSE': 90.644, 'MAPE_%': 68.881, 'within_10pct_%': 33.588, 'total_error_%': 36.919, 'pred': 7421, 'gt': 5420, 'P': 0.612, 'R': 0.837, 'F1': 0.707}
+   0.3 m, u=1: {'scenes': 155, 'count_MAE': 17.735, 'RMSE': 35.888, 'MAPE_%': 63.634, 'within_10pct_%': 10.687, 'total_error_%': -30.609, 'pred': 3761, 'gt': 5420, 'P': 0.725, 'R': 0.503, 'F1': 0.594}
+   0.3 m, u=2: {'scenes': 155, 'count_MAE': 23.703, 'RMSE': 88.254, 'MAPE_%': 146.761, 'within_10pct_%': 26.718, 'total_error_%': 34.391, 'pred': 7284, 'gt': 5420, 'P': 0.56, 'R': 0.752, 'F1': 0.642}
+cowc native: {'scenes': 21, 'count_MAE': 49.333, 'RMSE': 91.791, 'MAPE_%': 27.337, 'within_10pct_%': 9.524, 'total_error_%': -25.171, 'pred': 3056, 'gt': 4084}
+   0.3 m, u=1: {'scenes': 21, 'count_MAE': 186.857, 'RMSE': 308.527, 'MAPE_%': 90.234, 'within_10pct_%': 0.0, 'total_error_%': -96.082, 'pred': 160, 'gt': 4084}
+   0.3 m, u=2: {'scenes': 21, 'count_MAE': 79.0, 'RMSE': 137.855, 'MAPE_%': 49.295, 'within_10pct_%': 9.524, 'total_error_%': -40.573, 'pred': 2427, 'gt': 4084}
+=== lowres b1_obb 10:17
+}
+val native: {'scenes': 80, 'count_MAE': 11.062, 'RMSE': 30.961, 'MAPE_%': 37.404, 'within_10pct_%': 37.5, 'total_error_%': 16.779, 'pred': 4141, 'gt': 3546, 'P': 0.77, 'R': 0.899, 'F1': 0.829}
+   0.3 m, u=1: {'scenes': 80, 'count_MAE': 13.387, 'RMSE': 26.667, 'MAPE_%': 37.202, 'within_10pct_%': 33.333, 'total_error_%': -9.729, 'pred': 3201, 'gt': 3546, 'P': 0.794, 'R': 0.717, 'F1': 0.754}
+   0.3 m, u=1.5: {'scenes': 80, 'count_MAE': 13.662, 'RMSE': 28.887, 'MAPE_%': 41.176, 'within_10pct_%': 26.389, 'total_error_%': -3.13, 'pred': 3435, 'gt': 3546, 'P': 0.789, 'R': 0.764, 'F1': 0.776}
+   0.3 m, u=2: {'scenes': 80, 'count_MAE': 13.35, 'RMSE': 27.786, 'MAPE_%': 43.009, 'within_10pct_%': 31.944, 'total_error_%': 0.733, 'pred': 3572, 'gt': 3546, 'P': 0.781, 'R': 0.786, 'F1': 0.783}
+   0.3 m, u=2.5: {'scenes': 80, 'count_MAE': 13.875, 'RMSE': 31.719, 'MAPE_%': 40.356, 'within_10pct_%': 34.722, 'total_error_%': 14.1, 'pred': 4046, 'gt': 3546, 'P': 0.739, 'R': 0.843, 'F1': 0.787}
+test native: {'scenes': 155, 'count_MAE': 22.452, 'RMSE': 85.616, 'MAPE_%': 116.17, 'within_10pct_%': 32.824, 'total_error_%': 46.015, 'pred': 7914, 'gt': 5420, 'P': 0.585, 'R': 0.854, 'F1': 0.694}
+   0.3 m, u=1: {'scenes': 155, 'count_MAE': 17.606, 'RMSE': 39.993, 'MAPE_%': 73.345, 'within_10pct_%': 20.611, 'total_error_%': -15.295, 'pred': 4591, 'gt': 5420, 'P': 0.704, 'R': 0.597, 'F1': 0.646}
+   0.3 m, u=2: {'scenes': 155, 'count_MAE': 34.135, 'RMSE': 138.062, 'MAPE_%': 219.39, 'within_10pct_%': 24.427, 'total_error_%': 34.779, 'pred': 7305, 'gt': 5420, 'P': 0.451, 'R': 0.607, 'F1': 0.517}
+cowc native: {'scenes': 21, 'count_MAE': 31.143, 'RMSE': 55.267, 'MAPE_%': 20.16, 'within_10pct_%': 19.048, 'total_error_%': -15.965, 'pred': 3432, 'gt': 4084}
+   0.3 m, u=1: {'scenes': 21, 'count_MAE': 109.238, 'RMSE': 188.848, 'MAPE_%': 54.053, 'within_10pct_%': 4.762, 'total_error_%': -56.072, 'pred': 1794, 'gt': 4084}
+   0.3 m, u=2: {'scenes': 21, 'count_MAE': 58.905, 'RMSE': 125.584, 'MAPE_%': 33.204, 'within_10pct_%': 19.048, 'total_error_%': -30.24, 'pred': 2849, 'gt': 4084}
+=== exports accuracy 10:22
+val threshold (max car F1): 0.5
+e0_n_obb val [obb] conf=0.5: P=0.7824 R=0.8306 F1=0.8058 mAP50=0.8261 mAP50-95=0.4748 | car count MAE=11.01 RMSE=31.75 MAPE=36.96% exact=19.3% ±10%=40.5% | 25.8 ms/tile
+e0_n_obb test [obb] conf=0.5: P=0.6082 R=0.8365 F1=0.7043 mAP50=0.7890 mAP50-95=0.4388 | car count MAE=19.08 RMSE=88.53 MAPE=72.13% exact=22.4% ±10%=33.8% | 26.9 ms/tile
+val threshold (max car F1): 0.5
+e0_n_obb val [obb] conf=0.5: P=0.7789 R=0.8324 F1=0.8048 mAP50=0.8265 mAP50-95=0.4780 | car count MAE=11.11 RMSE=31.81 MAPE=37.22% exact=21.6% ±10%=41.9% | 26.2 ms/tile
+e0_n_obb test [obb] conf=0.5: P=0.6066 R=0.8341 F1=0.7024 mAP50=0.7892 mAP50-95=0.4394 | car count MAE=19.28 RMSE=89.25 MAPE=73.83% exact=22.4% ±10%=34.6% | 27.0 ms/tile
+val threshold (max car F1): 0.5
+e0_n_obb val [obb] conf=0.5: P=0.7842 R=0.8303 F1=0.8066 mAP50=0.8264 mAP50-95=0.4755 | car count MAE=10.92 RMSE=31.68 MAPE=36.13% exact=22.7% ±10%=43.2% | 69.3 ms/tile
+e0_n_obb test [obb] conf=0.5: P=0.6110 R=0.8349 F1=0.7056 mAP50=0.7891 mAP50-95=0.4394 | car count MAE=18.86 RMSE=87.86 MAPE=69.53% exact=22.4% ±10%=32.4% | 79.9 ms/tile
+val threshold (max car F1): 0.45
+e0_n_obb val [obb] conf=0.45: P=0.7804 R=0.8322 F1=0.8055 mAP50=0.8207 mAP50-95=0.4441 | car count MAE=11.53 RMSE=30.63 MAPE=34.86% exact=21.6% ±10%=36.5% | 76.3 ms/tile
+e0_n_obb test [obb] conf=0.45: P=0.5812 R=0.8376 F1=0.6863 mAP50=0.7858 mAP50-95=0.4233 | car count MAE=20.76 RMSE=92.71 MAPE=110.45% exact=21.2% ±10%=33.8% | 76.3 ms/tile
+b1_obb val [obb] conf=0.45: P=0.7679 R=0.8625 F1=0.8124 mAP50=0.8313 mAP50-95=0.5107 | car count MAE=11.88 RMSE=33.33 MAPE=38.05% exact=17.0% ±10%=35.1% | 30.1 ms/tile
+b1_obb test [obb] conf=0.45: P=0.5820 R=0.8503 F1=0.6910 mAP50=0.7894 mAP50-95=0.4399 | car count MAE=21.39 RMSE=82.72 MAPE=148.35% exact=14.5% ±10%=33.8% | 30.7 ms/tile
+b1_obb val [obb] conf=0.45: P=0.7679 R=0.8609 F1=0.8117 mAP50=0.8304 mAP50-95=0.5116 | car count MAE=11.81 RMSE=33.93 MAPE=37.99% exact=18.2% ±10%=36.5% | 28.8 ms/tile
+b1_obb test [obb] conf=0.45: P=0.5827 R=0.8560 F1=0.6934 mAP50=0.7917 mAP50-95=0.4434 | car count MAE=21.13 RMSE=82.81 MAPE=141.38% exact=12.1% ±10%=34.6% | 30.3 ms/tile
+b0_hbb val [hbb] conf=0.35: P=0.7650 R=0.8585 F1=0.8091 mAP50=0.8123 mAP50-95=0.5498 | car count MAE=11.78 RMSE=34.21 MAPE=38.17% exact=20.5% ±10%=39.2% | 23.1 ms/tile
+b0_hbb test [hbb] conf=0.35: P=0.5233 R=0.8663 F1=0.6524 mAP50=0.7627 mAP50-95=0.4631 | car count MAE=25.65 RMSE=119.47 MAPE=212.06% exact=16.4% ±10%=35.3% | 22.9 ms/tile
+b0_hbb val [hbb] conf=0.4: P=0.7771 R=0.8464 F1=0.8103 mAP50=0.8131 mAP50-95=0.5521 | car count MAE=11.57 RMSE=32.91 MAPE=37.06% exact=17.0% ±10%=35.1% | 22.8 ms/tile
+b0_hbb test [hbb] conf=0.4: P=0.5453 R=0.8477 F1=0.6637 mAP50=0.7595 mAP50-95=0.4608 | car count MAE=23.88 RMSE=108.11 MAPE=191.29% exact=17.0% ±10%=32.4% | 22.6 ms/tile
+p2_obb_p2 val [obb] conf=0.4: P=0.7493 R=0.8765 F1=0.8079 mAP50=0.8269 mAP50-95=0.5044 | car count MAE=12.27 RMSE=36.08 MAPE=41.08% exact=17.0% ±10%=33.8% | 35.8 ms/tile
+p2_obb_p2 test [obb] conf=0.4: P=0.5279 R=0.9025 F1=0.6662 mAP50=0.7992 mAP50-95=0.4402 | car count MAE=26.19 RMSE=113.44 MAPE=189.08% exact=12.1% ±10%=32.4% | 37.1 ms/tile
+p2_obb_p2 val [obb] conf=0.45: P=0.7559 R=0.8722 F1=0.8099 mAP50=0.8273 mAP50-95=0.5044 | car count MAE=11.92 RMSE=35.47 MAPE=39.13% exact=21.6% ±10%=39.2% | 35.6 ms/tile
+p2_obb_p2 test [obb] conf=0.45: P=0.5413 R=0.8932 F1=0.6741 mAP50=0.7965 mAP50-95=0.4383 | car count MAE=24.62 RMSE=109.52 MAPE=169.42% exact=13.9% ±10%=31.6% | 37.0 ms/tile
+m1_m_obb val [obb] conf=0.5: P=0.7806 R=0.8456 F1=0.8118 mAP50=0.8359 mAP50-95=0.4989 | car count MAE=12.82 RMSE=34.07 MAPE=37.60% exact=20.5% ±10%=36.5% | 45.1 ms/tile
+m1_m_obb test [obb] conf=0.5: P=0.6360 R=0.8455 F1=0.7260 mAP50=0.8026 mAP50-95=0.4309 | car count MAE=17.07 RMSE=67.21 MAPE=108.71% exact=15.2% ±10%=25.7% | 46.5 ms/tile
+m1_m_obb val [obb] conf=0.5: P=0.7785 R=0.8483 F1=0.8119 mAP50=0.8370 mAP50-95=0.4981 | car count MAE=12.91 RMSE=34.40 MAPE=38.04% exact=18.2% ±10%=37.8% | 38.8 ms/tile
+m1_m_obb test [obb] conf=0.5: P=0.6322 R=0.8487 F1=0.7246 mAP50=0.8022 mAP50-95=0.4310 | car count MAE=17.32 RMSE=69.33 MAPE=118.14% exact=13.3% ±10%=24.3% | 40.4 ms/tile
+=== done 10:43

@@ -1,0 +1,111 @@
+{
+  "conf": 0.55,
+  "geometry": "obb",
+  "border_mode": "fallback",
+  "scenes": 108,
+  "counting_ships": {
+    "scenes": 108,
+    "MAE": 6.796296296296297,
+    "RMSE": 15.148646193026012,
+    "MAPE_%": 44.52787448976511,
+    "exact_count_acc_%": 20.37037037037037,
+    "within_10pct_acc_%": 40.74074074074074,
+    "mean_signed_error": 1.3333333333333333,
+    "total_pred": 9104,
+    "total_gt": 8960,
+    "total_error_%": 1.607142857142857
+  },
+  "counting_ships_dense_ge50": {
+    "scenes": 25,
+    "MAE": 19.32,
+    "RMSE": 29.908527212151387,
+    "MAPE_%": 8.241805188588486,
+    "exact_count_acc_%": 8.0,
+    "within_10pct_acc_%": 72.0,
+    "mean_signed_error": 8.04,
+    "total_pred": 8265,
+    "total_gt": 8064,
+    "total_error_%": 2.492559523809524
+  },
+  "counting_large_ships_ge50m": {
+    "scenes": 108,
+    "MAE": 0.5648148148148148,
+    "RMSE": 1.4043582955293932,
+    "MAPE_%": 31.487455873186242,
+    "exact_count_acc_%": 76.85185185185185,
+    "within_10pct_acc_%": 36.36363636363637,
+    "mean_signed_error": 0.027777777777777776,
+    "total_pred": 249,
+    "total_gt": 246,
+    "total_error_%": 1.2195121951219512
+  },
+  "counting_small_boats_lt50m": {
+    "scenes": 108,
+    "MAE": 6.694444444444445,
+    "RMSE": 15.218470746164078,
+    "MAPE_%": 49.20131287198854,
+    "exact_count_acc_%": 25.925925925925924,
+    "within_10pct_acc_%": 42.57425742574257,
+    "mean_signed_error": 1.3055555555555556,
+    "total_pred": 8855,
+    "total_gt": 8714,
+    "total_error_%": 1.6180858388799635
+  },
+  "recall_large_ships_ge50m": [
+    0.7398373983739838,
+    246
+  ],
+  "gt_ships": 8960,
+  "pred_ships": 9104,
+  "TP@0.5": 8425,
+  "precision": 0.9254173989455184,
+  "recall": 0.9402901785714286,
+  "F1": 0.9327945084145262,
+  "recall_by_size": {
+    "<24 px": [
+      0.5378151260504201,
+      119
+    ],
+    "24-48 px": [
+      0.9466165413533835,
+      5320
+    ],
+    "48-96 px": [
+      0.9569779643231899,
+      2859
+    ],
+    "96-256 px": [
+      0.9185059422750425,
+      589
+    ],
+    ">=256 px (longer than tile overlap)": [
+      0.6575342465753424,
+      73
+    ]
+  },
+  "mAP50": 0.9613040597346483,
+  "mAP50_95": 0.6306160485493764,
+  "timing": {
+    "device": "cpu",
+    "machine": "macOS-15.5-arm64-arm-64bit",
+    "processor": "arm",
+    "wall_s": 44.1,
+    "inference_conf_floor": 0.01,
+    "tta": false,
+    "tile": 1024,
+    "overlap": 256,
+    "batch": 1,
+    "weights": "weights/export/b1_obb/coreml_fp16.mlpackage",
+    "input_scale": 1.0,
+    "agnostic_topk": true,
+    "max_det": 1000,
+    "mean_scene_total_ms": 393.1916666666667,
+    "mean_model_ms_per_tile": 34.127949430052595,
+    "tiles": 1473
+  },
+  "run": "b1_obb",
+  "split": "test",
+  "variant": "coreml_fp16",
+  "tta": false,
+  "input_scale": 1.0
+}

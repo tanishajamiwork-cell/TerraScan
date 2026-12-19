@@ -1,0 +1,30 @@
+# Shared training hyper-parameters for every car model (only `model`/`weights` differ between runs).
+# Same recipe as the aircraft project (Project 1), so the two projects are comparable; vehicle-specific notes below.
+data: data/processed/car_dota/data.yaml
+imgsz: 1024          # = tile size: vehicles kept at native resolution (median car length 36 px; no down-scaling)
+epochs: 100          # same cap for every model; early stopping (patience) decides the actual length
+patience: 30         # stop if val fitness (mAP50-95) does not improve for 30 epochs
+batch: 8
+optimizer: AdamW
+lr0: 0.001
+lrf: 0.01            # cosine decay to lr0*lrf
+cos_lr: true
+weight_decay: 0.0005
+warmup_epochs: 3
+seed: 0
+deterministic: true
+workers: 4
+cache: false
+max_det: 1000        # dense car parks: up to 661 labelled vehicles in one training tile (default 300 would truncate)
+# --- augmentation ---
+degrees: 180.0       # parked cars have any heading in overhead imagery -> full rotation invariance
+fliplr: 0.5
+flipud: 0.5          # no "up" direction from overhead
+scale: 0.5           # GSD varies across scenes (DOTA p5-p95 0.11-0.66 m/px) -> scale jitter
+translate: 0.1
+mosaic: 1.0          # mixes scenes/backgrounds, more vehicles per batch
+close_mosaic: 10     # last 10 epochs without mosaic to match test-time tile statistics
+mixup: 0.0           # blends would create semi-transparent "ghost" cars -> harms counting
+hsv_h: 0.015
+hsv_s: 0.5
+hsv_v: 0.4           # brightness/contrast: sensor, season, sun angle and shadows across car parks

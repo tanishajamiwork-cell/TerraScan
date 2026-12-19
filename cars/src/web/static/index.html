@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parking-lot car counter</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --muted:#5b6470; --line:#dde1e6; --accent:#0b6bcb; --warn:#a4380b; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }   /* author display rules (e.g. .badge) must not override the hidden attribute */
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:18px 28px; background:var(--card); border-bottom:1px solid var(--line); }
+  header h1 { margin:0; font-size:20px; }
+  header p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+  main { display:grid; grid-template-columns: 320px 1fr; gap:20px; padding:20px 28px; align-items:start; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; }
+  label { display:block; font-weight:600; font-size:13px; margin:14px 0 6px; }
+  label:first-child { margin-top:0; }
+  select, button, input[type=file] { width:100%; font:inherit; }
+  select { padding:7px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  #drop { border:2px dashed var(--line); border-radius:8px; padding:18px; text-align:center; color:var(--muted); cursor:pointer; }
+  #drop.over { border-color:var(--accent); background:#eef5fc; }
+  #drop strong { color:var(--ink); display:block; word-break:break-all; }
+  .row { display:flex; align-items:center; gap:10px; }
+  input[type=range] { flex:1; }
+  #confv { font-variant-numeric:tabular-nums; width:42px; text-align:right; font-weight:600; }
+  .hint { font-size:12px; color:var(--muted); margin-top:4px; }
+  button { margin-top:16px; padding:10px; border:0; border-radius:6px; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+  button:disabled { background:#9bb7d4; cursor:default; }
+  .stats { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+  .stat .v { font-size:28px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .stat .k { font-size:12px; color:var(--muted); }
+  .stat.big .v { color:var(--accent); font-size:40px; }
+  #viewer { position:relative; overflow:auto; max-height:70vh; border:1px solid var(--line); border-radius:6px; background:#222; }
+  #viewer img { display:block; max-width:100%; cursor:zoom-in; }
+  #viewer.zoom img { max-width:none; cursor:zoom-out; }
+  .downloads { display:flex; gap:10px; margin:12px 0; }
+  .downloads a { padding:7px 12px; border:1px solid var(--line); border-radius:6px; text-decoration:none; color:var(--accent); font-weight:600; font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+  th, td { text-align:right; padding:4px 8px; border-bottom:1px solid var(--line); }
+  th:first-child, td:first-child { text-align:left; }
+  #tablewrap { max-height:320px; overflow:auto; }
+  #status { margin-top:12px; font-size:13px; color:var(--muted); min-height:18px; }
+  #status.err { color:var(--warn); }
+  .empty { color:var(--muted); text-align:center; padding:60px 20px; }
+  details { margin-top:14px; font-size:13px; color:var(--muted); }
+  details summary { cursor:pointer; }
+  .warn { background:#fff6e5; border:1px solid #f0d9a8; color:#5a4310; padding:8px 10px; border-radius:6px; }
+  button.secondary { background:#fff; color:var(--accent); border:1px solid var(--line); margin-top:10px; padding:7px; }
+  .acc { margin:0 0 14px; padding:10px 12px; background:#eef5fc; border-radius:6px; font-size:13px; }
+  .badge { display:inline-block; font-size:11px; font-weight:700; padding:1px 6px; border-radius:4px; background:#fff6e5; color:#7a4b00; margin-left:6px; }
+  .examples { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .examples button { width:auto; margin:0; padding:5px 8px; font-size:12px; font-weight:500; background:#fff; color:var(--accent); border:1px solid var(--line); }
+  .examples button:hover { background:#eef5fc; }
+  .gt { margin:0 0 10px; font-size:13px; color:var(--muted); }
+  .occ { display:flex; align-items:center; gap:8px; margin:0 0 12px; font-size:13px; }
+  .occ input { width:90px; padding:5px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  .occ strong { font-size:15px; color:var(--ink); }
+  #cmpwrap { margin-top:16px; }
+  #cmpwrap table td, #cmpwrap table th { white-space:nowrap; }
+  tr.cur td { font-weight:700; }
+  @media (max-width: 860px) { main { grid-template-columns:1fr; } .stats { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Parking-lot car counter</h1>
+  <p>Upload a top-down satellite, aerial or drone image of a car park (supermarket, cinema, mall …) and the cars are counted straight away.</p>
+</header>
+<main>
+  <section class="card">
+    <label>Image</label>
+    <div id="drop" tabindex="0">Drop an image here or click to choose<br><span class="hint">JPG, PNG or TIFF, any size. Counting starts as soon as you choose a file.</span><strong id="fname"></strong></div>
+    <input id="file" type="file" accept="image/*,.tif,.tiff" hidden>
+    <div class="hint" style="margin-top:8px">Or try an example (real held-out or external images):</div>
+    <div class="examples" id="examples"></div>
+
+    <label for="kind">Image type</label>
+    <select id="kind"></select>
+    <div class="hint">Pick the type that matches your image. The image is resized before counting so that cars come out about as large as in training; the scale for each type was measured on held-out data (Phase 6 of the report).</div>
+
+    <label for="model">Model</label>
+    <select id="model"></select>
+    <div class="hint" id="modelhint"></div>
+
+    <label for="engine">Inference engine</label>
+    <select id="engine"></select>
+    <div class="hint" id="enginehint"></div>
+
+    <button id="go" disabled>Count cars</button>
+    <div id="status"></div>
+    <details id="adv">
+      <summary>Advanced: detection threshold</summary>
+      <p class="warn">Leave this alone for the most accurate count. The default was calibrated on validation images for the selected model. Changing it <strong>changes the count</strong>: lower finds more cars but adds false ones, higher misses some.</p>
+      <div class="row"><input id="conf" type="range" min="0.05" max="0.95" step="0.01" value="0.5"><span id="confv">0.50</span></div>
+      <button id="reset" class="secondary" type="button">Reset to calibrated value</button>
+    </details>
+    <details><summary>How the count is made</summary>
+      <p>The image is cut into overlapping 1024×1024 tiles at full resolution, so small cars are not shrunk away. Each tile goes through a YOLO26 detector we trained on the DOTA satellite/aerial dataset (cars and large vehicles). Duplicates from overlapping tiles and cars cut off at tile edges are then merged, so each vehicle is counted once.</p>
+      <p>The car count is the number of boxes classed as <em>car</em> above the calibrated threshold. Buses, trucks and trailers are counted separately as <em>large vehicles</em>. The detector works best when cars are roughly 20–50 pixels long (about 10–20 cm per pixel, typical of satellite and high-altitude drone images). For low-altitude drone photos and for coarse 0.3 m imagery, choose the matching image type. It does not work for oblique (side-on) camera views.</p>
+    </details>
+  </section>
+
+  <section class="card" id="out">
+    <div class="empty" id="empty">Results will appear here.</div>
+    <div id="res" hidden>
+      <div class="stats">
+        <div class="stat big"><div class="v" id="count">0</div><div class="k">cars counted <span class="badge" id="custom" hidden>custom threshold</span></div></div>
+        <div class="stat"><div class="v" id="time">0</div><div class="k">processing time (s)</div></div>
+        <div class="stat"><div class="v" id="large">0</div><div class="k">large vehicles (bus, truck, trailer)</div></div>
+        <div class="stat"><div class="v" id="size">0</div><div class="k">image size (px)</div></div>
+      </div>
+      <div class="gt" id="gt" hidden></div>
+      <div class="occ"><span>Car-park capacity (optional):</span><input id="cap" type="number" min="1" step="1" placeholder="spaces"><span id="occ"></span></div>
+      <div class="acc" id="acc"></div>
+      <div class="hint" id="timing"></div>
+      <div class="downloads"><a id="dlimg" download>Download annotated image</a><a id="dlcsv">Download detections (CSV)</a></div>
+      <div id="viewer"><img id="img" alt="Annotated detections"></div>
+      <div class="hint">Click the image to view it at full resolution. Yellow boxes are cars, blue boxes large vehicles, numbered as in the table (numbers are hidden on images with more than 400 vehicles).</div>
+      <div id="cmpwrap">
+        <button id="cmp" class="secondary" type="button" style="width:auto;padding:7px 12px">Compare all models on this image</button>
+        <div class="hint">Runs every trained model on the same image, image type and engine, each at its own calibrated threshold.</div>
+        <div id="cmpres"></div>
+      </div>
+      <h3 style="font-size:15px;margin:18px 0 8px">Detections</h3>
+      <div id="tablewrap"><table><thead><tr><th>ID</th><th>Class</th><th>Confidence</th><th>Centre x</th><th>Centre y</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let file = null, session = null, models = [], pending = null, exampleGt = null, lastCount = null;
+const cur = () => models.find(x => x.name === $('model').value);
+
+async function loadModels() {
+  const r = await fetch('/api/models'); const j = await r.json(); models = j.models;
+  if (!models.length) { setStatus('No trained model found in runs/*/weights/best.pt', true); return; }
+  $('model').innerHTML = models.map(m => `<option value="${m.name}">${m.description}${m.recommended ? ' (recommended)' : ''}</option>`).join('');
+  const rec = models.find(m => m.recommended); if (rec) $('model').value = rec.name;
+  $('kind').innerHTML = Object.entries(j.image_kinds).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('');
+  $('engine').innerHTML = Object.entries(j.engines).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  const ex = await (await fetch('/api/examples')).json();
+  $('examples').innerHTML = ex.examples.map(e => `<button type="button" data-id="${e.id}" title="${e.filename}">${e.label}</button>`).join('');
+  ex.examples.forEach(e => { $('examples').querySelector(`[data-id="${e.id}"]`).onclick = () => loadExample(e); });
+  $('conf').min = j.conf_floor; onModel();
+}
+const coreml = () => $('engine').value === 'coreml';
+function onModel() {
+  const m = cur(); if (!m) return;
+  const cml = coreml() && m.coreml;
+  setConf(cml ? m.coreml.conf : m.default_conf);
+  let h = m.recommended ? 'Recommended: lowest car-counting error on the validation images. ' : '';
+  h += m.calibrated ? `Calibrated threshold ${(cml ? m.coreml.conf : m.default_conf).toFixed(2)}` : 'Not yet calibrated';
+  if (m.tta && !cml) h += ', with flip test-time augmentation (slower, more accurate on validation)';
+  $('modelhint').textContent = h + '.';
+  const opt = $('engine').querySelector('option[value="coreml"]');
+  if (opt) opt.disabled = !m.coreml;
+  if (coreml() && !m.coreml) $('engine').value = 'pytorch';
+  $('enginehint').textContent = coreml()
+    ? `The exported Core ML FP16 file of this model, on the Neural Engine, with its own threshold chosen on validation. Measured on the 165 test scenes: ${m.coreml.scene_ms} ms per scene on average${m.pytorch_scene_ms ? ` (PyTorch: ${m.pytorch_scene_ms} ms)` : ''}. On very dense car parks it can be slower than PyTorch, because the box filtering (NMS) of the Core ML path runs on the CPU.`
+    : 'The PyTorch model on the M4 GPU, exactly as evaluated in the report.' + (m.coreml ? ' Choose Core ML for the faster edge deployment (Phase 7).' : '');
+  session = null;
+}
+async function loadExample(e) {
+  setStatus(`Loading example ${e.filename}…`);
+  const b = await (await fetch(`/api/example/${e.id}`)).blob();
+  $('kind').value = e.image_kind;
+  pick(new File([b], e.filename, {type: b.type}), e.ground_truth_car_count);
+  run();
+}
+function setConf(v) { $('conf').value = v; $('confv').textContent = Number(v).toFixed(2); }
+function setStatus(t, err=false) { $('status').textContent = t; $('status').className = err ? 'err' : ''; }
+function pick(f, gt = null) { if (!f) return; file = f; exampleGt = gt; $('fname').textContent = f.name; $('go').disabled = false; session = null; $('cmpres').innerHTML = ''; }
+
+$('drop').onclick = () => $('file').click();
+$('drop').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') $('file').click(); };
+$('file').onchange = e => { pick(e.target.files[0]); if (file) run(); };
+['dragover','dragenter'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave','drop'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
+$('drop').addEventListener('drop', e => { pick(e.dataTransfer.files[0]); if (file) run(); });
+$('model').onchange = () => { onModel(); if (file) run(); };
+$('engine').onchange = () => { onModel(); if (file) run(); };
+$('kind').onchange = () => { if (file) run(); };
+$('cap').oninput = showOcc;
+$('cmp').onclick = compareAll;
+$('conf').oninput = () => {
+  $('confv').textContent = Number($('conf').value).toFixed(2);
+  if (!session) return;
+  clearTimeout(pending); pending = setTimeout(rethreshold, 200);
+};
+let lastDefault = null;
+$('reset').onclick = () => { setConf(lastDefault ?? cur().default_conf); if (session) rethreshold(); };
+$('viewer').onclick = () => $('viewer').classList.toggle('zoom');
+$('go').onclick = run;
+
+async function run() {
+  if (!file) return;
+  setConf(cur().default_conf);              // every new count starts from the calibrated setting
+  const fd = new FormData(); fd.append('file', file); fd.append('model', $('model').value); fd.append('image_kind', $('kind').value);
+  fd.append('engine', $('engine').value);
+  $('go').disabled = true; $('cmpres').innerHTML = '';
+  const t0 = performance.now();
+  const tick = setInterval(() => setStatus(`Counting: running the detector over the whole image… ${((performance.now() - t0) / 1000).toFixed(1)} s`), 100);
+  try {
+    const r = await fetch('/api/detect', {method:'POST', body:fd});
+    const j = await r.json(); if (!r.ok) throw new Error(j.detail || r.statusText);
+    session = j.session; setConf(j.default_conf); show(j, (performance.now() - t0) / 1000);
+    setStatus(`Done: ${j.count} cars, ${j.count_large_vehicles} large vehicles.`);
+  } catch (e) { setStatus('Error: ' + e.message, true); }
+  clearInterval(tick);
+  if ($('status').textContent.startsWith('Counting')) setStatus('');
+  $('go').disabled = false;
+}
+function showOcc() {
+  const cap = Number($('cap').value);
+  $('occ').innerHTML = cap > 0 && lastCount != null
+    ? `occupancy <strong>${(100 * lastCount / cap).toFixed(0)}%</strong> (${lastCount} of ${cap}; ${Math.max(0, cap - lastCount)} free)` +
+      (lastCount > cap ? ' — more cars than spaces: the image probably shows cars outside the car park too' : '')
+    : '';
+}
+async function compareAll() {
+  if (!file) return;
+  $('cmp').disabled = true;
+  const rows = [];
+  for (const m of models) {
+    if (coreml() && !m.coreml) continue;
+    setStatus(`Comparing: ${m.description}…`);
+    const fd = new FormData(); fd.append('file', file); fd.append('model', m.name);
+    fd.append('image_kind', $('kind').value); fd.append('engine', $('engine').value);
+    const t0 = performance.now();
+    try {
+      const r = await fetch('/api/detect', {method:'POST', body:fd}); const j = await r.json();
+      if (!r.ok) throw new Error(j.detail || r.statusText);
+      const e = j.image_kind === 'satellite' ? j.expected_error : j.expected_error_kind;
+      rows.push(`<tr class="${m.name === $('model').value ? 'cur' : ''}"><td>${m.description}${m.recommended ? ' ★' : ''}</td><td>${j.count}</td><td>${j.count_large_vehicles}</td><td>${j.conf.toFixed(2)}${j.tta ? ' +TTA' : ''}</td><td>${((performance.now() - t0) / 1000).toFixed(2)}</td><td>${e ? `${e.mae} <span class="hint">(${e.scenes})</span>` : 'not measured'}</td></tr>`);
+    } catch (err) { rows.push(`<tr><td>${m.description}</td><td colspan="6">error: ${err.message}</td></tr>`); }
+  }
+  $('cmpres').innerHTML = `<table style="margin-top:8px"><thead><tr><th>Model</th><th>Cars</th><th>Large</th><th>Threshold</th><th>Time (s)</th><th>Measured MAE</th></tr></thead><tbody>${rows.join('')}</tbody></table>` +
+    (exampleGt != null ? `<div class="hint">Ground truth for this example: ${exampleGt} cars.</div>` : '') +
+    `<div class="hint">★ recommended (lowest validation error). Measured MAE: average counting error per image of that model with this setting, on ${({satellite: 'the 165 held-out DOTA test scenes', drone: 'the 459 CARPK drone test frames (x0.4)', coarse: 'the 21 COWC car parks degraded to 0.3 m (x2)'})[$('kind').value]}${coreml() ? ' (Core ML file for DOTA test; PyTorch model otherwise)' : ''}; number of images in brackets.</div>`;
+  setStatus(`Compared ${rows.length} models.`);
+  $('cmp').disabled = false;
+}
+
+async function rethreshold() {
+  const fd = new FormData(); fd.append('session', session); fd.append('conf', $('conf').value);
+  try {
+    const r = await fetch('/api/threshold', {method:'POST', body:fd});
+    const j = await r.json(); if (!r.ok) throw new Error(j.detail || r.statusText);
+    show(j, null);
+    setStatus(j.is_default_threshold ? `${j.count} cars (calibrated threshold).` : `${j.count} cars at custom threshold ${j.conf.toFixed(2)}.`);
+  } catch (e) { setStatus('Error: ' + e.message, true); session = null; }
+}
+
+function errLine(e) {
+  return `on ${e.scenes} ${e.on} the car count was off by <strong>${e.mae} cars per image on average</strong> (${e.mape_pct}% of the true count), exactly right on ${e.exact_pct}% and within ±10% on ${e.within10_pct}% of images`;
+}
+
+function show(j, wall) {
+  $('empty').hidden = true; $('res').hidden = false;
+  $('count').textContent = j.count; lastCount = j.count; showOcc();
+  $('gt').hidden = exampleGt == null;
+  if (exampleGt != null) $('gt').innerHTML = `Example image: the ground truth has <strong>${exampleGt}</strong> cars (shown for comparison only; the model never sees it).`;
+  $('large').textContent = j.count_large_vehicles;
+  $('custom').hidden = j.is_default_threshold;
+  const t = j.timing_ms;
+  $('time').textContent = (t.end_to_end_first_run / 1000).toFixed(2);
+  lastDefault = j.default_conf;
+  $('size').textContent = `${j.image.width}×${j.image.height}`;
+  const e = j.expected_error, d = j.expected_error_dense, c = j.expected_error_cowc;
+  const k = j.expected_error_kind;
+  let h = '<strong>How accurate is this count?</strong> ';
+  const pt = j.engine === 'coreml' ? ' (measured with the PyTorch model; on DOTA test the count error of the Core ML file is within 0.25 cars per scene of the PyTorch error)' : '';
+  if (k) h += `For this image type${pt}, measured with this model on ${k.scenes} ${k.on}: off by <strong>${k.mae} cars per image on average</strong> (${k.mape_pct}% of the true count; total count ${k.total_error_pct > 0 ? '+' : ''}${k.total_error_pct}%). For comparison, on satellite images as trained, `;
+  else if (j.image_kind !== 'satellite') h += 'This image type has not been measured for this model. For comparison, on satellite images as trained, ';
+  else h += 'Measured with this model: ';
+  if (e) {
+    h += errLine(e) +
+        (e.recall != null ? `; it found ${(e.recall*100).toFixed(1)}% of the cars and ${(e.precision*100).toFixed(1)}% of its car detections were real.` : '.');
+    if (d) h += ` On the ${d.scenes} busiest car parks (50+ cars) it was off by ${d.mae} cars (${d.mape_pct}%).`;
+    if (c) h += ` On ${c.scenes} external car parks from another source (COWC, Utah; never used in training) it was off by ${c.mae} cars per image (${c.mape_pct}%)${j.engine === 'coreml' ? ', measured with the PyTorch model' : ''}.`;
+    h += ' The most likely misses are very small or dark cars, cars under trees and cars packed tightly together.';
+    if (!j.is_default_threshold) h += ' <em>These figures apply to the calibrated threshold, not your custom one.</em>';
+  } else h = 'This model has not been evaluated yet, so its error is unknown.';
+  $('acc').innerHTML = h;
+  $('timing').textContent = `Server time on ${j.device.toUpperCase()}: detector ${(t.model/1000).toFixed(2)} s on ${j.tiles} tile${j.tiles > 1 ? 's' : ''}, merge ${t.merge.toFixed(0)} ms, drawing ${t.draw.toFixed(0)} ms` +
+    (wall ? ` · round trip incl. upload ${wall.toFixed(2)} s` : '') + ` · ${j.oriented ? 'rotated' : 'horizontal'} boxes${j.tta ? ' · flip TTA' : ''}${j.input_scale !== 1 ? ` · resized ×${j.input_scale}` : ''} · model ${j.model}`;
+  $('img').src = j.annotated_url;
+  $('dlimg').href = j.annotated_url; $('dlimg').download = (j.filename || 'image').replace(/\.[^.]+$/, '') + `_cars_${j.count}.jpg`;
+  $('dlcsv').href = `/api/detections/${j.session}.csv`;
+  $('rows').innerHTML = j.detections.map(d => `<tr><td>${d.id}</td><td>${d.class === 'car' ? 'car' : 'large vehicle'}</td><td>${d.conf.toFixed(3)}</td><td>${d.center[0].toFixed(0)}</td><td>${d.center[1].toFixed(0)}</td></tr>`).join('');
+}
+loadModels();
+</script>
+</body>
+</html>

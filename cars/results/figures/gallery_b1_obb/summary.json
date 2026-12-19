@@ -1,0 +1,62 @@
+{
+  "run": "b1_obb",
+  "split": "test",
+  "conf": 0.45,
+  "legend": "green=matched car, orange=missed car, red=false-positive car, blue=large vehicle",
+  "scenes": [
+    {
+      "scene": "P1854",
+      "gt_cars": 0,
+      "pred_cars": 833,
+      "TP": 0,
+      "FP": 833,
+      "FN": 0,
+      "large_pred": 192
+    },
+    {
+      "scene": "P1809",
+      "gt_cars": 6,
+      "pred_cars": 446,
+      "TP": 3,
+      "FP": 443,
+      "FN": 3,
+      "large_pred": 23
+    },
+    {
+      "scene": "P1786",
+      "gt_cars": 0,
+      "pred_cars": 377,
+      "TP": 0,
+      "FP": 377,
+      "FN": 0,
+      "large_pred": 3
+    },
+    {
+      "scene": "P1410",
+      "gt_cars": 7,
+      "pred_cars": 164,
+      "TP": 3,
+      "FP": 161,
+      "FN": 4,
+      "large_pred": 13
+    },
+    {
+      "scene": "P0060",
+      "gt_cars": 137,
+      "pred_cars": 271,
+      "TP": 125,
+      "FP": 146,
+      "FN": 12,
+      "large_pred": 1
+    },
+    {
+      "scene": "P2582",
+      "gt_cars": 24,
+      "pred_cars": 115,
+      "TP": 23,
+      "FP": 92,
+      "FN": 1,
+      "large_pred": 1
+    }
+  ]
+}

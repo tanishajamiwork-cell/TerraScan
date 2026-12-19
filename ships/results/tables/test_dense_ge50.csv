@@ -1,0 +1,7 @@
+Model,Scenes,Count MAE,RMSE,MAPE %,Exact %,±10 % %,Total error %,Pred/GT ships
+B1 YOLO26s OBB,25,19.20,29.84,8.1,8.0,72.0,2.6,8272/8064
+B1 YOLO26s OBB + half-size pass (website),25,19.20,29.84,8.1,8.0,72.0,2.6,8272/8064
+E0 YOLO26n OBB,25,21.72,33.37,8.6,4.0,72.0,3.7,8359/8064
+E0 YOLO26n OBB + half-size pass (website),25,21.68,33.36,8.5,4.0,72.0,3.7,8360/8064
+F1 = B1 + land negatives,25,17.28,25.67,7.5,8.0,72.0,2.6,8270/8064
+F1 = B1 + land negatives + half-size pass (website),25,17.28,25.67,7.5,8.0,76.0,2.6,8270/8064

@@ -1,0 +1,29 @@
+# Shared training hyper-parameters for every model in the comparison (only `model`/`weights` differ between runs).
+# Values chosen for aerial aircraft; each augmentation is justified in docs/02_phase2_dataset.md.
+data: data/processed/aircraft_dota/data.yaml
+imgsz: 1024          # = tile size: aircraft kept at native resolution (no down-scaling of small objects)
+epochs: 100          # same cap for every model; early stopping (patience) decides the actual length
+patience: 30         # stop if val fitness (0.1*mAP50 + 0.9*mAP50-95) does not improve for 30 epochs
+batch: 8
+optimizer: AdamW
+lr0: 0.001
+lrf: 0.01            # cosine decay to lr0*lrf
+cos_lr: true
+weight_decay: 0.0005
+warmup_epochs: 3
+seed: 0
+deterministic: true
+workers: 4
+cache: false
+# --- augmentation ---
+degrees: 180.0       # aircraft have any heading in nadir imagery -> full rotation invariance
+fliplr: 0.5
+flipud: 0.5          # no "up" direction from orbit
+scale: 0.5           # GSD varies across scenes (~0.1-0.5 m) -> scale jitter
+translate: 0.1
+mosaic: 1.0          # mixes airports/backgrounds, more objects per batch
+close_mosaic: 10     # last 10 epochs without mosaic to match test-time tile statistics
+mixup: 0.0           # blends would create semi-transparent "ghost" aircraft -> harms counting
+hsv_h: 0.015
+hsv_s: 0.5
+hsv_v: 0.4           # brightness/contrast: sensor, season and sun-angle differences

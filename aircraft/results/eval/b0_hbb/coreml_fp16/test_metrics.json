@@ -1,0 +1,59 @@
+{
+  "conf": 0.4,
+  "geometry": "hbb",
+  "border_mode": "fallback",
+  "scenes": 70,
+  "gt_objects": 2531,
+  "pred_objects": 2537,
+  "TP@0.5": 2371,
+  "precision": 0.9345683878596768,
+  "recall": 0.9367838798893718,
+  "F1": 0.9356748224151539,
+  "recall_by_size": {
+    "<32 px": [
+      0.6745562130177515,
+      338
+    ],
+    "32-96 px": [
+      0.9766031195840554,
+      1154
+    ],
+    ">96 px": [
+      0.9778633301251203,
+      1039
+    ]
+  },
+  "counting": {
+    "MAE": 3.3142857142857145,
+    "RMSE": 10.392304845413264,
+    "MAPE_%": 13.929661229849778,
+    "exact_count_acc_%": 42.857142857142854,
+    "within_10pct_acc_%": 67.14285714285714,
+    "mean_signed_error": 0.08571428571428572,
+    "total_pred": 2537,
+    "total_gt": 2531
+  },
+  "mAP50": 0.9472595220012263,
+  "mAP50_95": 0.724299164803215,
+  "timing": {
+    "device": "cpu",
+    "machine": "macOS-15.5-arm64-arm-64bit",
+    "processor": "arm",
+    "wall_s": 43.4,
+    "inference_conf_floor": 0.01,
+    "tta": false,
+    "tile": 1024,
+    "overlap": 256,
+    "batch": 1,
+    "weights": "weights/export/b0_hbb/coreml_fp16.mlpackage",
+    "input_scale": 1.0,
+    "mean_scene_total_ms": 591.7314285714285,
+    "mean_model_ms_per_tile": 24.32818726536911,
+    "tiles": 1674
+  },
+  "run": "b0_hbb",
+  "split": "test",
+  "variant": "coreml_fp16",
+  "tta": false,
+  "input_scale": 1.0
+}

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ship counter: ports map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --muted:#5b6470; --line:#dde1e6; --accent:#0b6bcb; --warn:#a4380b; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; font:15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  .app { display:grid; grid-template-columns: 1fr 380px; grid-template-rows: auto 1fr; height:100vh; }
+  header { grid-column: 1 / 3; display:flex; align-items:center; gap:16px; padding:10px 18px; background:var(--card); border-bottom:1px solid var(--line); }
+  header h1 { font-size:18px; margin:0; }
+  header .sp { flex:1; }
+  header a { color:var(--accent); text-decoration:none; font-weight:600; }
+  #map { height:100%; }
+  #map.selecting, #map.selecting .leaflet-interactive { cursor:crosshair !important; }
+  aside { overflow:auto; padding:16px; background:var(--card); border-left:1px solid var(--line); }
+  aside h2 { font-size:15px; margin:18px 0 6px; }
+  label { display:block; font-weight:600; margin:12px 0 4px; }
+  select, input { width:100%; padding:7px 8px; font:inherit; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  .hint { color:var(--muted); font-size:13px; margin:4px 0; }
+  button { font:inherit; border-radius:6px; cursor:pointer; }
+  .primary { width:100%; margin-top:14px; padding:11px; background:var(--accent); color:#fff; border:0; font-weight:600; }
+  .primary:disabled { background:#9bb7d6; cursor:default; }
+  .ghost { padding:7px 10px; background:#fff; color:var(--accent); border:1px solid var(--line); font-weight:600; }
+  #status { margin-top:10px; min-height:20px; }
+  #status.err { color:var(--warn); }
+  .big { font-size:46px; font-weight:800; color:var(--accent); line-height:1; }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; margin:12px 0; }
+  .stats b { display:block; font-size:20px; }
+  .stats span { color:var(--muted); font-size:13px; }
+  .note { background:#eef4fb; border-radius:6px; padding:10px; font-size:13px; margin:10px 0; }
+  .legend i { display:inline-block; width:12px; height:12px; margin:0 5px 0 10px; border:2px solid; vertical-align:-1px; }
+  .ship-emoji { font-size:24px; line-height:28px; text-align:center; filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); cursor:pointer; }
+  .ship-emoji:hover { font-size:30px; }
+  #portlist { max-height:220px; overflow:auto; border:1px solid var(--line); border-radius:6px; margin-top:6px; }
+  #portlist div { padding:5px 8px; cursor:pointer; border-bottom:1px solid var(--line); font-size:13px; }
+  #portlist div:hover { background:#eef4fb; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  #sizebox { position:absolute; z-index:500; pointer-events:none; background:rgba(0,0,0,.75); color:#fff; padding:3px 7px; border-radius:4px; font-size:12px; display:none; }
+  @media (max-width: 900px) { .app { grid-template-columns: 1fr; grid-template-rows: auto 60vh auto; } header { grid-column:1; } aside { border-left:0; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>🚢 Ship counter: ports map</h1>
+    <div class="sp"></div>
+    <button class="ghost" id="world">World view</button>
+    <a href="/">Upload an image instead</a>
+  </header>
+  <div style="position:relative"><div id="map"></div><div id="sizebox"></div></div>
+  <aside>
+    <div id="step1">
+      <b>1.</b> Click a 🚢 on the map (or pick a port below) to fly to it in satellite view.<br>
+      <b>2.</b> Press <i>Select area</i> and drag a rectangle over the water, quays or anchorage.<br>
+      <b>3.</b> The ships inside are detected and counted on that satellite image.
+    </div>
+    <label for="port">Ports and harbours</label>
+    <input id="port" placeholder="Search, e.g. Mumbai, Singapore, Rotterdam">
+    <div id="portlist"></div>
+
+    <label for="model">Model</label>
+    <select id="model"></select>
+    <label for="minlen">Leave out boats shorter than (m)</label>
+    <input id="minlen" type="number" min="0" max="400" step="1" value="12">
+    <div class="hint">Mini boats below this length are drawn grey and not counted. 0 = count every boat.</div>
+    <label><input id="longships" type="checkbox" checked style="width:auto"> Look for very long ships (half-size pass)</label>
+    <label><input id="verify" type="checkbox" style="width:auto"> Experimental double-check (measured: did not help; off by default)</label>
+
+    <button class="primary" id="select">Select area to count</button>
+    <div id="status" class="hint"></div>
+
+    <div id="out" style="display:none">
+      <h2>Result</h2>
+      <div class="big" id="count">0</div><div class="hint" id="countlabel">ships counted</div>
+      <div class="stats">
+        <div><b id="nlarge">–</b><span>large ships (≥ 50 m)</span></div>
+        <div><b id="nmed">–</b><span>medium boats and ships</span></div>
+        <div><b id="nmini">–</b><span>mini boats, not counted</span></div>
+        <div><b id="gsd">–</b><span>metres per pixel</span></div>
+        <div><b id="areakm">–</b><span>area (km)</span></div>
+        <div><b id="pai">–</b><span>Port Activity Index: ships per km²</span></div>
+        <div><b id="pail">–</b><span>large ships per km²</span></div>
+        <div><b id="time">–</b><span>seconds (download + count)</span></div>
+      </div>
+      <div class="legend hint">Boxes:<i style="border-color:#ff3c3c"></i>large<i style="border-color:#ffd400"></i>counted<i style="border-color:#aaa"></i>mini boat<i style="border-color:#c86eff"></i>not a ship</div>
+      <div class="note" id="acc"></div>
+      <div class="row">
+        <a class="ghost" id="ann" target="_blank">Annotated image</a>
+        <a class="ghost" id="csv">Detections (CSV)</a>
+        <button class="ghost" id="clear">Clear</button>
+      </div>
+      <p class="hint">Satellite imagery can be months or years old: this counts the ships in that picture, not ships there now. <span id="attr"></span></p>
+    </div>
+  </aside>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const IMAGERY = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const LABELS = 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
+const MAX_PX = 16e6, MIN_SELECT_ZOOM = 13;
+
+const map = L.map('map', { worldCopyJump: true, zoomControl: true }).setView([20, 40], 2);
+const sat = L.tileLayer(IMAGERY, { maxZoom: 20, maxNativeZoom: 19,
+  attribution: 'Imagery &copy; Esri, Vantor, Earthstar Geographics, GIS User Community' }).addTo(map);
+const labels = L.tileLayer(LABELS, { maxZoom: 20, maxNativeZoom: 19 }).addTo(map);
+L.control.layers(null, { 'Place names': labels }, { position: 'topright' }).addTo(map);
+L.control.scale({ imperial: false }).addTo(map);
+
+// ---- ports as ship emojis
+let PORTS = [];
+const icon = L.divIcon({ className: 'ship-emoji', html: '🚢', iconSize: [30, 30], iconAnchor: [15, 15] });
+function goTo(p) { map.flyTo([p.lat, p.lon], 16, { duration: 1.6 }); setStatus(`${p.name}: press "Select area to count", then drag over the ships.`); }
+fetch('/ports.json').then(r => r.json()).then(ps => {
+  PORTS = ps;
+  ps.forEach(p => L.marker([p.lat, p.lon], { icon, title: p.name, riseOnHover: true }).addTo(map)
+    .bindTooltip(`<b>${p.name}</b><br>${p.country} · ${p.kind}`, { direction: 'top', offset: [0, -12] })
+    .on('click', () => goTo(p)));
+  listPorts('');
+});
+function listPorts(q) {
+  q = q.toLowerCase();
+  $('portlist').innerHTML = '';
+  PORTS.filter(p => (p.name + ' ' + p.country).toLowerCase().includes(q)).forEach(p => {
+    const d = document.createElement('div');
+    d.textContent = `🚢 ${p.name}, ${p.country}`;
+    d.onclick = () => goTo(p);
+    $('portlist').appendChild(d);
+  });
+}
+$('port').oninput = e => listPorts(e.target.value);
+$('world').onclick = () => map.flyTo([20, 40], 2);
+
+// ---- models
+fetch('/api/models').then(r => r.json()).then(j => {
+  j.models.forEach(m => {
+    const o = document.createElement('option');
+    o.value = m.name; o.textContent = m.description + (m.recommended ? ' (recommended)' : '');
+    if (m.recommended) o.selected = true;
+    $('model').appendChild(o);
+  });
+});
+
+// ---- area selection (drag a rectangle)
+let selecting = false, start = null, rect = null, results = L.layerGroup().addTo(map), busy = false;
+function setStatus(t, err) { $('status').textContent = t; $('status').className = err ? 'hint err' : 'hint'; }
+function areaInfo(b) {
+  const w = map.distance([b.getCenter().lat, b.getWest()], [b.getCenter().lat, b.getEast()]);
+  const h = map.distance([b.getSouth(), b.getCenter().lng], [b.getNorth(), b.getCenter().lng]);
+  const gsd18 = 156543.03392 * Math.cos(b.getCenter().lat * Math.PI / 180) / 2 ** 18;
+  return { w, h, tooBig: (w / gsd18) * (h / gsd18) > MAX_PX, maxKm: Math.sqrt(MAX_PX) * gsd18 / 1000 };
+}
+$('select').onclick = () => {
+  if (busy) return;
+  if (map.getZoom() < MIN_SELECT_ZOOM) { setStatus('Zoom in to a port first (click a 🚢), then select an area.', true); return; }
+  selecting = true; map.dragging.disable(); map.boxZoom.disable();
+  $('map').classList.add('selecting');
+  setStatus('Drag a rectangle over the area to count (Esc to cancel).');
+};
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && selecting) endSelect(true); });
+function endSelect(cancel) {
+  selecting = false; start = null; map.dragging.enable(); map.boxZoom.enable();
+  $('map').classList.remove('selecting'); $('sizebox').style.display = 'none';
+  if (cancel) { if (rect) { map.removeLayer(rect); rect = null; } setStatus(''); }
+}
+map.on('mousedown', e => {
+  if (!selecting) return;
+  start = e.latlng;
+  if (rect) map.removeLayer(rect);
+  rect = L.rectangle([start, start], { color: '#00e5ff', weight: 2, fillOpacity: 0.08, interactive: false }).addTo(map);
+});
+map.on('mousemove', e => {
+  if (!selecting || !start) return;
+  const b = L.latLngBounds(start, e.latlng);
+  rect.setBounds(b);
+  const a = areaInfo(b), box = $('sizebox');
+  box.style.display = 'block';
+  box.style.left = (e.containerPoint.x + 14) + 'px'; box.style.top = (e.containerPoint.y + 14) + 'px';
+  box.textContent = `${(a.w / 1000).toFixed(2)} × ${(a.h / 1000).toFixed(2)} km` + (a.tooBig ? `  — too large (max ~${a.maxKm.toFixed(1)} km)` : '');
+  box.style.background = a.tooBig ? 'rgba(164,56,11,.9)' : 'rgba(0,0,0,.75)';
+});
+map.on('mouseup', e => {
+  if (!selecting || !start) return;
+  const b = L.latLngBounds(start, e.latlng);
+  endSelect(false);
+  const a = areaInfo(b);
+  if (a.tooBig) { setStatus(`That area is too large to count at full resolution: keep it under about ${a.maxKm.toFixed(1)} × ${a.maxKm.toFixed(1)} km.`, true); return; }
+  if (a.w < 40 || a.h < 40) { setStatus('That area is too small: drag a larger rectangle.', true); map.removeLayer(rect); rect = null; return; }
+  countArea(b);
+});
+
+async function countArea(b) {
+  busy = true; $('select').disabled = true; results.clearLayers();
+  setStatus('Downloading the satellite image of this area and counting ships…');
+  const fd = new FormData();
+  fd.append('south', b.getSouth()); fd.append('west', b.getWest());
+  fd.append('north', b.getNorth()); fd.append('east', b.getEast());
+  fd.append('model', $('model').value);
+  fd.append('min_length_m', $('minlen').value || '0');
+  fd.append('long_ships', $('longships').checked);
+  fd.append('verify_ships', $('verify').checked);
+  const t0 = performance.now();
+  try {
+    const r = await fetch('/api/count_area', { method: 'POST', body: fd });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail || r.statusText);
+    show(j, (performance.now() - t0) / 1000);
+    setStatus(`Done: ${j.count} ship${j.count === 1 ? '' : 's'} in this area. Click a box for its length.`);
+  } catch (err) {
+    setStatus('Could not count this area: ' + err.message, true);
+  } finally { busy = false; $('select').disabled = false; }
+}
+
+function show(j, secs) {
+  const a = j.area;
+  $('out').style.display = 'block';
+  $('count').textContent = j.count;
+  $('countlabel').textContent = j.mini_boat_filter ? `ships and boats of ${j.min_length_m} m or longer` : 'ships counted';
+  $('nlarge').textContent = j.count_large ?? '–';
+  $('nmed').textContent = j.count_medium ?? '–';
+  $('nmini').textContent = j.count_mini_not_counted ?? '–';
+  $('gsd').textContent = a.gsd_m.toFixed(2);
+  $('areakm').textContent = `${a.width_km.toFixed(2)} × ${a.height_km.toFixed(2)}`;
+  const act = j.activity || {};
+  $('pai').textContent = act.ships_per_km2 ?? '–';
+  $('pail').textContent = act.large_ships_per_km2 ?? '–';
+  $('time').textContent = secs.toFixed(1);
+  const e = j.expected_error_no_mini || j.expected_error;
+  $('acc').innerHTML = e ? `<b>How accurate?</b> On ${e.scenes} held-out test images this model's count was off by <b>${e.mae} ships per image</b> on average. ` +
+    `Satellite images from other sources than the training data (DOTA) can have more errors: trucks, cranes or containers on quays are sometimes counted, and boats in shadow or haze missed.` : '';
+  $('ann').href = j.annotated_url; $('csv').href = `/api/detections/${j.session}.csv`;
+  $('attr').textContent = a.attribution + '.';
+  a.polygons_latlon.forEach((poly, k) => {
+    const d = j.detections[k];
+    const counted = d.counted;
+    const large = d.size === 'large ship';
+    const notShip = (d.size || '').startsWith('not a ship');
+    const col = notShip ? '#c86eff' : !counted ? '#aaaaaa' : large ? '#ff3c3c' : '#ffd400';
+    L.polygon(poly, { color: col, weight: 2, fill: false, dashArray: counted ? null : '3 3' })
+      .bindPopup(`<b>${counted ? 'Ship #' + d.id : notShip ? 'Not a ship (double-check), not counted' : 'Mini boat (not counted)'}</b><br>` +
+                 `${d.size || ''}${d.length_m != null ? ' · ' + d.length_m + ' m long' : ''}<br>confidence ${d.conf}`)
+      .addTo(results);
+  });
+}
+$('clear').onclick = () => { results.clearLayers(); if (rect) { map.removeLayer(rect); rect = null; } $('out').style.display = 'none'; setStatus(''); };
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+val: 645 photos, 801 aircraft, 28 photos with >=3 aircraft
+
+yolo26n_640      nms=None conf=0.35 P 0.973 R 0.861 F1 0.914 | MAE 0.18 MAPE 9.3% exact 85.4% | 645 img, 801 aircraft
+yolo26n_640      nms=0.7 conf=0.35 P 0.973 R 0.861 F1 0.914 | MAE 0.18 MAPE 9.3% exact 85.4% | 645 img, 801 aircraft
+yolo26n_640      nms=0.5 conf=0.35 P 0.973 R 0.861 F1 0.914 | MAE 0.18 MAPE 9.3% exact 85.4% | 645 img, 801 aircraft
+
+yolo26n_1024     nms=None conf=0.40 P 0.881 R 0.829 F1 0.854 | MAE 0.28 MAPE 19.8% exact 75.2% | 645 img, 801 aircraft
+yolo26n_1024     nms=0.7 conf=0.40 P 0.881 R 0.829 F1 0.854 | MAE 0.28 MAPE 19.8% exact 75.2% | 645 img, 801 aircraft
+yolo26n_1024     nms=0.5 conf=0.40 P 0.881 R 0.829 F1 0.854 | MAE 0.28 MAPE 19.8% exact 75.2% | 645 img, 801 aircraft
+
+yolo26n_1280     nms=None conf=0.40 P 0.690 R 0.715 F1 0.702 | MAE 0.45 MAPE 37.0% exact 59.8% | 645 img, 801 aircraft
+yolo26n_1280     nms=0.7 conf=0.40 P 0.690 R 0.715 F1 0.702 | MAE 0.45 MAPE 37.0% exact 59.8% | 645 img, 801 aircraft
+yolo26n_1280     nms=0.5 conf=0.40 P 0.690 R 0.715 F1 0.702 | MAE 0.45 MAPE 37.0% exact 59.8% | 645 img, 801 aircraft
+
+yolo26n_1600     nms=None conf=0.25 P 0.288 R 0.402 F1 0.335 | MAE 0.76 MAPE 68.8% exact 40.8% | 645 img, 801 aircraft
+yolo26n_1600     nms=0.7 conf=0.25 P 0.288 R 0.402 F1 0.335 | MAE 0.76 MAPE 68.8% exact 40.8% | 645 img, 801 aircraft
+yolo26n_1600     nms=0.5 conf=0.25 P 0.288 R 0.402 F1 0.335 | MAE 0.76 MAPE 68.8% exact 40.8% | 645 img, 801 aircraft
+
+yolo26s_640      nms=None conf=0.35 P 0.952 R 0.908 F1 0.929 | MAE 0.14 MAPE 8.4% exact 88.1% | 645 img, 801 aircraft
+yolo26s_640      nms=0.7 conf=0.35 P 0.952 R 0.908 F1 0.929 | MAE 0.14 MAPE 8.4% exact 88.1% | 645 img, 801 aircraft
+yolo26s_640      nms=0.5 conf=0.35 P 0.952 R 0.908 F1 0.929 | MAE 0.14 MAPE 8.4% exact 88.1% | 645 img, 801 aircraft
+
+yolo26s_1024     nms=None conf=0.35 P 0.845 R 0.898 F1 0.870 | MAE 0.26 MAPE 20.8% exact 76.1% | 645 img, 801 aircraft
+yolo26s_1024     nms=0.7 conf=0.35 P 0.845 R 0.898 F1 0.870 | MAE 0.26 MAPE 20.8% exact 76.1% | 645 img, 801 aircraft
+yolo26s_1024     nms=0.5 conf=0.35 P 0.846 R 0.898 F1 0.871 | MAE 0.26 MAPE 20.6% exact 76.3% | 645 img, 801 aircraft
+
+yolo26s_1280     nms=None conf=0.45 P 0.600 R 0.647 F1 0.622 | MAE 0.43 MAPE 36.4% exact 60.8% | 645 img, 801 aircraft
+yolo26s_1280     nms=0.7 conf=0.45 P 0.600 R 0.647 F1 0.622 | MAE 0.43 MAPE 36.4% exact 60.8% | 645 img, 801 aircraft
+yolo26s_1280     nms=0.5 conf=0.45 P 0.600 R 0.647 F1 0.622 | MAE 0.43 MAPE 36.4% exact 60.8% | 645 img, 801 aircraft
+
+yolo26s_1600     nms=None conf=0.30 P 0.201 R 0.276 F1 0.233 | MAE 0.76 MAPE 68.9% exact 43.4% | 645 img, 801 aircraft
+yolo26s_1600     nms=0.7 conf=0.30 P 0.201 R 0.276 F1 0.233 | MAE 0.76 MAPE 68.9% exact 43.4% | 645 img, 801 aircraft
+yolo26s_1600     nms=0.5 conf=0.30 P 0.201 R 0.276 F1 0.233 | MAE 0.76 MAPE 68.9% exact 43.4% | 645 img, 801 aircraft
+
+yolo26m_640      nms=None conf=0.50 P 0.977 R 0.893 F1 0.933 | MAE 0.14 MAPE 7.6% exact 88.2% | 645 img, 801 aircraft
+yolo26m_640      nms=0.7 conf=0.50 P 0.977 R 0.893 F1 0.933 | MAE 0.14 MAPE 7.6% exact 88.2% | 645 img, 801 aircraft
+yolo26m_640      nms=0.5 conf=0.50 P 0.977 R 0.893 F1 0.933 | MAE 0.14 MAPE 7.6% exact 88.2% | 645 img, 801 aircraft
+
+yolo26m_1024     nms=None conf=0.35 P 0.814 R 0.909 F1 0.859 | MAE 0.30 MAPE 25.4% exact 71.9% | 645 img, 801 aircraft
+yolo26m_1024     nms=0.7 conf=0.35 P 0.814 R 0.909 F1 0.859 | MAE 0.30 MAPE 25.4% exact 71.9% | 645 img, 801 aircraft
+yolo26m_1024     nms=0.5 conf=0.35 P 0.814 R 0.909 F1 0.859 | MAE 0.30 MAPE 25.4% exact 71.9% | 645 img, 801 aircraft
+
+yolo26m_1280     nms=None conf=0.30 P 0.444 R 0.628 F1 0.520 | MAE 0.66 MAPE 60.2% exact 45.0% | 645 img, 801 aircraft
+yolo26m_1280     nms=0.7 conf=0.30 P 0.444 R 0.628 F1 0.520 | MAE 0.66 MAPE 60.2% exact 45.0% | 645 img, 801 aircraft
+yolo26m_1280     nms=0.5 conf=0.30 P 0.444 R 0.628 F1 0.520 | MAE 0.66 MAPE 60.1% exact 45.0% | 645 img, 801 aircraft
+
+yolo26m_1600     nms=None conf=0.35 P 0.159 R 0.221 F1 0.185 | MAE 0.83 MAPE 74.7% exact 41.7% | 645 img, 801 aircraft
+yolo26m_1600     nms=0.7 conf=0.35 P 0.159 R 0.221 F1 0.185 | MAE 0.83 MAPE 74.7% exact 41.7% | 645 img, 801 aircraft
+yolo26m_1600     nms=0.5 conf=0.35 P 0.159 R 0.221 F1 0.185 | MAE 0.83 MAPE 74.7% exact 41.7% | 645 img, 801 aircraft
+
+yolo26l_640      nms=None conf=0.45 P 0.965 R 0.919 F1 0.941 | MAE 0.12 MAPE 7.4% exact 89.1% | 645 img, 801 aircraft
+yolo26l_640      nms=0.7 conf=0.45 P 0.965 R 0.919 F1 0.941 | MAE 0.12 MAPE 7.4% exact 89.1% | 645 img, 801 aircraft
+yolo26l_640      nms=0.5 conf=0.45 P 0.965 R 0.919 F1 0.941 | MAE 0.12 MAPE 7.4% exact 89.1% | 645 img, 801 aircraft
+
+yolo26l_1024     nms=None conf=0.60 P 0.901 R 0.860 F1 0.880 | MAE 0.26 MAPE 17.6% exact 77.4% | 645 img, 801 aircraft
+yolo26l_1024     nms=0.7 conf=0.60 P 0.901 R 0.860 F1 0.880 | MAE 0.26 MAPE 17.6% exact 77.4% | 645 img, 801 aircraft
+yolo26l_1024     nms=0.5 conf=0.60 P 0.901 R 0.860 F1 0.880 | MAE 0.26 MAPE 17.6% exact 77.4% | 645 img, 801 aircraft
+
+yolo26l_1280     nms=None conf=0.35 P 0.539 R 0.645 F1 0.587 | MAE 0.40 MAPE 35.7% exact 64.2% | 645 img, 801 aircraft
+yolo26l_1280     nms=0.7 conf=0.35 P 0.539 R 0.645 F1 0.587 | MAE 0.40 MAPE 35.7% exact 64.2% | 645 img, 801 aircraft
+yolo26l_1280     nms=0.5 conf=0.35 P 0.539 R 0.645 F1 0.587 | MAE 0.40 MAPE 35.7% exact 64.2% | 645 img, 801 aircraft
+
+yolo26l_1600     nms=None conf=0.35 P 0.213 R 0.263 F1 0.236 | MAE 0.56 MAPE 49.0% exact 55.7% | 645 img, 801 aircraft
+yolo26l_1600     nms=0.7 conf=0.35 P 0.213 R 0.263 F1 0.236 | MAE 0.56 MAPE 49.0% exact 55.7% | 645 img, 801 aircraft
+yolo26l_1600     nms=0.5 conf=0.35 P 0.213 R 0.263 F1 0.236 | MAE 0.56 MAPE 49.0% exact 55.7% | 645 img, 801 aircraft
+
+yolo26x_640      nms=None conf=0.50 P 0.965 R 0.921 F1 0.943 | MAE 0.11 MAPE 7.1% exact 90.1% | 645 img, 801 aircraft
+yolo26x_640      nms=0.7 conf=0.50 P 0.965 R 0.921 F1 0.943 | MAE 0.11 MAPE 7.1% exact 90.1% | 645 img, 801 aircraft
+yolo26x_640      nms=0.5 conf=0.50 P 0.965 R 0.921 F1 0.943 | MAE 0.11 MAPE 7.1% exact 90.1% | 645 img, 801 aircraft
+
+yolo26x_1024     nms=None conf=0.55 P 0.825 R 0.899 F1 0.860 | MAE 0.29 MAPE 24.3% exact 72.1% | 645 img, 801 aircraft
+yolo26x_1024     nms=0.7 conf=0.55 P 0.825 R 0.899 F1 0.860 | MAE 0.29 MAPE 24.3% exact 72.1% | 645 img, 801 aircraft
+yolo26x_1024     nms=0.5 conf=0.55 P 0.825 R 0.899 F1 0.860 | MAE 0.29 MAPE 24.3% exact 72.1% | 645 img, 801 aircraft
+
+yolo26x_1280     nms=None conf=0.40 P 0.462 R 0.620 F1 0.530 | MAE 0.55 MAPE 50.3% exact 51.9% | 645 img, 801 aircraft
+yolo26x_1280     nms=0.7 conf=0.40 P 0.462 R 0.620 F1 0.530 | MAE 0.55 MAPE 50.3% exact 51.9% | 645 img, 801 aircraft
+yolo26x_1280     nms=0.5 conf=0.40 P 0.462 R 0.620 F1 0.530 | MAE 0.55 MAPE 50.3% exact 51.9% | 645 img, 801 aircraft
+
+yolo26x_1600     nms=None conf=0.45 P 0.184 R 0.240 F1 0.208 | MAE 0.67 MAPE 60.6% exact 45.0% | 645 img, 801 aircraft
+yolo26x_1600     nms=0.7 conf=0.45 P 0.184 R 0.240 F1 0.208 | MAE 0.67 MAPE 60.6% exact 45.0% | 645 img, 801 aircraft
+yolo26x_1600     nms=0.5 conf=0.45 P 0.184 R 0.240 F1 0.208 | MAE 0.67 MAPE 60.6% exact 45.0% | 645 img, 801 aircraft
+SELECTED {'rule': 'lowest val count MAE (ties: higher F1); threshold = max F1 on val', 'size': 'x', 'imgsz': 640, 'extra_nms': None, 'conf': 0.5, 'weights': 'weights/pretrained/yolo26x.pt', 'chosen_at': '2026-12-04 19:26'}
+val yolo26x_640 P 0.965 R 0.921 F1 0.943 | MAE 0.11 MAPE 7.1% exact 90.1% | 645 img, 801 aircraft mAP50 0.967 mAP50-95 0.894
+  >=3 aircraft: P 0.964 R 0.786 F1 0.866 | MAE 0.75 MAPE 20.4% exact 46.4% | 28 img, 103 aircraft

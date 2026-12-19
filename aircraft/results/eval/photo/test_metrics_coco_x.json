@@ -1,0 +1,61 @@
+{
+ "selection": {
+  "rule": "lowest val count MAE (ties: higher F1); threshold = max F1 on val",
+  "size": "x",
+  "imgsz": 640,
+  "fuse_iou": null,
+  "max_px": null,
+  "extra_nms": null,
+  "conf": 0.5,
+  "val_MAE": 0.11162790697674418,
+  "val_F1": 0.9425287356321839,
+  "weights": "weights/pretrained/yolo26x.pt",
+  "chosen_at": "2026-12-04 19:35"
+ },
+ "all": {
+  "conf": 0.5,
+  "extra_nms": null,
+  "images": 2063,
+  "gt_objects": 2517,
+  "pred_objects": 2366,
+  "TP@0.5": 2280,
+  "precision": 0.9636517328825022,
+  "recall": 0.9058402860548271,
+  "F1": 0.9338521400778211,
+  "counting": {
+   "MAE": 0.13330101793504606,
+   "RMSE": 0.4397813760829284,
+   "MAPE_%": 8.215235241410713,
+   "exact_count_acc_%": 88.89966068831798,
+   "within_10pct_acc_%": 88.94813378574891,
+   "mean_signed_error": -0.07319437712069801,
+   "total_pred": 2366,
+   "total_gt": 2517
+  },
+  "median_model_ms": 230.1,
+  "mAP50": 0.9608332804508104,
+  "mAP50_95": 0.8860980810105842
+ },
+ "ge3": {
+  "conf": 0.5,
+  "extra_nms": null,
+  "images": 89,
+  "gt_objects": 313,
+  "pred_objects": 227,
+  "TP@0.5": 218,
+  "precision": 0.960352422907489,
+  "recall": 0.6964856230031949,
+  "F1": 0.8074074074074075,
+  "counting": {
+   "MAE": 1.0337078651685394,
+   "RMSE": 1.4611062455119948,
+   "MAPE_%": 29.191351719441606,
+   "exact_count_acc_%": 37.07865168539326,
+   "within_10pct_acc_%": 38.20224719101123,
+   "mean_signed_error": -0.9662921348314607,
+   "total_pred": 227,
+   "total_gt": 313
+  },
+  "median_model_ms": 180.9
+ }
+}

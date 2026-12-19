@@ -1,0 +1,16 @@
+{
+ "what": "Website map section: count in a box drawn over the LAX terminals (POST /api/map_count, model b0_hbb, calibrated threshold 0.55)",
+ "count": 50,
+ "box_size_m": [
+  1435,
+  1035
+ ],
+ "m_per_px": 0.3,
+ "image_px": [
+  4783,
+  3450
+ ],
+ "imagery": "USGS The National Map USGSNAIPPlus image service (USDA NAIP + partner orthoimagery), public domain; acquisition date not given by the service",
+ "fetched": "2026-12-05",
+ "ground_truth": "none (not hand-counted): demonstration only, not a measured result"
+}

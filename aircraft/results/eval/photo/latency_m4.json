@@ -1,0 +1,18 @@
+{
+ "x_640": {
+  "median_ms": 96.87629155814648,
+  "p90_ms": 108.51511238142848
+ },
+ "x_640+1280": {
+  "median_ms": 438.79891699180007,
+  "p90_ms": 490.2407882036641,
+  "photos": 100,
+  "weights": "weights/pretrained/yolo26x.pt"
+ },
+ "ftx_640": {
+  "median_ms": 95.32433352433145,
+  "p90_ms": 104.37726292293519,
+  "photos": 100,
+  "weights": "runs/photo_ft_x/weights/best.pt"
+ }
+}

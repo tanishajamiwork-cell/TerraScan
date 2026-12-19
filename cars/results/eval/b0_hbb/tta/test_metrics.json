@@ -1,0 +1,92 @@
+{
+  "conf": 0.35,
+  "geometry": "hbb",
+  "border_mode": "fallback",
+  "scenes": 165,
+  "counting_cars": {
+    "scenes": 165,
+    "MAE": 24.26060606060606,
+    "RMSE": 112.16024791396109,
+    "MAPE_%": 193.00957911016755,
+    "exact_count_acc_%": 14.545454545454545,
+    "within_10pct_acc_%": 31.61764705882353,
+    "mean_signed_error": 19.46060606060606,
+    "total_pred": 8649,
+    "total_gt": 5438,
+    "total_error_%": 59.04744391320338
+  },
+  "counting_cars_dense_ge50": {
+    "scenes": 27,
+    "MAE": 19.925925925925927,
+    "RMSE": 30.335164779875882,
+    "MAPE_%": 23.069469705123044,
+    "exact_count_acc_%": 3.7037037037037033,
+    "within_10pct_acc_%": 48.148148148148145,
+    "mean_signed_error": 4.074074074074074,
+    "total_pred": 3739,
+    "total_gt": 3629,
+    "total_error_%": 3.031138054560485
+  },
+  "counting_vehicles": {
+    "scenes": 165,
+    "MAE": 27.945454545454545,
+    "RMSE": 118.30753453298199,
+    "MAPE_%": 149.9053846858565,
+    "exact_count_acc_%": 4.242424242424243,
+    "within_10pct_acc_%": 33.33333333333333,
+    "mean_signed_error": 17.4,
+    "total_pred": 12696,
+    "total_gt": 9825,
+    "total_error_%": 29.22137404580153
+  },
+  "gt_cars": 5438,
+  "pred_cars": 8649,
+  "TP@0.5": 4692,
+  "precision": 0.5424904613250087,
+  "recall": 0.8628172122103714,
+  "F1": 0.666146092141691,
+  "vehicles_agnostic": {
+    "precision": 0.6508349086326402,
+    "recall": 0.8410178117048346,
+    "F1": 0.7338040051507482
+  },
+  "recall_by_size": {
+    "<24 px": [
+      0.6686291000841043,
+      1189
+    ],
+    "24-40 px": [
+      0.9429254955570745,
+      2926
+    ],
+    ">=40 px": [
+      0.8601662887377173,
+      1323
+    ]
+  },
+  "mAP50": 0.7731942924362027,
+  "mAP50_95": 0.46724340864277697,
+  "timing": {
+    "device": "mps",
+    "machine": "macOS-15.5-arm64-arm-64bit",
+    "processor": "arm",
+    "wall_s": 372.9,
+    "inference_conf_floor": 0.04,
+    "tta": true,
+    "tile": 1024,
+    "overlap": 256,
+    "batch": 4,
+    "weights": "runs/b0_hbb/weights/best.pt",
+    "input_scale": 1.0,
+    "agnostic_topk": true,
+    "max_det": 1000,
+    "mean_scene_total_ms": 2246.707272727273,
+    "mean_model_ms_per_tile": 264.1493056583408,
+    "tiles": 1405
+  },
+  "run": "b0_hbb",
+  "split": "test",
+  "variant": "tta",
+  "tta": true,
+  "input_scale": 1.0
+}

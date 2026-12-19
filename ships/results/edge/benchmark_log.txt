@@ -1,0 +1,21 @@
+pytorch_fp32_mps       5.9 MB  median    19.9 ms    50.3 FPS  RSS    703 MB
+pytorch_fp16_mps       5.9 MB  median    16.8 ms    59.6 FPS  RSS    748 MB
+pytorch_fp32_cpu       5.9 MB  median   102.0 ms     9.8 FPS  RSS   1138 MB
+coreml_fp32           10.3 MB  median    81.7 ms    12.2 FPS  RSS   1084 MB
+coreml_fp16            5.3 MB  median    21.1 ms    47.3 FPS  RSS   1031 MB
+coreml_w8a16           2.8 MB  median    20.6 ms    48.5 FPS  RSS   1062 MB
+onnx_fp32_cpu         10.2 MB  median    59.5 ms    16.8 FPS  RSS   1190 MB
+onnx_int8_cpu          3.2 MB  median    53.4 ms    18.7 FPS  RSS   1076 MB
+pytorch_fp32_mps      21.6 MB  median    48.4 ms    20.7 FPS  RSS    801 MB
+pytorch_fp16_mps      21.6 MB  median    38.5 ms    26.0 FPS  RSS    819 MB
+pytorch_fp32_cpu      21.6 MB  median   205.3 ms     4.9 FPS  RSS   1226 MB
+coreml_fp32           39.5 MB  median   179.8 ms     5.6 FPS  RSS   1151 MB
+coreml_fp16           19.9 MB  median    23.9 ms    41.9 FPS  RSS   1026 MB
+coreml_w8a16          10.1 MB  median    23.3 ms    43.0 FPS  RSS   1083 MB
+onnx_fp32_cpu         39.4 MB  median   137.3 ms     7.3 FPS  RSS   1445 MB
+onnx_int8_cpu         10.6 MB  median   107.5 ms     9.3 FPS  RSS   1374 MB
+  "fp16_gflops": 2818.639517768311,
+  "bandwidth_gbs": 98.0832844734299,
+  "ridge_point_flop_per_byte_fp32": 26.060776705463383
+}
+saved results/edge/roofline_m4.json

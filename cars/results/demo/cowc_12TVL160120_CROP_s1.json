@@ -1,0 +1,315 @@
+{
+ "session": "7e7c99674c74",
+ "model": "e0_n_obb",
+ "filename": "12TVL160120_CROP_s1.png",
+ "conf": 0.5,
+ "count": 9,
+ "count_large_vehicles": 0,
+ "count_all_vehicles": 9,
+ "image": {
+  "width": 2048,
+  "height": 2048
+ },
+ "tiles": 9,
+ "oriented": true,
+ "image_kind": "satellite",
+ "input_scale": 1.0,
+ "timing_ms": {
+  "decode": 58.3,
+  "model": 217.9,
+  "tiling_and_model_total": 218.2,
+  "merge": 0.9,
+  "draw": 9.4,
+  "end_to_end_first_run": 286.8
+ },
+ "device": "mps",
+ "border_restored": 0,
+ "tta": false,
+ "default_conf": 0.5,
+ "is_default_threshold": true,
+ "expected_error": {
+  "on": "held-out DOTA test scenes",
+  "scenes": 165,
+  "mae": 18.86,
+  "mape_pct": 69.5,
+  "exact_pct": 22.4,
+  "within10_pct": 32.4,
+  "recall": 0.835,
+  "precision": 0.611
+ },
+ "expected_error_dense": {
+  "on": "dense test car parks (50+ cars)",
+  "scenes": 27,
+  "mae": 23.22,
+  "mape_pct": 24.3,
+  "exact_pct": 3.7,
+  "within10_pct": 29.6
+ },
+ "expected_error_cowc": {
+  "on": "external COWC car parks (Utah, never trained on)",
+  "scenes": 21,
+  "mae": 49.33,
+  "mape_pct": 27.3,
+  "exact_pct": 0.0,
+  "within10_pct": 9.5
+ },
+ "expected_error_kind": null,
+ "model_description": "YOLO26n, oriented boxes (edge)",
+ "detections": [
+  {
+   "id": 1,
+   "cls": 0,
+   "class": "car",
+   "conf": 0.8026,
+   "polygon": [
+    [
+     990.1,
+     89.2
+    ],
+    [
+     1002.8,
+     57.6
+    ],
+    [
+     988.1,
+     51.7
+    ],
+    [
+     975.4,
+     83.3
+    ]
+   ],
+   "center": [
+    989.1,
+    70.5
+   ]
+  },
+  {
+   "id": 2,
+   "cls": 0,
+   "class": "car",
+   "conf": 0.7905,
+   "polygon": [
+    [
+     144.8,
+     835.2
+    ],
+    [
+     146.6,
+     820.3
+    ],
+    [
+     114.8,
+     816.7
+    ],
+    [
+     113.1,
+     831.6
+    ]
+   ],
+   "center": [
+    129.8,
+    826.0
+   ]
+  },
+  {
+   "id": 3,
+   "cls": 0,
+   "class": "car",
+   "conf": 0.7782,
+   "polygon": [
+    [
+     1125.4,
+     989.5
+    ],
+    [
+     1125.9,
+     973.5
+    ],
+    [
+     1090.1,
+     972.4
+    ],
+    [
+     1089.6,
+     988.5
+    ]
+   ],
+   "center": [
+    1107.7,
+    981.0
+   ]
+  },
+  {
+   "id": 4,
+   "cls": 0,
+   "class": "car",
+   "conf": 0.7338,
+   "polygon": [
+    [
+     354.7,
+     986.7
+    ],
+    [
+     355.6,
+     971.0
+    ],
+    [
+     319.6,
+     969.0
+    ],
+    [
+     318.7,
+     984.8
+    ]
+   ],
+   "center": [
+    337.1,
+    977.9
+   ]
+  },
+  {
+   "id": 5,
+   "cls": 0,
+   "class": "car",
+   "conf": 0.713,
+   "polygon": [
+    [
+     1537.4,
+     911.9
+    ],
+    [
+     1537.5,
+     895.8
+    ],
+    [
+     1501.7,
+     895.4
+    ],
+    [
+     1501.6,
+     911.5
+    ]
+   ],
+   "center": [
+    1519.6,
+    903.6
+   ]
+  },
+  {
+   "id": 6,
+   "cls": 0,
+   "class": "car",
+   "conf": 0.654,
+   "polygon": [
+    [
+     1974.3,
+     1198.6
+    ],
+    [
+     1973.8,
+     1183.9
+    ],
+    [
+     1941.5,
+     1184.8
+    ],
+    [
+     1942.0,
+     1199.5
+    ]
+   ],
+   "center": [
+    1957.9,
+    1191.7
+   ]
+  },
+  {
+   "id": 7,
+   "cls": 0,
+   "class": "car",
+   "conf": 0.6171,
+   "polygon": [
+    [
+     1654.7,
+     1019.7
+    ],
+    [
+     1654.6,
+     1003.2
+    ],
+    [
+     1620.1,
+     1003.4
+    ],
+    [
+     1620.2,
+     1019.9
+    ]
+   ],
+   "center": [
+    1637.4,
+    1011.5
+   ]
+  },
+  {
+   "id": 8,
+   "cls": 0,
+   "class": "car",
+   "conf": 0.5923,
+   "polygon": [
+    [
+     1311.9,
+     1014.8
+    ],
+    [
+     1310.2,
+     999.1
+    ],
+    [
+     1274.8,
+     1002.8
+    ],
+    [
+     1276.4,
+     1018.5
+    ]
+   ],
+   "center": [
+    1293.3,
+    1008.8
+   ]
+  },
+  {
+   "id": 9,
+   "cls": 0,
+   "class": "car",
+   "conf": 0.5591,
+   "polygon": [
+    [
+     925.5,
+     984.6
+    ],
+    [
+     926.1,
+     968.5
+    ],
+    [
+     887.9,
+     967.1
+    ],
+    [
+     887.3,
+     983.1
+    ]
+   ],
+   "center": [
+    906.7,
+    975.8
+   ]
+  }
+ ],
+ "annotated_url": "/api/annotated/7e7c99674c74.jpg?c=0.5",
+ "ground_truth_car_count": 10,
+ "note": "external COWC (Utah), quietest scene, never trained on"
+}

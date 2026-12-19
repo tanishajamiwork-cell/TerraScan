@@ -1,0 +1,21 @@
+# Top-level dependencies (exact versions used for every result: requirements.lock.txt)
+torch==2.15.0
+torchvision
+ultralytics==8.4.226
+opencv-python
+numpy
+shapely
+pandas
+matplotlib
+ImageHash
+fastapi
+uvicorn
+python-multipart
+coremltools==9.0          # Core ML export (macOS)
+onnx
+onnxruntime
+onnxslim
+scikit-learn              # Core ML 8-bit palettization
+ultralytics-thop
+pytest
+kaggle==2.2.5             # only for pushing training runs

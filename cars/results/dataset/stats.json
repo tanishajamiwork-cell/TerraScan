@@ -1,0 +1,98 @@
+{
+  "train": {
+    "scenes": 556,
+    "cars": 22402,
+    "large_vehicles": 14668,
+    "car_length_px_p5_p50_p95": [
+      18.0,
+      36.1,
+      47.0
+    ],
+    "car_share_lt16px": 0.03,
+    "car_share_lt32px": 0.312,
+    "large_vehicle_length_px_p5_p50_p95": [
+      31.0,
+      61.7,
+      144.1
+    ],
+    "cars_per_scene_median_max": [
+      10.0,
+      945
+    ],
+    "scenes_with_50plus_cars": 116,
+    "gsd_m_per_px_p5_p50_p95": [
+      0.114,
+      0.134,
+      0.656
+    ],
+    "scenes_with_gsd": 551
+  },
+  "val": {
+    "scenes": 88,
+    "cars": 3724,
+    "large_vehicles": 2301,
+    "car_length_px_p5_p50_p95": [
+      16.0,
+      37.4,
+      47.4
+    ],
+    "car_share_lt16px": 0.05,
+    "car_share_lt32px": 0.245,
+    "large_vehicle_length_px_p5_p50_p95": [
+      33.6,
+      79.2,
+      157.4
+    ],
+    "cars_per_scene_median_max": [
+      17.0,
+      407
+    ],
+    "scenes_with_50plus_cars": 19,
+    "gsd_m_per_px_p5_p50_p95": [
+      0.108,
+      0.133,
+      0.542
+    ],
+    "scenes_with_gsd": 87
+  },
+  "test": {
+    "scenes": 165,
+    "cars": 5438,
+    "large_vehicles": 4387,
+    "car_length_px_p5_p50_p95": [
+      18.0,
+      35.1,
+      46.6
+    ],
+    "car_share_lt16px": 0.013,
+    "car_share_lt32px": 0.347,
+    "large_vehicle_length_px_p5_p50_p95": [
+      33.3,
+      68.2,
+      140.7
+    ],
+    "cars_per_scene_median_max": [
+      12.0,
+      1246
+    ],
+    "scenes_with_50plus_cars": 27,
+    "gsd_m_per_px_p5_p50_p95": [
+      0.111,
+      0.134,
+      0.395
+    ],
+    "scenes_with_gsd": 164
+  },
+  "cowc_test_external": {
+    "scenes": 21,
+    "cars": 4084,
+    "cars_per_scene_min_median_max": [
+      10,
+      51.0,
+      881
+    ],
+    "gsd_m_per_px": 0.15,
+    "image_px": "2048 x 2048",
+    "annotation": "count per scene only"
+  }
+}

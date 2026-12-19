@@ -1,0 +1,18 @@
+{
+  "machine": "arm64",
+  "processor": "arm",
+  "torch": "2.15.0",
+  "devices": {
+    "cpu": {
+      "fp32_gflops": 1491.3433529702304,
+      "bandwidth_gbs": 101.42024362155408,
+      "ridge_point_flop_per_byte_fp32": 14.704592492748523
+    },
+    "mps": {
+      "fp32_gflops": 2583.6633842311735,
+      "fp16_gflops": 2837.178943686725,
+      "bandwidth_gbs": 96.5232769575308,
+      "ridge_point_flop_per_byte_fp32": 26.7672572427059
+    }
+  }
+}

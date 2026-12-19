@@ -1,0 +1,61 @@
+{
+ "session": "094d1c7c5c2f",
+ "model": "yolo26x_ft_openimages",
+ "filename": "a2b0e2726b144792.jpg",
+ "conf": 0.55,
+ "count": 0,
+ "image": {
+  "width": 1024,
+  "height": 875
+ },
+ "tiles": 1,
+ "oriented": false,
+ "timing_ms": {
+  "decode": 1.4,
+  "routing": 70.1,
+  "model": 122.9,
+  "tiling_and_model_total": 122.9,
+  "merge": 0.0,
+  "draw": 2.3,
+  "end_to_end_first_run": 196.8
+ },
+ "device": "mps",
+ "border_restored": 0,
+ "tta": false,
+ "default_conf": 0.55,
+ "is_default_threshold": true,
+ "route": {
+  "type": "photo",
+  "auto": true,
+  "p_photo": 0.9949,
+  "ms": 70.1,
+  "rule": "band_0.4",
+  "counts": null
+ },
+ "expected_error": {
+  "on": "held-out Open Images test photos",
+  "scenes": 2063,
+  "mae": 0.11,
+  "mape_pct": 6.2,
+  "exact_pct": 91.3,
+  "within10_pct": 91.3,
+  "recall": 0.93,
+  "precision": 0.962,
+  "ge3": {
+   "scenes": 89,
+   "mae": 0.93,
+   "mape_pct": 25.8,
+   "recall": 0.706
+  }
+ },
+ "model_description": "YOLO26x (COCO-pretrained, fine-tuned on Open Images airplane photos) at 640 px",
+ "detections": [],
+ "annotated_url": "/api/annotated/094d1c7c5c2f.jpg?c=0.55",
+ "ground_truth_count": 6,
+ "note": "known failure case: busy camera photo, distant / hidden aircraft missed",
+ "attribution": {
+  "author": "nnenn",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/nnenn/3067685611"
+ }
+}

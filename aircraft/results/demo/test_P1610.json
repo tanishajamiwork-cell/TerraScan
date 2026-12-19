@@ -1,0 +1,50 @@
+{
+ "session": "6e8ba87f0f14",
+ "model": "b0_hbb",
+ "filename": "P1610.jpg",
+ "conf": 0.55,
+ "count": 0,
+ "image": {
+  "width": 4000,
+  "height": 4000
+ },
+ "tiles": 25,
+ "oriented": false,
+ "timing_ms": {
+  "decode": 23.9,
+  "routing": 69.4,
+  "model": 1188.9,
+  "tiling_and_model_total": 1189.1,
+  "merge": 0.0,
+  "draw": 25.2,
+  "end_to_end_first_run": 1307.5
+ },
+ "device": "mps",
+ "border_restored": 0,
+ "tta": false,
+ "default_conf": 0.55,
+ "is_default_threshold": true,
+ "route": {
+  "type": "satellite",
+  "auto": true,
+  "p_photo": 0.0279,
+  "ms": 69.4,
+  "rule": "band_0.4",
+  "counts": null
+ },
+ "expected_error": {
+  "on": "held-out test scenes",
+  "scenes": 70,
+  "mae": 3.2,
+  "mape_pct": 12.6,
+  "exact_pct": 50.0,
+  "within10_pct": 68.6,
+  "recall": 0.934,
+  "precision": 0.953
+ },
+ "model_description": "YOLO26s, horizontal boxes",
+ "detections": [],
+ "annotated_url": "/api/annotated/6e8ba87f0f14.jpg?c=0.55",
+ "ground_truth_count": 31,
+ "note": "known failure case: tiny aircraft in a dark greyscale scene"
+}

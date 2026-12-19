@@ -1,0 +1,163 @@
+{
+  "m4_gpu": {
+    "fp16_peak_gflops": 2837.178943686725,
+    "bandwidth_gbs": 96.5232769575308,
+    "ridge_fp16_flop_per_byte": 29.393727949529243
+  },
+  "b1_obb": {
+    "gflops": 64.24,
+    "params_M": 10.521,
+    "weight_MB": 21.042,
+    "activation_MB": 1282.212,
+    "AI_flop_per_byte": 49.292,
+    "AI_weights_only": 3052.947,
+    "bytes_per_element": 2,
+    "attainable_gflops_gpu_fp16": 2837.179,
+    "bound_on_gpu": "compute",
+    "achieved_gflops": {
+      "pytorch_fp32_cpu": 264.5,
+      "coreml_fp32": 350.4,
+      "coreml_fp16": 3164.5,
+      "coreml_w8a16": 3231.4,
+      "onnx_fp32_cpu": 373.5,
+      "onnx_int8_cpu": 409.3
+    },
+    "achieved_gflops_note": "FLOPs / median Core ML or ONNX inference time; PyTorch-MPS excluded because its 'inference' time is measured before the asynchronous GPU work finishes",
+    "coreml_fp16_raw_predict_ms_by_compute_unit": {
+      "CPU_ONLY": 49.99,
+      "CPU_AND_GPU": 31.82,
+      "CPU_AND_NE": 10.87,
+      "ALL": 15.17
+    }
+  },
+  "b0_hbb": {
+    "gflops": 59.195,
+    "params_M": 9.949,
+    "weight_MB": 19.897,
+    "activation_MB": 1249.01,
+    "AI_flop_per_byte": 46.65,
+    "AI_weights_only": 2975.017,
+    "bytes_per_element": 2,
+    "attainable_gflops_gpu_fp16": 2837.179,
+    "bound_on_gpu": "compute",
+    "achieved_gflops": {
+      "pytorch_fp32_cpu": 329.4,
+      "coreml_fp32": 343.3,
+      "coreml_fp16": 2968.6,
+      "coreml_w8a16": 3000.2,
+      "onnx_fp32_cpu": 493.4,
+      "onnx_int8_cpu": 332.6
+    },
+    "achieved_gflops_note": "FLOPs / median Core ML or ONNX inference time; PyTorch-MPS excluded because its 'inference' time is measured before the asynchronous GPU work finishes",
+    "coreml_fp16_raw_predict_ms_by_compute_unit": {
+      "CPU_ONLY": 48.71,
+      "CPU_AND_GPU": 27.35,
+      "CPU_AND_NE": 10.33,
+      "ALL": 15.25
+    }
+  },
+  "p2_obb_p2": {
+    "gflops": 74.473,
+    "params_M": 9.959,
+    "weight_MB": 19.918,
+    "activation_MB": 2085.421,
+    "AI_flop_per_byte": 35.373,
+    "AI_weights_only": 3738.975,
+    "bytes_per_element": 2,
+    "attainable_gflops_gpu_fp16": 2837.179,
+    "bound_on_gpu": "compute",
+    "achieved_gflops": {
+      "pytorch_fp32_cpu": 194.0,
+      "coreml_fp32": 347.8,
+      "coreml_fp16": 3134.4,
+      "coreml_w8a16": 3223.9,
+      "onnx_fp32_cpu": 286.0,
+      "onnx_int8_cpu": 345.6
+    },
+    "achieved_gflops_note": "FLOPs / median Core ML or ONNX inference time; PyTorch-MPS excluded because its 'inference' time is measured before the asynchronous GPU work finishes",
+    "coreml_fp16_raw_predict_ms_by_compute_unit": {
+      "CPU_ONLY": 66.44,
+      "CPU_AND_GPU": 34.04,
+      "CPU_AND_NE": 13.92,
+      "ALL": 21.48
+    }
+  },
+  "e0_n_obb": {
+    "gflops": 17.188,
+    "params_M": 2.677,
+    "weight_MB": 5.354,
+    "activation_MB": 666.567,
+    "AI_flop_per_byte": 25.581,
+    "AI_weights_only": 3210.082,
+    "bytes_per_element": 2,
+    "attainable_gflops_gpu_fp16": 2469.13,
+    "bound_on_gpu": "memory",
+    "achieved_gflops": {
+      "pytorch_fp32_cpu": 186.2,
+      "coreml_fp32": 216.4,
+      "coreml_fp16": 1081.7,
+      "coreml_w8a16": 1092.7,
+      "onnx_fp32_cpu": 407.7,
+      "onnx_int8_cpu": 394.0
+    },
+    "achieved_gflops_note": "FLOPs / median Core ML or ONNX inference time; PyTorch-MPS excluded because its 'inference' time is measured before the asynchronous GPU work finishes",
+    "coreml_fp16_raw_predict_ms_by_compute_unit": {
+      "CPU_ONLY": 22.94,
+      "CPU_AND_GPU": 11.27,
+      "CPU_AND_NE": 5.41,
+      "ALL": 11.18
+    }
+  },
+  "p1_obb_giam": {
+    "gflops": 64.695,
+    "params_M": 11.177,
+    "weight_MB": 22.353,
+    "activation_MB": 1272.781,
+    "AI_flop_per_byte": 49.952,
+    "AI_weights_only": 2894.18,
+    "bytes_per_element": 2,
+    "attainable_gflops_gpu_fp16": 2837.179,
+    "bound_on_gpu": "compute",
+    "achieved_gflops": {
+      "pytorch_fp32_cpu": 284.4,
+      "coreml_fp32": 350.9,
+      "coreml_fp16": 2950.1,
+      "coreml_w8a16": 3010.5,
+      "onnx_fp32_cpu": 488.8,
+      "onnx_int8_cpu": 469.8
+    },
+    "achieved_gflops_note": "FLOPs / median Core ML or ONNX inference time; PyTorch-MPS excluded because its 'inference' time is measured before the asynchronous GPU work finishes",
+    "coreml_fp16_raw_predict_ms_by_compute_unit": {
+      "CPU_ONLY": 50.6,
+      "CPU_AND_GPU": 28.86,
+      "CPU_AND_NE": 11.88,
+      "ALL": 21.16
+    }
+  },
+  "p3_obb_p2_giam": {
+    "gflops": 74.928,
+    "params_M": 10.615,
+    "weight_MB": 21.229,
+    "activation_MB": 2075.99,
+    "AI_flop_per_byte": 35.727,
+    "AI_weights_only": 3529.423,
+    "bytes_per_element": 2,
+    "attainable_gflops_gpu_fp16": 2837.179,
+    "bound_on_gpu": "compute",
+    "achieved_gflops": {
+      "pytorch_fp32_cpu": 227.4,
+      "coreml_fp32": 375.2,
+      "coreml_fp16": 2906.4,
+      "coreml_w8a16": 2909.8,
+      "onnx_fp32_cpu": 380.5,
+      "onnx_int8_cpu": 345.4
+    },
+    "achieved_gflops_note": "FLOPs / median Core ML or ONNX inference time; PyTorch-MPS excluded because its 'inference' time is measured before the asynchronous GPU work finishes",
+    "coreml_fp16_raw_predict_ms_by_compute_unit": {
+      "CPU_ONLY": 67.75,
+      "CPU_AND_GPU": 33.68,
+      "CPU_AND_NE": 15.78,
+      "ALL": 28.07
+    }
+  }
+}

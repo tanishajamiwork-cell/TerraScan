@@ -1,0 +1,138 @@
+[
+ {
+  "epoch": 1,
+  "loss": 0.5331,
+  "holdout_acc": 0.7709,
+  "per_kind": {
+   "background": 0.967,
+   "det_fp_b1_obb": 0.16,
+   "det_fp_f1_landneg": 0.52,
+   "det_ship": 0.742,
+   "gt_neg1": 0.958,
+   "gt_neg2": 0.986,
+   "gt_neg3": 0.941,
+   "gt_neg4": 0.85,
+   "gt_neg5": 0.95,
+   "gt_ship": 0.722
+  }
+ },
+ {
+  "epoch": 2,
+  "loss": 0.4113,
+  "holdout_acc": 0.7257,
+  "per_kind": {
+   "background": 0.992,
+   "det_fp_b1_obb": 0.398,
+   "det_fp_f1_landneg": 0.703,
+   "det_ship": 0.604,
+   "gt_neg1": 0.98,
+   "gt_neg2": 0.997,
+   "gt_neg3": 0.98,
+   "gt_neg4": 0.987,
+   "gt_neg5": 0.99,
+   "gt_ship": 0.588
+  }
+ },
+ {
+  "epoch": 3,
+  "loss": 0.3133,
+  "holdout_acc": 0.7447,
+  "per_kind": {
+   "background": 0.995,
+   "det_fp_b1_obb": 0.702,
+   "det_fp_f1_landneg": 0.759,
+   "det_ship": 0.633,
+   "gt_neg1": 0.944,
+   "gt_neg2": 0.991,
+   "gt_neg3": 0.994,
+   "gt_neg4": 0.981,
+   "gt_neg5": 1.0,
+   "gt_ship": 0.606
+  }
+ },
+ {
+  "epoch": 4,
+  "loss": 0.2708,
+  "holdout_acc": 0.8053,
+  "per_kind": {
+   "background": 1.0,
+   "det_fp_b1_obb": 0.569,
+   "det_fp_f1_landneg": 0.673,
+   "det_ship": 0.739,
+   "gt_neg1": 0.961,
+   "gt_neg2": 0.991,
+   "gt_neg3": 0.978,
+   "gt_neg4": 0.984,
+   "gt_neg5": 0.98,
+   "gt_ship": 0.732
+  }
+ },
+ {
+  "epoch": 5,
+  "loss": 0.2319,
+  "holdout_acc": 0.8105,
+  "per_kind": {
+   "background": 0.996,
+   "det_fp_b1_obb": 0.464,
+   "det_fp_f1_landneg": 0.678,
+   "det_ship": 0.725,
+   "gt_neg1": 0.962,
+   "gt_neg2": 0.991,
+   "gt_neg3": 1.0,
+   "gt_neg4": 0.95,
+   "gt_neg5": 0.99,
+   "gt_ship": 0.758
+  }
+ },
+ {
+  "epoch": 6,
+  "loss": 0.1772,
+  "holdout_acc": 0.8487,
+  "per_kind": {
+   "background": 1.0,
+   "det_fp_b1_obb": 0.586,
+   "det_fp_f1_landneg": 0.647,
+   "det_ship": 0.816,
+   "gt_neg1": 0.958,
+   "gt_neg2": 0.99,
+   "gt_neg3": 0.98,
+   "gt_neg4": 0.943,
+   "gt_neg5": 0.98,
+   "gt_ship": 0.819
+  }
+ },
+ {
+  "epoch": 7,
+  "loss": 0.1767,
+  "holdout_acc": 0.8366,
+  "per_kind": {
+   "background": 0.997,
+   "det_fp_b1_obb": 0.619,
+   "det_fp_f1_landneg": 0.665,
+   "det_ship": 0.784,
+   "gt_neg1": 0.955,
+   "gt_neg2": 0.99,
+   "gt_neg3": 0.98,
+   "gt_neg4": 0.968,
+   "gt_neg5": 0.98,
+   "gt_ship": 0.795
+  }
+ },
+ {
+  "epoch": 8,
+  "loss": 0.1815,
+  "holdout_acc": 0.8467,
+  "per_kind": {
+   "background": 0.999,
+   "det_fp_b1_obb": 0.602,
+   "det_fp_f1_landneg": 0.67,
+   "det_ship": 0.786,
+   "gt_neg1": 0.969,
+   "gt_neg2": 0.99,
+   "gt_neg3": 0.98,
+   "gt_neg4": 0.961,
+   "gt_neg5": 0.99,
+   "gt_ship": 0.818
+  }
+ }
+]

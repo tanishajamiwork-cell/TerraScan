@@ -1,0 +1,56 @@
+{
+  "run": "b0_hbb",
+  "split": "test",
+  "conf": 0.55,
+  "legend": "green=TP ground truth, orange=missed, red=false positive",
+  "scenes": [
+    {
+      "scene": "P1397",
+      "gt": 469,
+      "pred": 524,
+      "TP": 469,
+      "FP": 55,
+      "FN": 0
+    },
+    {
+      "scene": "P1738",
+      "gt": 77,
+      "pred": 27,
+      "TP": 27,
+      "FP": 0,
+      "FN": 50
+    },
+    {
+      "scene": "P1610",
+      "gt": 31,
+      "pred": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 31
+    },
+    {
+      "scene": "P1398",
+      "gt": 93,
+      "pred": 103,
+      "TP": 90,
+      "FP": 13,
+      "FN": 3
+    },
+    {
+      "scene": "P1384",
+      "gt": 157,
+      "pred": 150,
+      "TP": 146,
+      "FP": 4,
+      "FN": 11
+    },
+    {
+      "scene": "P1601",
+      "gt": 21,
+      "pred": 24,
+      "TP": 15,
+      "FP": 9,
+      "FN": 6
+    }
+  ]
+}

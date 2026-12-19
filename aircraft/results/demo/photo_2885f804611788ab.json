@@ -1,0 +1,192 @@
+{
+ "session": "52a82f88a19e",
+ "model": "yolo26x_ft_openimages",
+ "filename": "2885f804611788ab.jpg",
+ "conf": 0.55,
+ "count": 5,
+ "image": {
+  "width": 1024,
+  "height": 681
+ },
+ "tiles": 1,
+ "oriented": false,
+ "timing_ms": {
+  "decode": 2.3,
+  "routing": 68.7,
+  "model": 101.8,
+  "tiling_and_model_total": 101.8,
+  "merge": 0.0,
+  "draw": 2.4,
+  "end_to_end_first_run": 175.2
+ },
+ "device": "mps",
+ "border_restored": 0,
+ "tta": false,
+ "default_conf": 0.55,
+ "is_default_threshold": true,
+ "route": {
+  "type": "photo",
+  "auto": true,
+  "p_photo": 0.9964,
+  "ms": 68.7,
+  "rule": "band_0.4",
+  "counts": null
+ },
+ "expected_error": {
+  "on": "held-out Open Images test photos",
+  "scenes": 2063,
+  "mae": 0.11,
+  "mape_pct": 6.2,
+  "exact_pct": 91.3,
+  "within10_pct": 91.3,
+  "recall": 0.93,
+  "precision": 0.962,
+  "ge3": {
+   "scenes": 89,
+   "mae": 0.93,
+   "mape_pct": 25.8,
+   "recall": 0.706
+  }
+ },
+ "model_description": "YOLO26x (COCO-pretrained, fine-tuned on Open Images airplane photos) at 640 px",
+ "detections": [
+  {
+   "id": 1,
+   "conf": 0.9593,
+   "polygon": [
+    [
+     54.2,
+     216.4
+    ],
+    [
+     959.8,
+     216.4
+    ],
+    [
+     959.8,
+     612.3
+    ],
+    [
+     54.2,
+     612.3
+    ]
+   ],
+   "center": [
+    507.0,
+    414.4
+   ]
+  },
+  {
+   "id": 2,
+   "conf": 0.7275,
+   "polygon": [
+    [
+     288.0,
+     514.0
+    ],
+    [
+     460.6,
+     514.0
+    ],
+    [
+     460.6,
+     582.2
+    ],
+    [
+     288.0,
+     582.2
+    ]
+   ],
+   "center": [
+    374.3,
+    548.1
+   ]
+  },
+  {
+   "id": 3,
+   "conf": 0.5897,
+   "polygon": [
+    [
+     43.8,
+     526.6
+    ],
+    [
+     159.5,
+     526.6
+    ],
+    [
+     159.5,
+     576.0
+    ],
+    [
+     43.8,
+     576.0
+    ]
+   ],
+   "center": [
+    101.6,
+    551.3
+   ]
+  },
+  {
+   "id": 4,
+   "conf": 0.5794,
+   "polygon": [
+    [
+     0.7,
+     556.4
+    ],
+    [
+     96.6,
+     556.4
+    ],
+    [
+     96.6,
+     587.1
+    ],
+    [
+     0.7,
+     587.1
+    ]
+   ],
+   "center": [
+    48.6,
+    571.7
+   ]
+  },
+  {
+   "id": 5,
+   "conf": 0.5774,
+   "polygon": [
+    [
+     130.6,
+     521.9
+    ],
+    [
+     235.3,
+     521.9
+    ],
+    [
+     235.3,
+     580.3
+    ],
+    [
+     130.6,
+     580.3
+    ]
+   ],
+   "center": [
+    183.0,
+    551.1
+   ]
+  }
+ ],
+ "annotated_url": "/api/annotated/52a82f88a19e.jpg?c=0.55",
+ "ground_truth_count": 5,
+ "note": "busy camera photo, counted correctly",
+ "attribution": {
+  "author": "~Pawsitive~Candie_N",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/scjn/4530183828/"
+ }
+}

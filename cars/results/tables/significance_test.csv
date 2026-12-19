@@ -1,0 +1,9 @@
+model,reference,F1_geometry,d_count_MAE,MAE_CI95_low,MAE_CI95_high,P(lower MAE)_%,d_F1,F1_CI95_low,F1_CI95_high,P(higher F1)_%
+B0 HBB,B1 OBB,horizontal,3.952,-2.642,13.14,16.9,-0.0375,-0.0882,0.0141,10.2
+P2 OBB+P2,B1 OBB,oriented,4.521,-0.364,11.243,4.0,-0.0243,-0.0606,0.017,13.6
+E0 nano OBB,B1 OBB,oriented,-2.636,-7.818,1.837,86.5,0.0149,-0.0219,0.0624,75.5
+M1 medium OBB,B1 OBB,oriented,-4.4,-8.655,-1.109,99.8,0.0352,0.0054,0.0666,99.2
+P2 OBB+P2,B0 HBB,horizontal,0.57,-4.879,4.988,38.3,0.0128,-0.0211,0.0522,73.0
+B0 + flip TTA,B0 HBB,horizontal,-1.188,-2.449,-0.145,99.0,0.0126,0.0059,0.0194,100.0
+B1 + flip TTA,B1 OBB,oriented,-2.394,-4.727,-0.539,99.7,0.0194,0.0044,0.0335,99.4
+P2 + flip TTA,P2 OBB+P2,oriented,-4.242,-7.521,-1.848,100.0,0.0303,0.0144,0.0471,100.0

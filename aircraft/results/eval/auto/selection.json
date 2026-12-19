@@ -1,0 +1,19 @@
+{
+ "rule": "band_0.4",
+ "satellite_model": "b0_hbb",
+ "satellite_conf": 0.55,
+ "photo": {
+  "rule": "lowest val count MAE (ties: higher F1); threshold = max F1 on val",
+  "size": "ftx",
+  "imgsz": 640,
+  "fuse_iou": null,
+  "max_px": null,
+  "extra_nms": null,
+  "conf": 0.55,
+  "val_MAE": 0.10697674418604651,
+  "val_F1": 0.9437776373973468,
+  "weights": "runs/photo_ft_x/weights/best.pt",
+  "chosen_at": "2026-12-05 04:58"
+ },
+ "criterion": "lowest mean of DOTA-val and Open-Images-val count MAPE"
+}

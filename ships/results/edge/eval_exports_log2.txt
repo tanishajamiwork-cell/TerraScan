@@ -1,0 +1,33 @@
+e0_n_obb test [obb] conf=0.5: P=0.9085 R=0.9369 F1=0.9225 mAP50=0.9519 mAP50-95=0.6110 | ship count MAE=8.36 RMSE=17.35 MAPE=62.11% exact=15.7% ±10%=37.0% | 90.6 ms/tile
+e0_n_obb val [obb] conf=0.45: P=0.9065 R=0.9273 F1=0.9168 mAP50=0.9412 mAP50-95=0.5711 | ship count MAE=10.98 RMSE=23.82 MAPE=49.53% exact=20.4% ±10%=40.8% | 58.2 ms/tile
+e0_n_obb test [obb] conf=0.45: P=0.8972 R=0.9393 F1=0.9178 mAP50=0.9491 mAP50-95=0.6013 | ship count MAE=9.31 RMSE=19.87 MAPE=61.31% exact=14.8% ±10%=33.3% | 69.8 ms/tile
+e0_n_obb val [obb] conf=0.5: P=0.9165 R=0.9239 F1=0.9202 mAP50=0.9444 mAP50-95=0.5835 | ship count MAE=9.59 RMSE=21.19 MAPE=45.41% exact=14.3% ±10%=40.8% | 76.7 ms/tile
+e0_n_obb test [obb] conf=0.5: P=0.9085 R=0.9369 F1=0.9225 mAP50=0.9519 mAP50-95=0.6110 | ship count MAE=8.36 RMSE=17.35 MAPE=62.11% exact=15.7% ±10%=37.0% | 127.5 ms/tile
+b1_obb val [obb] conf=0.55: P=0.9324 R=0.9352 F1=0.9338 mAP50=0.9593 mAP50-95=0.6112 | ship count MAE=7.71 RMSE=16.73 MAPE=30.72% exact=10.2% ±10%=38.8% | 40.8 ms/tile
+ships >= 12 m (no mini boats): {'scenes': 48, 'MAE': 2.8541666666666665, 'RMSE': 6.411253127639453, 'MAPE_%': 18.10540628225372, 'exact_count_acc_%': 37.5, 'within_10pct_acc_%': 45.0, 'mean_signed_error': -1.2708333333333333, 'total_pred': 1303, 'total_gt': 1364, 'total_error_%': -4.472140762463344}
+b1_obb test [obb] conf=0.55: P=0.9263 R=0.9416 F1=0.9339 mAP50=0.9621 mAP50-95=0.6323 | ship count MAE=6.76 RMSE=15.14 MAPE=44.08% exact=23.1% ±10%=42.6% | 46.0 ms/tile
+ships >= 12 m (no mini boats): {'scenes': 108, 'MAE': 3.574074074074074, 'RMSE': 6.982783059730501, 'MAPE_%': 39.41394720597569, 'exact_count_acc_%': 38.88888888888889, 'within_10pct_acc_%': 38.2716049382716, 'mean_signed_error': -0.48148148148148145, 'total_pred': 3217, 'total_gt': 3269, 'total_error_%': -1.5907005200367086}
+b1_obb val [obb] conf=0.55: P=0.9319 R=0.9359 F1=0.9339 mAP50=0.9592 mAP50-95=0.6135 | ship count MAE=7.67 RMSE=16.35 MAPE=29.18% exact=14.3% ±10%=44.9% | 39.2 ms/tile
+ships >= 12 m (no mini boats): {'scenes': 48, 'MAE': 2.875, 'RMSE': 6.248333111051832, 'MAPE_%': 16.65943186217123, 'exact_count_acc_%': 35.41666666666667, 'within_10pct_acc_%': 52.5, 'mean_signed_error': -1.1666666666666667, 'total_pred': 1308, 'total_gt': 1364, 'total_error_%': -4.105571847507331}
+b1_obb test [obb] conf=0.55: P=0.9262 R=0.9419 F1=0.9340 mAP50=0.9620 mAP50-95=0.6327 | ship count MAE=6.90 RMSE=15.40 MAPE=44.27% exact=22.2% ±10%=44.4% | 49.8 ms/tile
+ships >= 12 m (no mini boats): {'scenes': 108, 'MAE': 3.712962962962963, 'RMSE': 7.233538143541795, 'MAPE_%': 39.43097770866596, 'exact_count_acc_%': 38.88888888888889, 'within_10pct_acc_%': 40.74074074074074, 'mean_signed_error': -0.49074074074074076, 'total_pred': 3216, 'total_gt': 3269, 'total_error_%': -1.621290914652799}
+e0_n_obb val [obb] conf=0.5: P=0.9163 R=0.9237 F1=0.9200 mAP50=0.9440 mAP50-95=0.5811 | ship count MAE=9.71 RMSE=21.53 MAPE=45.08% exact=12.2% ±10%=40.8% | 34.0 ms/tile
+ships >= 12 m (no mini boats): {'scenes': 48, 'MAE': 5.25, 'RMSE': 14.491376746189438, 'MAPE_%': 42.24575133050852, 'exact_count_acc_%': 31.25, 'within_10pct_acc_%': 47.5, 'mean_signed_error': -2.875, 'total_pred': 1226, 'total_gt': 1364, 'total_error_%': -10.117302052785924}
+e0_n_obb test [obb] conf=0.5: P=0.9086 R=0.9391 F1=0.9236 mAP50=0.9576 mAP50-95=0.6109 | ship count MAE=8.30 RMSE=17.32 MAPE=62.12% exact=17.6% ±10%=39.8% | 45.2 ms/tile
+ships >= 12 m (no mini boats): {'scenes': 108, 'MAE': 4.388888888888889, 'RMSE': 8.207945563316704, 'MAPE_%': 60.83977837633814, 'exact_count_acc_%': 37.03703703703704, 'within_10pct_acc_%': 38.2716049382716, 'mean_signed_error': -1.4074074074074074, 'total_pred': 3117, 'total_gt': 3269, 'total_error_%': -4.649739981645763}
+e0_n_obb val [obb] conf=0.55: P=0.9246 R=0.9146 F1=0.9196 mAP50=0.9435 mAP50-95=0.5806 | ship count MAE=9.65 RMSE=24.25 MAPE=39.42% exact=16.3% ±10%=44.9% | 34.7 ms/tile
+ships >= 12 m (no mini boats): {'scenes': 48, 'MAE': 4.958333333333333, 'RMSE': 13.125992026001946, 'MAPE_%': 38.27587069810437, 'exact_count_acc_%': 31.25, 'within_10pct_acc_%': 45.0, 'mean_signed_error': -2.8333333333333335, 'total_pred': 1228, 'total_gt': 1364, 'total_error_%': -9.970674486803519}
+e0_n_obb test [obb] conf=0.55: P=0.9173 R=0.9307 F1=0.9239 mAP50=0.9579 mAP50-95=0.6090 | ship count MAE=8.14 RMSE=17.35 MAPE=51.86% exact=16.7% ±10%=35.2% | 40.7 ms/tile
+ships >= 12 m (no mini boats): {'scenes': 108, 'MAE': 4.564814814814815, 'RMSE': 8.460693430998036, 'MAPE_%': 47.425641363771994, 'exact_count_acc_%': 36.11111111111111, 'within_10pct_acc_%': 33.33333333333333, 'mean_signed_error': -2.0462962962962963, 'total_pred': 3048, 'total_gt': 3269, 'total_error_%': -6.7604772101560116}
+  "coreml_w8a16": 1032.3,
+  "onnx_fp32_cpu": 338.4,
+  "onnx_int8_cpu": 379.9
+ },
+ "achieved_gflops_note": "FLOPs / median Core ML or ONNX inference time; PyTorch-MPS excluded because its 'inference' time is measured before the asynchronous GPU work finishes",
+ "coreml_fp16_raw_predict_ms_by_compute_unit": {
+  "CPU_ONLY": 22.54,
+  "CPU_AND_GPU": 11.25,
+  "CPU_AND_NE": 6.49,
+  "ALL": 10.54
+ }
+}

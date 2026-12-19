@@ -1,0 +1,275 @@
+{
+ "router": {
+  "satellite": {
+   "images": 70,
+   "route_correct_%": 94.28571428571428,
+   "MAE": 9.82857142857143,
+   "RMSE": 56.75637157435026,
+   "MAPE_%": 15.216548165795915,
+   "exact_count_acc_%": 48.57142857142857,
+   "within_10pct_acc_%": 67.14285714285714,
+   "mean_signed_error": -8.914285714285715,
+   "total_pred": 1907,
+   "total_gt": 2531
+  },
+  "photo": {
+   "images": 2063,
+   "route_correct_%": 98.64275327193408,
+   "MAE": 0.12312166747455162,
+   "RMSE": 0.4501305891197242,
+   "MAPE_%": 7.414180584321156,
+   "exact_count_acc_%": 90.15996122152205,
+   "within_10pct_acc_%": 90.15996122152205,
+   "mean_signed_error": -0.05428986912263694,
+   "total_pred": 2405,
+   "total_gt": 2517
+  },
+  "photo_ge3": {
+   "images": 89,
+   "route_correct_%": 97.75280898876404,
+   "MAE": 0.9775280898876404,
+   "RMSE": 1.547015975019745,
+   "MAPE_%": 26.91521961184883,
+   "exact_count_acc_%": 42.69662921348314,
+   "within_10pct_acc_%": 42.69662921348314,
+   "mean_signed_error": -0.9775280898876404,
+   "total_pred": 226,
+   "total_gt": 313
+  },
+  "selection_score_mean_MAPE_%": 11.315364375058536
+ },
+ "larger": {
+  "satellite": {
+   "images": 70,
+   "route_correct_%": 92.85714285714286,
+   "MAE": 3.2285714285714286,
+   "RMSE": 9.885053652574967,
+   "MAPE_%": 13.093381161791168,
+   "exact_count_acc_%": 50.0,
+   "within_10pct_acc_%": 67.14285714285714,
+   "mean_signed_error": -0.6571428571428571,
+   "total_pred": 2485,
+   "total_gt": 2531
+  },
+  "photo": {
+   "images": 2063,
+   "route_correct_%": 99.27290353853611,
+   "MAE": 0.13766359670382938,
+   "RMSE": 1.0232394170026866,
+   "MAPE_%": 9.03802934825717,
+   "exact_count_acc_%": 90.74163839069317,
+   "within_10pct_acc_%": 90.74163839069317,
+   "mean_signed_error": -0.010664081434803683,
+   "total_pred": 2495,
+   "total_gt": 2517
+  },
+  "photo_ge3": {
+   "images": 89,
+   "route_correct_%": 100.0,
+   "MAE": 0.9325842696629213,
+   "RMSE": 1.4572561564865587,
+   "MAPE_%": 25.79162410623085,
+   "exact_count_acc_%": 42.69662921348314,
+   "within_10pct_acc_%": 42.69662921348314,
+   "mean_signed_error": -0.9325842696629213,
+   "total_pred": 230,
+   "total_gt": 313
+  },
+  "selection_score_mean_MAPE_%": 11.06570525502417
+ },
+ "band_0.1": {
+  "satellite": {
+   "images": 70,
+   "route_correct_%": 95.71428571428572,
+   "MAE": 9.1,
+   "RMSE": 56.428083180527864,
+   "MAPE_%": 13.815449264697016,
+   "exact_count_acc_%": 50.0,
+   "within_10pct_acc_%": 68.57142857142857,
+   "mean_signed_error": -8.185714285714285,
+   "total_pred": 1958,
+   "total_gt": 2531
+  },
+  "photo": {
+   "images": 2063,
+   "route_correct_%": 98.98206495395056,
+   "MAE": 0.11924381968007755,
+   "RMSE": 0.4403321356927102,
+   "MAPE_%": 7.099105451020138,
+   "exact_count_acc_%": 90.45079980610761,
+   "within_10pct_acc_%": 90.45079980610761,
+   "mean_signed_error": -0.050412021328162866,
+   "total_pred": 2413,
+   "total_gt": 2517
+  },
+  "photo_ge3": {
+   "images": 89,
+   "route_correct_%": 98.87640449438202,
+   "MAE": 0.9550561797752809,
+   "RMSE": 1.502806363538608,
+   "MAPE_%": 26.353421859039837,
+   "exact_count_acc_%": 42.69662921348314,
+   "within_10pct_acc_%": 42.69662921348314,
+   "mean_signed_error": -0.9550561797752809,
+   "total_pred": 228,
+   "total_gt": 313
+  },
+  "selection_score_mean_MAPE_%": 10.457277357858576
+ },
+ "band_0.2": {
+  "satellite": {
+   "images": 70,
+   "route_correct_%": 97.14285714285714,
+   "MAE": 3.2,
+   "RMSE": 9.921117448582667,
+   "MAPE_%": 12.55745352908934,
+   "exact_count_acc_%": 50.0,
+   "within_10pct_acc_%": 68.57142857142857,
+   "mean_signed_error": -0.7142857142857143,
+   "total_pred": 2481,
+   "total_gt": 2531
+  },
+  "photo": {
+   "images": 2063,
+   "route_correct_%": 99.12748424624334,
+   "MAE": 0.11778962675714978,
+   "RMSE": 0.43867778243350275,
+   "MAPE_%": 6.9536861587273595,
+   "exact_count_acc_%": 90.59621909840038,
+   "within_10pct_acc_%": 90.59621909840038,
+   "mean_signed_error": -0.0489578284052351,
+   "total_pred": 2416,
+   "total_gt": 2517
+  },
+  "photo_ge3": {
+   "images": 89,
+   "route_correct_%": 98.87640449438202,
+   "MAE": 0.9550561797752809,
+   "RMSE": 1.502806363538608,
+   "MAPE_%": 26.353421859039837,
+   "exact_count_acc_%": 42.69662921348314,
+   "within_10pct_acc_%": 42.69662921348314,
+   "mean_signed_error": -0.9550561797752809,
+   "total_pred": 228,
+   "total_gt": 313
+  },
+  "selection_score_mean_MAPE_%": 9.75556984390835
+ },
+ "band_0.3": {
+  "satellite": {
+   "images": 70,
+   "route_correct_%": 97.14285714285714,
+   "MAE": 3.2,
+   "RMSE": 9.921117448582667,
+   "MAPE_%": 12.55745352908934,
+   "exact_count_acc_%": 50.0,
+   "within_10pct_acc_%": 68.57142857142857,
+   "mean_signed_error": -0.7142857142857143,
+   "total_pred": 2481,
+   "total_gt": 2531
+  },
+  "photo": {
+   "images": 2063,
+   "route_correct_%": 99.51526902569074,
+   "MAE": 0.11342704798836646,
+   "RMSE": 0.4280517588900899,
+   "MAPE_%": 6.590137927995417,
+   "exact_count_acc_%": 90.93553078041687,
+   "within_10pct_acc_%": 90.93553078041687,
+   "mean_signed_error": -0.04459524963645177,
+   "total_pred": 2425,
+   "total_gt": 2517
+  },
+  "photo_ge3": {
+   "images": 89,
+   "route_correct_%": 100.0,
+   "MAE": 0.9325842696629213,
+   "RMSE": 1.4572561564865587,
+   "MAPE_%": 25.79162410623085,
+   "exact_count_acc_%": 42.69662921348314,
+   "within_10pct_acc_%": 42.69662921348314,
+   "mean_signed_error": -0.9325842696629213,
+   "total_pred": 230,
+   "total_gt": 313
+  },
+  "selection_score_mean_MAPE_%": 9.573795728542379
+ },
+ "band_0.4": {
+  "satellite": {
+   "images": 70,
+   "route_correct_%": 97.14285714285714,
+   "MAE": 3.2,
+   "RMSE": 9.921117448582667,
+   "MAPE_%": 12.55745352908934,
+   "exact_count_acc_%": 50.0,
+   "within_10pct_acc_%": 68.57142857142857,
+   "mean_signed_error": -0.7142857142857143,
+   "total_pred": 2481,
+   "total_gt": 2531
+  },
+  "photo": {
+   "images": 2063,
+   "route_correct_%": 99.66068831798351,
+   "MAE": 0.11197285506543868,
+   "RMSE": 0.4263497570844528,
+   "MAPE_%": 6.444718635702638,
+   "exact_count_acc_%": 91.08095007270964,
+   "within_10pct_acc_%": 91.08095007270964,
+   "mean_signed_error": -0.043141056713523994,
+   "total_pred": 2428,
+   "total_gt": 2517
+  },
+  "photo_ge3": {
+   "images": 89,
+   "route_correct_%": 100.0,
+   "MAE": 0.9325842696629213,
+   "RMSE": 1.4572561564865587,
+   "MAPE_%": 25.79162410623085,
+   "exact_count_acc_%": 42.69662921348314,
+   "within_10pct_acc_%": 42.69662921348314,
+   "mean_signed_error": -0.9325842696629213,
+   "total_pred": 230,
+   "total_gt": 313
+  },
+  "selection_score_mean_MAPE_%": 9.50108608239599
+ },
+ "oracle": {
+  "satellite": {
+   "images": 70,
+   "route_correct_%": 100.0,
+   "MAE": 3.2,
+   "RMSE": 9.921117448582667,
+   "MAPE_%": 12.55745352908934,
+   "exact_count_acc_%": 50.0,
+   "within_10pct_acc_%": 68.57142857142857,
+   "mean_signed_error": -0.7142857142857143,
+   "total_pred": 2481,
+   "total_gt": 2531
+  },
+  "photo": {
+   "images": 2063,
+   "route_correct_%": 100.0,
+   "MAE": 0.10954920019389239,
+   "RMSE": 0.42349788723726306,
+   "MAPE_%": 6.20235314854801,
+   "exact_count_acc_%": 91.32331555986427,
+   "within_10pct_acc_%": 91.32331555986427,
+   "mean_signed_error": -0.03974793989335919,
+   "total_pred": 2435,
+   "total_gt": 2517
+  },
+  "photo_ge3": {
+   "images": 89,
+   "route_correct_%": 100.0,
+   "MAE": 0.9325842696629213,
+   "RMSE": 1.4572561564865587,
+   "MAPE_%": 25.79162410623085,
+   "exact_count_acc_%": 42.69662921348314,
+   "within_10pct_acc_%": 42.69662921348314,
+   "mean_signed_error": -0.9325842696629213,
+   "total_pred": 230,
+   "total_gt": 313
+  },
+  "selection_score_mean_MAPE_%": 9.379903338818675
+ }
+}

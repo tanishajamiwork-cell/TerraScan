@@ -1,0 +1,64 @@
+{
+  "run": "b1_obb",
+  "split": "test",
+  "conf": 0.55,
+  "legend": "green=matched ship, orange=missed ship, red=false-positive ship",
+  "scenes": [
+    {
+      "scene": "P0897",
+      "gt_ships": 1315,
+      "pred_ships": 1401,
+      "TP": 1307,
+      "FP": 94,
+      "FN": 8
+    },
+    {
+      "scene": "P2726",
+      "gt_ships": 308,
+      "pred_ships": 252,
+      "TP": 247,
+      "FP": 5,
+      "FN": 61
+    },
+    {
+      "scene": "P1075",
+      "gt_ships": 213,
+      "pred_ships": 274,
+      "TP": 211,
+      "FP": 63,
+      "FN": 2
+    },
+    {
+      "scene": "P0706",
+      "gt_ships": 531,
+      "pred_ships": 560,
+      "TP": 516,
+      "FP": 44,
+      "FN": 15
+    },
+    {
+      "scene": "P0262",
+      "gt_ships": 600,
+      "pred_ships": 654,
+      "TP": 599,
+      "FP": 55,
+      "FN": 1
+    },
+    {
+      "scene": "P0858",
+      "gt_ships": 388,
+      "pred_ships": 370,
+      "TP": 353,
+      "FP": 17,
+      "FN": 35
+    },
+    {
+      "scene": "P1219",
+      "gt_ships": 1,
+      "pred_ships": 3,
+      "TP": 0,
+      "FP": 3,
+      "FN": 1
+    }
+  ]
+}

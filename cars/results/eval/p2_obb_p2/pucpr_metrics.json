@@ -1,0 +1,92 @@
+{
+  "conf": 0.4,
+  "geometry": "hbb",
+  "border_mode": "fallback",
+  "scenes": 25,
+  "counting_cars": {
+    "scenes": 25,
+    "MAE": 154.88,
+    "RMSE": 198.8462722808753,
+    "MAPE_%": 97.81270606853228,
+    "exact_count_acc_%": 0.0,
+    "within_10pct_acc_%": 0.0,
+    "mean_signed_error": -154.88,
+    "total_pred": 48,
+    "total_gt": 3920,
+    "total_error_%": -98.77551020408163
+  },
+  "counting_cars_dense_ge50": {
+    "scenes": 16,
+    "MAE": 235.6875,
+    "RMSE": 248.27441974557104,
+    "MAPE_%": 99.03771037493885,
+    "exact_count_acc_%": 0.0,
+    "within_10pct_acc_%": 0.0,
+    "mean_signed_error": -235.6875,
+    "total_pred": 34,
+    "total_gt": 3805,
+    "total_error_%": -99.10643889618922
+  },
+  "counting_vehicles": {
+    "scenes": 25,
+    "MAE": 153.88,
+    "RMSE": 197.57985727295178,
+    "MAPE_%": 97.4309540063261,
+    "exact_count_acc_%": 0.0,
+    "within_10pct_acc_%": 0.0,
+    "mean_signed_error": -153.88,
+    "total_pred": 73,
+    "total_gt": 3920,
+    "total_error_%": -98.13775510204081
+  },
+  "gt_cars": 3920,
+  "pred_cars": 48,
+  "TP@0.5": 43,
+  "precision": 0.8958333333333334,
+  "recall": 0.01096938775510204,
+  "F1": 0.02167338709677419,
+  "vehicles_agnostic": {
+    "precision": 0.8082191780821918,
+    "recall": 0.015051020408163265,
+    "F1": 0.029551715502128723
+  },
+  "recall_by_size": {
+    "<24 px": [
+      0.0,
+      33
+    ],
+    "24-40 px": [
+      0.017765042979942695,
+      1745
+    ],
+    ">=40 px": [
+      0.0056022408963585435,
+      2142
+    ]
+  },
+  "mAP50": 0.09709676813137558,
+  "mAP50_95": 0.03127386517609258,
+  "timing": {
+    "device": "mps",
+    "machine": "macOS-15.5-arm64-arm-64bit",
+    "processor": "arm",
+    "wall_s": 5.4,
+    "inference_conf_floor": 0.01,
+    "tta": false,
+    "tile": 1024,
+    "overlap": 256,
+    "batch": 4,
+    "weights": "runs/p2_obb_p2/weights/best.pt",
+    "input_scale": 1.0,
+    "agnostic_topk": true,
+    "max_det": 1000,
+    "mean_scene_total_ms": 209.29600000000002,
+    "mean_model_ms_per_tile": 104.02600000000001,
+    "tiles": 50
+  },
+  "run": "p2_obb_p2",
+  "split": "pucpr",
+  "variant": "pytorch_fp32",
+  "tta": false,
+  "input_scale": 1.0
+}

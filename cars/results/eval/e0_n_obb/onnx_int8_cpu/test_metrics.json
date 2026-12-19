@@ -1,0 +1,92 @@
+{
+  "conf": 0.45,
+  "geometry": "obb",
+  "border_mode": "fallback",
+  "scenes": 165,
+  "counting_cars": {
+    "scenes": 165,
+    "MAE": 20.757575757575758,
+    "RMSE": 92.70994193360997,
+    "MAPE_%": 110.45467705693723,
+    "exact_count_acc_%": 21.21212121212121,
+    "within_10pct_acc_%": 33.82352941176471,
+    "mean_signed_error": 14.539393939393939,
+    "total_pred": 7837,
+    "total_gt": 5438,
+    "total_error_%": 44.115483633688854
+  },
+  "counting_cars_dense_ge50": {
+    "scenes": 27,
+    "MAE": 23.11111111111111,
+    "RMSE": 32.71764729384502,
+    "MAPE_%": 24.736453728543953,
+    "exact_count_acc_%": 7.4074074074074066,
+    "within_10pct_acc_%": 37.03703703703704,
+    "mean_signed_error": 4.37037037037037,
+    "total_pred": 3747,
+    "total_gt": 3629,
+    "total_error_%": 3.2515844585285203
+  },
+  "counting_vehicles": {
+    "scenes": 165,
+    "MAE": 24.169696969696968,
+    "RMSE": 102.84840270706171,
+    "MAPE_%": 124.94195105122003,
+    "exact_count_acc_%": 12.121212121212121,
+    "within_10pct_acc_%": 40.0,
+    "mean_signed_error": 14.993939393939394,
+    "total_pred": 12299,
+    "total_gt": 9825,
+    "total_error_%": 25.18066157760814
+  },
+  "gt_cars": 5438,
+  "pred_cars": 7837,
+  "TP@0.5": 4555,
+  "precision": 0.581217302539237,
+  "recall": 0.8376241265171018,
+  "F1": 0.6862523540489642,
+  "vehicles_agnostic": {
+    "precision": 0.6897308724286527,
+    "recall": 0.8634096692111959,
+    "F1": 0.7668595190743084
+  },
+  "recall_by_size": {
+    "<24 px": [
+      0.616484440706476,
+      1189
+    ],
+    "24-40 px": [
+      0.9244702665755298,
+      2926
+    ],
+    ">=40 px": [
+      0.8442932728647015,
+      1323
+    ]
+  },
+  "mAP50": 0.7858106548631599,
+  "mAP50_95": 0.42331217165351953,
+  "timing": {
+    "device": "cpu",
+    "machine": "macOS-15.5-arm64-arm-64bit",
+    "processor": "arm",
+    "wall_s": 106.8,
+    "inference_conf_floor": 0.01,
+    "tta": false,
+    "tile": 1024,
+    "overlap": 256,
+    "batch": 1,
+    "weights": "weights/export/e0_n_obb/onnx_int8_cpu.onnx",
+    "input_scale": 1.0,
+    "agnostic_topk": true,
+    "max_det": 1000,
+    "mean_scene_total_ms": 629.1327272727274,
+    "mean_model_ms_per_tile": 76.3211173770013,
+    "tiles": 1405
+  },
+  "run": "e0_n_obb",
+  "split": "test",
+  "variant": "onnx_int8_cpu",
+  "tta": false,
+  "input_scale": 1.0
+}

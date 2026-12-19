@@ -1,0 +1,33 @@
+Loading weights/export/e0_n_obb/onnx_int8_cpu.onnx for ONNX Runtime inference...
+Using ONNX Runtime 1.32.0 with CPUExecutionProvider
+
+val threshold (max car F1): 0.45
+border handling on val: {
+ "drop": {
+  "F1": 0.8066657987241244,
+  "count_MAE": 11.579545454545455,
+  "MAPE_%": 34.813226466130764,
+  "pred": 3957
+ },
+ "keep": {
+  "F1": 0.8039470267462997,
+  "count_MAE": 11.522727272727273,
+  "MAPE_%": 34.816231163804915,
+  "pred": 3978
+ },
+ "fallback": {
+  "F1": 0.805458089668616,
+  "count_MAE": 11.534090909090908,
+  "MAPE_%": 34.8632422432363,
+  "pred": 3971
+ }
+}
+e0_n_obb val [obb] conf=0.45: P=0.7804 R=0.8322 F1=0.8055 mAP50=0.8207 mAP50-95=0.4441 | car count MAE=11.53 RMSE=30.63 MAPE=34.86% exact=21.6% ±10%=36.5% | 76.3 ms/tile
+recall by size: {'<24 px': (0.6472303206997084, 686), '24-40 px': (0.9134554643082754, 1583), '>=40 px': (0.8309278350515464, 1455)}
+dense (>=50 cars): {'scenes': 19, 'MAE': 31.894736842105264, 'RMSE': 60.768759286850326, 'MAPE_%': 25.819565380091863, 'exact_count_acc_%': 5.263157894736842, 'within_10pct_acc_%': 42.10526315789473, 'mean_signed_error': -2.210526315789474, 'total_pred': 2737, 'total_gt': 2779, 'total_error_%': -1.5113350125944585}
+Loading weights/export/e0_n_obb/onnx_int8_cpu.onnx for ONNX Runtime inference...
+Using ONNX Runtime 1.32.0 with CPUExecutionProvider
+
+e0_n_obb test [obb] conf=0.45: P=0.5812 R=0.8376 F1=0.6863 mAP50=0.7858 mAP50-95=0.4233 | car count MAE=20.76 RMSE=92.71 MAPE=110.45% exact=21.2% ±10%=33.8% | 76.3 ms/tile
+recall by size: {'<24 px': (0.616484440706476, 1189), '24-40 px': (0.9244702665755298, 2926), '>=40 px': (0.8442932728647015, 1323)}
+dense (>=50 cars): {'scenes': 27, 'MAE': 23.11111111111111, 'RMSE': 32.71764729384502, 'MAPE_%': 24.736453728543953, 'exact_count_acc_%': 7.4074074074074066, 'within_10pct_acc_%': 37.03703703703704, 'mean_signed_error': 4.37037037037037, 'total_pred': 3747, 'total_gt': 3629, 'total_error_%': 3.2515844585285203}

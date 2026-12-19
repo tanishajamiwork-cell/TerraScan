@@ -1,0 +1,25 @@
+=== re-benchmark e0 alone 10:44
+pytorch_fp32_mps       5.9 MB  median    19.7 ms    50.7 FPS  RSS    748 MB
+pytorch_fp16_mps       5.9 MB  median    17.1 ms    58.6 FPS  RSS    741 MB
+pytorch_fp32_cpu       5.9 MB  median    94.8 ms    10.6 FPS  RSS   1275 MB
+coreml_fp32           10.3 MB  median    87.4 ms    11.4 FPS  RSS   1413 MB
+coreml_fp16            5.3 MB  median    19.2 ms    52.0 FPS  RSS   1381 MB
+coreml_w8a16           2.8 MB  median    20.3 ms    49.4 FPS  RSS   1409 MB
+onnx_fp32_cpu         10.2 MB  median    61.0 ms    16.4 FPS  RSS   1610 MB
+onnx_int8_cpu          3.2 MB  median    53.1 ms    18.8 FPS  RSS   1355 MB
+=== tta val e0_n_obb 10:45
+val threshold (max car F1): 0.45
+e0_n_obb val [obb] conf=0.45: P=0.7766 R=0.8375 F1=0.8059 mAP50=0.8247 mAP50-95=0.4671 | car count MAE=11.70 RMSE=33.07 MAPE=37.27% exact=20.5% ±10%=37.8% | 111.5 ms/tile
+=== tta val b1_obb 10:46
+val threshold (max car F1): 0.5
+b1_obb val [obb] conf=0.5: P=0.7873 R=0.8451 F1=0.8152 mAP50=0.8363 mAP50-95=0.5164 | car count MAE=11.40 RMSE=31.82 MAPE=36.00% exact=17.0% ±10%=36.5% | 244.6 ms/tile
+=== tta val b0_hbb 10:48
+val threshold (max car F1): 0.35
+b0_hbb val [hbb] conf=0.35: P=0.7711 R=0.8631 F1=0.8145 mAP50=0.8107 mAP50-95=0.5533 | car count MAE=11.52 RMSE=34.26 MAPE=36.63% exact=26.1% ±10%=44.6% | 298.5 ms/tile
+=== tta val p2_obb_p2 10:51
+val threshold (max car F1): 0.45
+p2_obb_p2 val [obb] conf=0.45: P=0.7654 R=0.8684 F1=0.8137 mAP50=0.8360 mAP50-95=0.5059 | car count MAE=11.65 RMSE=34.45 MAPE=37.39% exact=18.2% ±10%=36.5% | 388.1 ms/tile
+=== tta val m1_m_obb 10:55
+val threshold (max car F1): 0.4
+m1_m_obb val [obb] conf=0.4: P=0.7655 R=0.8773 F1=0.8176 mAP50=0.8431 mAP50-95=0.5019 | car count MAE=13.11 RMSE=35.29 MAPE=41.36% exact=18.2% ±10%=37.8% | 796.2 ms/tile
+=== done 11:02

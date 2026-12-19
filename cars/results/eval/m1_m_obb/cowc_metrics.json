@@ -1,0 +1,41 @@
+{
+  "conf": 0.5,
+  "geometry": "obb",
+  "border_mode": "fallback",
+  "scenes": 21,
+  "counting_cars": {
+    "scenes": 21,
+    "MAE": 31.952380952380953,
+    "RMSE": 51.759977184067985,
+    "MAPE_%": 19.825532082031238,
+    "exact_count_acc_%": 0.0,
+    "within_10pct_acc_%": 19.047619047619047,
+    "mean_signed_error": -31.952380952380953,
+    "total_pred": 3413,
+    "total_gt": 4084,
+    "total_error_%": -16.429970617042116
+  },
+  "timing": {
+    "device": "mps",
+    "machine": "macOS-15.5-arm64-arm-64bit",
+    "processor": "arm",
+    "wall_s": 29.9,
+    "inference_conf_floor": 0.01,
+    "tta": false,
+    "tile": 1024,
+    "overlap": 256,
+    "batch": 4,
+    "weights": "runs/m1_m_obb/weights/best.pt",
+    "input_scale": 1.0,
+    "agnostic_topk": true,
+    "max_det": 1000,
+    "mean_scene_total_ms": 1353.361904761905,
+    "mean_model_ms_per_tile": 150.0100529100529,
+    "tiles": 189
+  },
+  "run": "m1_m_obb",
+  "split": "cowc",
+  "variant": "pytorch_fp32",
+  "tta": false,
+  "input_scale": 1.0
+}

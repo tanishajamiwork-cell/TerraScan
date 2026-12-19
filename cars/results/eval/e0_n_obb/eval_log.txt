@@ -1,0 +1,135 @@
+
+val threshold (max car F1): 0.5
+border handling on val: {
+ "drop": {
+  "F1": 0.8071046101606373,
+  "count_MAE": 10.943181818181818,
+  "MAPE_%": 36.18980207855259,
+  "pred": 3933
+ },
+ "keep": {
+  "F1": 0.8057872784150156,
+  "count_MAE": 10.931818181818182,
+  "MAPE_%": 36.07801440966351,
+  "pred": 3948
+ },
+ "fallback": {
+  "F1": 0.8065736272335985,
+  "count_MAE": 10.920454545454545,
+  "MAPE_%": 36.128466885761206,
+  "pred": 3943
+ }
+}
+e0_n_obb val [obb] conf=0.5: P=0.7842 R=0.8303 F1=0.8066 mAP50=0.8264 mAP50-95=0.4755 | car count MAE=10.92 RMSE=31.68 MAPE=36.13% exact=22.7% ±10%=43.2% | 44.5 ms/tile
+recall by size: {'<24 px': (0.607871720116618, 686), '24-40 px': (0.9115603284902085, 1583), '>=40 px': (0.8467353951890034, 1455)}
+dense (>=50 cars): {'scenes': 19, 'MAE': 29.473684210526315, 'RMSE': 62.94609222434534, 'MAPE_%': 23.66514740045372, 'exact_count_acc_%': 0.0, 'within_10pct_acc_%': 57.89473684210527, 'mean_signed_error': -3.0526315789473686, 'total_pred': 2721, 'total_gt': 2779, 'total_error_%': -2.087081684059014}
+
+e0_n_obb test [obb] conf=0.5: P=0.6110 R=0.8349 F1=0.7056 mAP50=0.7891 mAP50-95=0.4394 | car count MAE=18.86 RMSE=87.86 MAPE=69.53% exact=22.4% ±10%=32.4% | 45.2 ms/tile
+recall by size: {'<24 px': (0.5988225399495374, 1189), '24-40 px': (0.9261790840738209, 2926), '>=40 px': (0.8450491307634165, 1323)}
+dense (>=50 cars): {'scenes': 27, 'MAE': 23.22222222222222, 'RMSE': 32.47962324174845, 'MAPE_%': 24.250423433079856, 'exact_count_acc_%': 3.7037037037037033, 'within_10pct_acc_%': 29.629629629629626, 'mean_signed_error': 1.3703703703703705, 'total_pred': 3666, 'total_gt': 3629, 'total_error_%': 1.0195646183521632}
+e0_n_obb test [hbb] conf=0.5: P=0.6133 R=0.8380 F1=0.7083 mAP50=0.7944 mAP50-95=0.4680 | car count MAE=18.86 RMSE=87.86 MAPE=69.53% exact=22.4% ±10%=32.4% | 45.2 ms/tile
+recall by size: {'<24 px': (0.6047098402018503, 1189), '24-40 px': (0.9285714285714286, 2926), '>=40 px': (0.8473167044595616, 1323)}
+dense (>=50 cars): {'scenes': 27, 'MAE': 23.22222222222222, 'RMSE': 32.47962324174845, 'MAPE_%': 24.250423433079856, 'exact_count_acc_%': 3.7037037037037033, 'within_10pct_acc_%': 29.629629629629626, 'mean_signed_error': 1.3703703703703705, 'total_pred': 3666, 'total_gt': 3629, 'total_error_%': 1.0195646183521632}
+
+e0_n_obb cowc [obb] conf=0.5: car count MAE=49.33 RMSE=91.79 MAPE=27.34% exact=0.0% ±10%=9.5% | 44.4 ms/tile
+
+e0_n_obb pucpr [hbb] conf=0.5: P=0.9016 R=0.0140 F1=0.0276 mAP50=0.1465 mAP50-95=0.0402 | car count MAE=154.36 RMSE=197.64 MAPE=98.67% exact=0.0% ±10%=0.0% | 31.0 ms/tile
+recall by size: {'<24 px': (0.0, 33), '24-40 px': (0.02979942693409742, 1745), '>=40 px': (0.0014005602240896359, 2142)}
+dense (>=50 cars): {'scenes': 16, 'MAE': 234.1875, 'RMSE': 246.66766610157887, 'MAPE_%': 98.50886195320302, 'exact_count_acc_%': 0.0, 'within_10pct_acc_%': 0.0, 'mean_signed_error': -234.1875, 'total_pred': 58, 'total_gt': 3805, 'total_error_%': -98.47568988173457}
+
+e0_n_obb carpk_trainlots [hbb] conf=0.5: P=0.9418 R=0.0111 F1=0.0219 mAP50=0.0842 mAP50-95=0.0316 | car count MAE=42.24 RMSE=44.58 MAPE=99.20% exact=0.0% ±10%=0.0% | 31.7 ms/tile
+recall by size: {'<24 px': (None, 0), '24-40 px': (0.0, 260), '>=40 px': (0.011162945684771743, 42014)}
+dense (>=50 cars): {'scenes': 306, 'MAE': 59.310457516339866, 'RMSE': 59.953876607450816, 'MAPE_%': 97.72012426932555, 'exact_count_acc_%': 0.0, 'within_10pct_acc_%': 0.0, 'mean_signed_error': -59.310457516339866, 'total_pred': 463, 'total_gt': 18612, 'total_error_%': -97.5123576187406}
+
+e0_n_obb carpk_trainlots [hbb] conf=0.5: P=0.9956 R=0.4387 F1=0.6090 mAP50=0.6191 mAP50-95=0.3575 | car count MAE=23.91 RMSE=28.94 MAPE=61.74% exact=0.0% ±10%=11.8% | 32.8 ms/tile
+recall by size: {'<24 px': (None, 0), '24-40 px': (0.19615384615384615, 260), '>=40 px': (0.44021040605512446, 42014)}
+dense (>=50 cars): {'scenes': 306, 'MAE': 24.88235294117647, 'RMSE': 32.33697169745633, 'MAPE_%': 43.14472544431594, 'exact_count_acc_%': 0.0, 'within_10pct_acc_%': 26.47058823529412, 'mean_signed_error': -24.88235294117647, 'total_pred': 10998, 'total_gt': 18612, 'total_error_%': -40.909090909090914}
+
+e0_n_obb carpk_trainlots [hbb] conf=0.5: P=0.9971 R=0.7988 F1=0.8870 mAP50=0.9286 mAP50-95=0.5654 | car count MAE=8.53 RMSE=11.91 MAPE=24.02% exact=2.8% ±10%=42.2% | 32.1 ms/tile
+recall by size: {'<24 px': (None, 0), '24-40 px': (0.5, 260), '>=40 px': (0.8006616842005045, 42014)}
+dense (>=50 cars): {'scenes': 306, 'MAE': 7.542483660130719, 'RMSE': 10.835972529200818, 'MAPE_%': 13.249854716854074, 'exact_count_acc_%': 3.9215686274509802, 'within_10pct_acc_%': 53.26797385620915, 'mean_signed_error': -7.522875816993464, 'total_pred': 16310, 'total_gt': 18612, 'total_error_%': -12.36836449602407}
+
+e0_n_obb carpk_trainlots [hbb] conf=0.5: P=0.9972 R=0.8710 F1=0.9298 mAP50=0.9679 mAP50-95=0.5770 | car count MAE=5.44 RMSE=7.67 MAPE=15.02% exact=6.8% ±10%=53.1% | 38.5 ms/tile
+recall by size: {'<24 px': (None, 0), '24-40 px': (0.5115384615384615, 260), '>=40 px': (0.8732565335364403, 42014)}
+dense (>=50 cars): {'scenes': 306, 'MAE': 5.607843137254902, 'RMSE': 7.47850951561629, 'MAPE_%': 9.682407480699892, 'exact_count_acc_%': 4.248366013071895, 'within_10pct_acc_%': 62.745098039215684, 'mean_signed_error': -5.57516339869281, 'total_pred': 16906, 'total_gt': 18612, 'total_error_%': -9.166129378895336}
+
+e0_n_obb carpk [hbb] conf=0.5: P=0.7520 R=0.0155 F1=0.0303 mAP50=0.1286 mAP50-95=0.0401 | car count MAE=101.36 RMSE=108.42 MAPE=98.06% exact=0.0% ±10%=0.0% | 40.7 ms/tile
+recall by size: {'<24 px': (0.0, 11), '24-40 px': (0.061452513966480445, 1074), '>=40 px': (0.01439189917052677, 46415)}
+dense (>=50 cars): {'scenes': 414, 'MAE': 110.42512077294685, 'RMSE': 113.91572442174699, 'MAPE_%': 97.86969270633148, 'exact_count_acc_%': 0.0, 'within_10pct_acc_%': 0.0, 'mean_signed_error': -110.42512077294685, 'total_pred': 971, 'total_gt': 46687, 'total_error_%': -97.9201919163793}
+
+e0_n_obb carpk [hbb] conf=0.5: P=0.9885 R=0.9114 F1=0.9484 mAP50=0.9477 mAP50-95=0.4995 | car count MAE=8.12 RMSE=10.43 MAPE=9.82% exact=5.2% ±10%=67.5% | 38.6 ms/tile
+recall by size: {'<24 px': (0.0, 11), '24-40 px': (0.2532588454376164, 1074), '>=40 px': (0.9268770871485511, 46415)}
+dense (>=50 cars): {'scenes': 414, 'MAE': 8.541062801932368, 'RMSE': 10.815313887851504, 'MAPE_%': 8.259698000621897, 'exact_count_acc_%': 4.1062801932367154, 'within_10pct_acc_%': 72.70531400966183, 'mean_signed_error': -8.48792270531401, 'total_pred': 43173, 'total_gt': 46687, 'total_error_%': -7.526720500353417}
+{
+  "run": "e0_n_obb",
+  "factors": [
+    1.0,
+    0.75,
+    0.5,
+    0.4
+  ],
+  "criterion": "lowest car-count MAE on CARPK train list (GF1, GF2, NTU)",
+  "selection_on_carpk_trainlots": {
+    "1": {
+      "MAE": 42.24064711830131,
+      "RMSE": 44.57563073484776,
+      "MAPE_%": 99.19606539509012
+    },
+    "0.75": {
+      "MAE": 23.91102123356926,
+      "RMSE": 28.93879738229054,
+      "MAPE_%": 61.743670173893726
+    },
+    "0.5": {
+      "MAE": 8.527805864509606,
+      "RMSE": 11.912047075155806,
+      "MAPE_%": 24.018349226976802
+    },
+    "0.4": {
+      "MAE": 5.4388270980788676,
+      "RMSE": 7.670212102060579,
+      "MAPE_%": 15.018997913360426
+    }
+  },
+  "chosen_factor": 0.4,
+  "carpk_test": {
+    "x1": {
+      "precision": 0.7520491803278688,
+      "recall": 0.015452631578947369,
+      "F1": 0.030283026652364056,
+      "mAP50": 0.12862517259198106,
+      "mAP50_95": 0.04012316637370909,
+      "counting_cars": {
+        "scenes": 459,
+        "MAE": 101.359477124183,
+        "RMSE": 108.42259771371053,
+        "MAPE_%": 98.05585209968315,
+        "exact_count_acc_%": 0.0,
+        "within_10pct_acc_%": 0.0,
+        "mean_signed_error": -101.359477124183,
+        "total_pred": 976,
+        "total_gt": 47500,
+        "total_error_%": -97.94526315789473
+      }
+    },
+    "x0.4": {
+      "precision": 0.9885375042813106,
+      "recall": 0.9114315789473684,
+      "F1": 0.9484199572813407,
+      "mAP50": 0.9477487960280886,
+      "mAP50_95": 0.4995376234498713,
+      "counting_cars": {
+        "scenes": 459,
+        "MAE": 8.119825708061002,
+        "RMSE": 10.427151585935558,
+        "MAPE_%": 9.81721920020427,
+        "exact_count_acc_%": 5.228758169934641,
+        "within_10pct_acc_%": 67.53812636165577,
+        "mean_signed_error": -8.071895424836601,
+        "total_pred": 43795,
+        "total_gt": 47500,
+        "total_error_%": -7.8
+      }
+    }
+  }
+}
