@@ -20,7 +20,7 @@ Every website shows the error measured on held-out test scenes and keeps the con
 Needs macOS or Linux, Python 3.11+, and [Git LFS](https://git-lfs.com) (the trained models are stored with LFS).
 
 ```bash
-git clone https://github.com/<owner>/TerraScan.git
+git clone https://github.com/tanishajamiwork-cell/TerraScan.git
 cd TerraScan
 ./setup.sh        # one time: creates a Python environment for each app and installs requirements
 ./start.sh        # starts all three apps and the home page
